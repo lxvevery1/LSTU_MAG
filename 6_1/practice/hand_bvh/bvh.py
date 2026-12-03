@@ -3,7 +3,8 @@
 Формат:
     * Y вверх, метры;
     * корень — 6 каналов (позиция + поворот), остальные — 3 поворота;
-    * вращение вокруг Z, X и Y всегда 0;
+    * порядок вращений ``Zrotation Xrotation Yrotation``: R = Rz @ Rx @ Ry;
+    * для 2D X/Y всегда 0, для 3D углы берутся из матрицы поворота кости;
     * End Site у концевой фаланги каждого пальца.
 """
 
@@ -14,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from .rig import Bone
+from .rotations import euler_zxy_from_matrix
 
 
 def _number(value: float) -> str:
@@ -34,10 +36,14 @@ def _channels(is_root: bool) -> str:
 
 
 def _values(bone: Bone, is_root: bool) -> list[float]:
-    angle = float(np.degrees(bone.angle))
+    if bone.rotation is None:
+        rotation = [float(np.degrees(bone.angle)), 0.0, 0.0]
+    else:
+        z, x, y = euler_zxy_from_matrix(bone.rotation)
+        rotation = [float(np.degrees(z)), float(np.degrees(x)), float(np.degrees(y))]
     if is_root:
-        return [float(bone.offset[0]), float(bone.offset[1]), float(bone.offset[2]), angle, 0.0, 0.0]
-    return [angle, 0.0, 0.0]
+        return [float(bone.offset[0]), float(bone.offset[1]), float(bone.offset[2]), *rotation]
+    return rotation
 
 
 def _hierarchy(bones: list[Bone]) -> list[str]:

@@ -1,17 +1,20 @@
-"""Плоский 2D-риг кисти: rest-скелет + локальные повороты вокруг Z.
+"""Риги кисти: плоский 2D и объёмный 3D.
 
-Идея:
-    * длины костей берутся из фотографии;
+2D:
     * rest-поза — «выпрямленная» кисть: метакарпали как на фото,
-      фаланги продолжают метакарпаль (пальцы прямые);
-    * поза с фотографии задаётся локальными Z-вращениями,
-      поэтому BVH воспроизводит исходные точки, но остаётся ригом,
-      а не «замороженным» скелетом.
+      фаланги продолжают метакарпаль;
+    * поза задаётся локальными Z-вращениями.
+
+3D:
+    * точки берутся из MediaPipe ``hand_world_landmarks``;
+    * rest — те же метакарпали + прямые пальцы, но уже в 3D;
+    * поза задаётся локальными матрицами поворота (минимальный поворот
+      rest-направления в целевое).
 
 Соглашения:
-    * координаты в метрах, Y вверх, Z = 0 (плоскость XY);
-    * положительный угол вокруг Z — против часовой стрелки (x -> y);
-    * запястье — в начале координат (0, 0).
+    * координаты в метрах, Y вверх;
+    * запястье — в начале координат (0, 0, 0);
+    * для BVH Euler-порядок ``Z, X, Y``: R = Rz(z) @ Rx(x) @ Ry(y).
 """
 
 from __future__ import annotations
@@ -19,6 +22,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+
+from .rotations import rotation_between, rot_z
 
 WRIST = 0
 
@@ -41,11 +46,16 @@ class Bone:
     offset: np.ndarray          # (3,) rest-вектор в системе родителя
     rest_dir: np.ndarray | None  # (3,) единичное rest-направление
     end: np.ndarray | None = None  # (3,) End Site в системе самой кости
-    angle: float = 0.0          # локальный поворот вокруг Z, радианы
+    angle: float = 0.0          # локальный поворот вокруг Z, радианы (2D)
+    rotation: np.ndarray | None = None  # (3,3) локальный поворот (3D), важнее angle
 
 
 def _vec3(value) -> np.ndarray:
-    return np.array([float(value[0]), float(value[1]), 0.0])
+    values = np.asarray(value, dtype=np.float64).reshape(-1)
+    if values.size < 2:
+        raise ValueError("Ожидался вектор из 2 или 3 компонент")
+    third = float(values[2]) if values.size > 2 else 0.0
+    return np.array([float(values[0]), float(values[1]), third])
 
 
 def _unit(vector: np.ndarray) -> np.ndarray:
@@ -58,11 +68,6 @@ def _unit(vector: np.ndarray) -> np.ndarray:
 def _angle(a: np.ndarray, b: np.ndarray) -> float:
     """Знаковый угол поворота вокруг Z, переводящий a в b."""
     return float(np.arctan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]))
-
-
-def _rot_z(angle: float) -> np.ndarray:
-    c, s = np.cos(angle), np.sin(angle)
-    return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
 
 
 def build_hand_rig(points: np.ndarray, side: str, *, static_rest: bool = False) -> list[Bone]:
@@ -123,6 +128,72 @@ def build_hand_rig(points: np.ndarray, side: str, *, static_rest: bool = False) 
     return bones
 
 
+def build_hand_rig_3d(points: np.ndarray, side: str, *, static_rest: bool = False) -> list[Bone]:
+    """Строит 3D-скелет одной кисти.
+
+    points: (21, 3) в метрах, запястье в (0, 0, 0), Y вверх.
+    side:   "Right" / "Left" — только для имён костей.
+    static_rest: положить позу с фото прямо в rest (все повороты = 0).
+
+    В обычном режиме rest-фаланги продолжают метакарпаль, а поза с фото
+    задаётся локальными поворотами. В static-режиме rest совпадает с позой.
+    """
+    points = np.asarray(points, dtype=np.float64)
+    if points.shape != (21, 3):
+        raise ValueError(f"Ожидалось 21 точка (21, 3), получено {points.shape}")
+
+    bones = [Bone(f"{side}Hand", -1, np.zeros(3), None)]
+    wrist = points[WRIST]
+
+    for finger, meta_index, chain in FINGERS:
+        meta_vector = points[meta_index] - wrist
+        meta_dir = _unit(meta_vector)
+
+        targets = (meta_index, *chain)  # MCP, PIP, DIP, TIP
+        vectors = [
+            points[targets[0]] - wrist,
+            points[targets[1]] - points[targets[0]],
+            points[targets[2]] - points[targets[1]],
+            points[targets[3]] - points[targets[2]],
+        ]
+        lengths = [float(np.linalg.norm(vector)) for vector in vectors]
+        directions = [_unit(vector) for vector in vectors]
+
+        # Мировые повороты, которые переводят rest-направление (метакарпаль)
+        # в реальные направления сегментов 1..3.
+        world_rotations = [rotation_between(meta_dir, direction) for direction in directions[1:]]
+
+        parent = 0
+        parent_rotation = np.eye(3)
+        for step in range(3):  # сустав step -> исходящий сегмент step + 1
+            if static_rest:
+                rest_dir = directions[step]
+                local_rotation = None
+            else:
+                rest_dir = meta_dir
+                local_rotation = parent_rotation.T @ world_rotations[step]
+
+            end = None
+            if step == 2:
+                end_dir = directions[3] if static_rest else meta_dir
+                end = _vec3(end_dir * lengths[3])
+
+            bones.append(
+                Bone(
+                    name=f"{side}{finger}{step + 1}",
+                    parent=parent,
+                    offset=_vec3(rest_dir * lengths[step]),
+                    rest_dir=_vec3(rest_dir),
+                    end=end,
+                    rotation=local_rotation,
+                )
+            )
+            parent = len(bones) - 1
+            parent_rotation = np.eye(3) if static_rest else world_rotations[step]
+
+    return bones
+
+
 def combine_hands(rigs: list[list[Bone]], wrists: list[np.ndarray]) -> list[Bone]:
     """Объединяет кисти под одним корнем Root (один BVH-файл)."""
     combined = [Bone("Root", -1, np.zeros(3), None)]
@@ -139,6 +210,7 @@ def combine_hands(rigs: list[list[Bone]], wrists: list[np.ndarray]) -> list[Bone
                     rest_dir=None if bone.rest_dir is None else bone.rest_dir.copy(),
                     end=None if bone.end is None else bone.end.copy(),
                     angle=bone.angle,
+                    rotation=None if bone.rotation is None else bone.rotation.copy(),
                 )
             )
     return combined
@@ -150,13 +222,14 @@ def fk(bones: list[Bone], root_position: np.ndarray | None = None):
     positions = np.zeros((count, 3), dtype=np.float64)
     rotations = np.zeros((count, 3, 3), dtype=np.float64)
     for index, bone in enumerate(bones):
+        local = rot_z(bone.angle) if bone.rotation is None else np.asarray(bone.rotation, dtype=np.float64)
         if bone.parent < 0:
             positions[index] = bone.offset if root_position is None else root_position
-            rotations[index] = _rot_z(bone.angle)
+            rotations[index] = local
         else:
             parent = bone.parent
             positions[index] = positions[parent] + rotations[parent] @ bone.offset
-            rotations[index] = rotations[parent] @ _rot_z(bone.angle)
+            rotations[index] = rotations[parent] @ local
     return positions, rotations
 
 
@@ -192,4 +265,14 @@ def synthetic_hand() -> np.ndarray:
             angle += float(bend)
             points[child] = points[previous] + direction(angle) * length
             previous = child
+    return points
+
+
+def synthetic_hand_3d() -> np.ndarray:
+    """Тестовая 3D-кисть: 2D-поза плюс детерминированная глубина."""
+    points = np.column_stack([synthetic_hand(), np.zeros(21, dtype=np.float64)])
+    index = np.arange(21, dtype=np.float64)
+    depth = 0.015 * np.sin(index * 0.7) + 0.008 * np.cos(index * 0.3)
+    depth[WRIST] = 0.0
+    points[:, 2] = depth
     return points
