@@ -78,3 +78,82 @@ def euler_zxy_from_matrix(matrix: np.ndarray) -> tuple[float, float, float]:
         y = 0.0
         z = float(np.arctan2(matrix[1, 0], matrix[0, 0]))
     return z, x, y
+
+
+def kabsch_rotation(source: np.ndarray, target: np.ndarray) -> np.ndarray:
+    """Поворот R (det = +1), наилучшим образом переводящий source в target.
+
+    source/target: (N, 3) с одинаковым числом точек. Точки центрируются,
+    поэтому перемещение не влияет. Используется для устойчивой оценки
+    ориентации ладони между кадрами.
+    """
+    source = np.asarray(source, dtype=np.float64)
+    target = np.asarray(target, dtype=np.float64)
+    if source.shape != target.shape or source.ndim != 2 or source.shape[1] != 3:
+        raise ValueError("kabsch_rotation ожидает две матрицы (N, 3)")
+    source_centered = source - source.mean(axis=0)
+    target_centered = target - target.mean(axis=0)
+    covariance = source_centered.T @ target_centered
+    u, _singular, vt = np.linalg.svd(covariance)
+    sign = float(np.sign(np.linalg.det(vt.T @ u.T)))
+    if sign == 0.0:
+        sign = 1.0
+    correction = np.diag([1.0, 1.0, sign])
+    return vt.T @ correction @ u.T
+
+
+def matrix_to_quaternion(matrix: np.ndarray) -> np.ndarray:
+    """Матрица поворота -> кватернион (w, x, y, z), единичной длины.
+
+    Устойчивая формула Шеппарда: выбирается наибольшая диагональ, поэтому
+    работает и вблизи 180°.
+    """
+    matrix = np.asarray(matrix, dtype=np.float64)
+    trace = float(matrix[0, 0] + matrix[1, 1] + matrix[2, 2])
+    if trace > 0.0:
+        scale = 2.0 * np.sqrt(trace + 1.0)
+        w = 0.25 * scale
+        x = (matrix[2, 1] - matrix[1, 2]) / scale
+        y = (matrix[0, 2] - matrix[2, 0]) / scale
+        z = (matrix[1, 0] - matrix[0, 1]) / scale
+    elif matrix[0, 0] >= matrix[1, 1] and matrix[0, 0] >= matrix[2, 2]:
+        scale = 2.0 * np.sqrt(1.0 + matrix[0, 0] - matrix[1, 1] - matrix[2, 2])
+        w = (matrix[2, 1] - matrix[1, 2]) / scale
+        x = 0.25 * scale
+        y = (matrix[0, 1] + matrix[1, 0]) / scale
+        z = (matrix[0, 2] + matrix[2, 0]) / scale
+    elif matrix[1, 1] >= matrix[2, 2]:
+        scale = 2.0 * np.sqrt(1.0 + matrix[1, 1] - matrix[0, 0] - matrix[2, 2])
+        w = (matrix[0, 2] - matrix[2, 0]) / scale
+        x = (matrix[0, 1] + matrix[1, 0]) / scale
+        y = 0.25 * scale
+        z = (matrix[1, 2] + matrix[2, 1]) / scale
+    else:
+        scale = 2.0 * np.sqrt(1.0 + matrix[2, 2] - matrix[0, 0] - matrix[1, 1])
+        w = (matrix[1, 0] - matrix[0, 1]) / scale
+        x = (matrix[0, 2] + matrix[2, 0]) / scale
+        y = (matrix[1, 2] + matrix[2, 1]) / scale
+        z = 0.25 * scale
+
+    quaternion = np.array([w, x, y, z], dtype=np.float64)
+    length = float(np.linalg.norm(quaternion))
+    if length < EPS:
+        return np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float64)
+    return quaternion / length
+
+
+def quaternion_to_matrix(quaternion: np.ndarray) -> np.ndarray:
+    """Кватернион (w, x, y, z) -> матрица поворота 3x3."""
+    quaternion = np.asarray(quaternion, dtype=np.float64)
+    length = float(np.linalg.norm(quaternion))
+    if length < EPS:
+        return np.eye(3)
+    w, x, y, z = quaternion / length
+    return np.array(
+        [
+            [1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y - w * z), 2.0 * (x * z + w * y)],
+            [2.0 * (x * y + w * z), 1.0 - 2.0 * (x * x + z * z), 2.0 * (y * z - w * x)],
+            [2.0 * (x * z - w * y), 2.0 * (y * z + w * x), 1.0 - 2.0 * (x * x + y * y)],
+        ],
+        dtype=np.float64,
+    )

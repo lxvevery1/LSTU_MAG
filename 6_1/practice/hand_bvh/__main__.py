@@ -1,12 +1,15 @@
-"""CLI: фото -> 21 точка (2D + 3D) -> BVH-риг (плоский или объёмный).
+"""CLI: фото/видео -> 21 точка (2D + 3D) -> BVH-риг.
 
-3D-координаты MediaPipe сохраняются в JSON (`--json`); с `--3d` по ним
-строится объёмный BVH.
+Фото: плоский 2D-риг или объёмный 3D-риг (`--3d`).
+Видео: mногокадровая анимация, всегда объёмная; корень получает перемещение
+из 2D-запястья и поворот из ориентации ладони.
 
 Примеры:
     python -m hand_bvh hand.jpg
     python -m hand_bvh hand.jpg --3d
     python -m hand_bvh hand.jpg --combine --3d -o out/
+    python -m hand_bvh --video hand.mp4 -o out/
+    python -m hand_bvh hand.mp4 --smooth 3 --debug-video track.mp4
     python -m hand_bvh --selftest
 """
 
@@ -19,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .bvh import write_bvh
+from .bvh import write_bvh, write_bvh_animation
 from .diagnostics import affine_reprojection_rms, bone_length_ratios
 from .landmarks import detect_hands, draw_debug, read_image, write_image
 from .rig import (
@@ -32,6 +35,13 @@ from .rig import (
     synthetic_hand_3d,
 )
 from .rotations import euler_zxy_from_matrix, matrix_from_euler_zxy
+from .video import (
+    VIDEO_SUFFIXES,
+    build_video_animation,
+    detect_video,
+    dominant_hand,
+    write_debug_video,
+)
 
 HERE = Path(__file__).resolve().parent
 
@@ -171,15 +181,223 @@ def selftest() -> int:
         print("FAIL: разложение Euler ZXY не восстанавливает матрицу")
         return 1
 
+    from .rotations import kabsch_rotation, matrix_to_quaternion, quaternion_to_matrix
+
+    # Kabsch: поворот находитcя точно даже при наличии переноса.
+    rng = np.random.default_rng(0)
+    cloud = rng.normal(size=(9, 3))
+    kabsch_error = 0.0
+    for angles in ((0.4, -0.6, 1.2), (2.0, 0.3, -1.1), (-0.2, 0.9, 2.7)):
+        rotation = matrix_from_euler_zxy(*angles)
+        moved = cloud @ rotation.T + np.array([0.3, -0.2, 0.5])
+        recovered = kabsch_rotation(cloud, moved)
+        kabsch_error = max(kabsch_error, float(np.abs(recovered - rotation).max()))
+    print(f"kabsch max_error={kabsch_error:.3e}")
+    if kabsch_error > 1e-9:
+        print("FAIL: Kabsch не восстанавливает поворот")
+        return 1
+
+    quaternion_error = 0.0
+    for angles in ((0.4, -0.6, 1.2), (2.0, 0.3, -1.1)):
+        rotation = matrix_from_euler_zxy(*angles)
+        recovered = quaternion_to_matrix(matrix_to_quaternion(rotation))
+        quaternion_error = max(quaternion_error, float(np.abs(recovered - rotation).max()))
+    print(f"quaternion roundtrip max_error={quaternion_error:.3e}")
+    if quaternion_error > 1e-9:
+        print("FAIL: кватернион не восстанавливает матрицу")
+        return 1
+
+    # Синтетическая видеоанимация: жёстко вращающаяся кисть.
+    from .video import VideoDetection, VideoFrame, build_video_animation
+
+    base = synthetic_hand_3d()
+    px_per_m = 3200.0
+    center = np.array([480.0, 320.0])
+    hand_length = float(
+        sum(np.linalg.norm(base[b] - base[a]) for a, b in ((0, 9), (9, 10), (10, 11), (11, 12)))
+    )
+    frame_count = 24
+    step = np.deg2rad(6.0)
+    frames = []
+    for index in range(frame_count):
+        rotation = matrix_from_euler_zxy(0.0, 0.0, step * index)
+        world = base @ rotation.T
+        pixels = center + world[:, :2] * px_per_m
+        frames.append(
+            VideoFrame(
+                index=index,
+                points_px=pixels,
+                world=world,
+                depth=world[:, 2] * px_per_m,
+                handedness="Left",
+                score=1.0,
+            )
+        )
+    detection = VideoDetection(
+        path=Path("synthetic.mp4"),
+        fps=30.0,
+        width=960,
+        height=640,
+        frame_count=frame_count,
+        frames=frames,
+    )
+    animation = build_video_animation(
+        detection, side="Left", hand_length=hand_length, smooth=0.0
+    )
+    if animation.frame_count != frame_count:
+        print(f"FAIL: ожидалось {frame_count} кадров анимации, получено {animation.frame_count}")
+        return 1
+    reconstruction = float(animation.reconstruction_raw.max())
+    print(f"synthetic video frames={animation.frame_count} bones={len(animation.rest_bones)} "
+          f"max_reconstruction_error={reconstruction:.3e} m")
+    if reconstruction > 1e-9:
+        print("FAIL: видео-риг не воспроизводит синтетические точки")
+        return 1
+
+    root_step_error = 0.0
+    for index in range(1, frame_count):
+        first = animation.poses[index - 1][0].rotation
+        second = animation.poses[index][0].rotation
+        cosine = (float(np.trace(first.T @ second)) - 1.0) * 0.5
+        angle = float(np.degrees(np.arccos(np.clip(cosine, -1.0, 1.0))))
+        root_step_error = max(root_step_error, abs(angle - 6.0))
+    print(f"synthetic root step max_error={root_step_error:.3e} deg")
+    if root_step_error > 1e-6:
+        print("FAIL: поворот корня не совпадает с заданным вращением кисти")
+        return 1
+
+    print("OK: Kabsch, кватернионы и видео-анимация проверены")
+    return 0
+
+
+def run_video(args, path: Path) -> int:
+    """Видео -> mногокадровая 3D-анимация BVH."""
+    if not path.is_file():
+        print(f"Файл не найден: {path}", file=sys.stderr)
+        return 2
+    if args.frames != 1:
+        print("--frames относится к фото; для видео число кадров берётся из файла", file=sys.stderr)
+
+    model = find_model(args.model)
+    print(f"видео: {path}")
+    detection = detect_video(
+        path,
+        model,
+        max_hands=args.max_hands,
+        detection_confidence=args.det_conf,
+        presence_confidence=args.pres_conf,
+        tracking_confidence=args.track_conf,
+        process_width=args.process_width,
+        expected_hand=args.hand,
+        verbose=True,
+    )
+    if detection.detected_count == 0:
+        print("Кисть не найдена ни на одном кадре видео.", file=sys.stderr)
+        return 1
+
+    side = (
+        args.hand.capitalize()
+        if args.hand in ("left", "right")
+        else dominant_hand(detection)
+    )
+    animation = build_video_animation(
+        detection,
+        side=side,
+        hand_length=args.hand_length,
+        start=args.start,
+        end=args.end,
+        pad=args.pad,
+        smooth=args.smooth,
+        rest_frame=args.rest_frame,
+        origin=args.origin,
+    )
+
+    out_dir = args.out_dir or path.parent
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / f"{path.stem}_3d_{side.lower()}.bvh"
+    write_bvh_animation(target, animation.rest_bones, animation.poses, fps=animation.fps)
+
+    debug_path = None
+    if args.debug_video:
+        debug_path = write_debug_video(animation, args.debug_video)
+
+    labels: dict[str, int] = {}
+    for frame in detection.frames:
+        if frame.detected:
+            labels[frame.handedness] = labels.get(frame.handedness, 0) + 1
+    label_text = "  ".join(f"{name}={count}" for name, count in sorted(labels.items()))
+
+    raw = animation.reconstruction_raw * 1000.0
+    smoothed = animation.reconstruction_smoothed * 1000.0
+    translation = animation.translation
+    dropped_before = animation.start
+    dropped_after = detection.frame_count - 1 - animation.end
+
+    print(
+        f"       {detection.width}x{detection.height}  {detection.fps:.2f} fps  "
+        f"{detection.frame_count} кадров, найдено {detection.detected_count}"
+    )
+    print(f"рука:  {side}  ({label_text})")
+    print(
+        f"кадры: {animation.start}..{animation.end}  ({animation.frame_count} шт.)  "
+        f"заполнено={len(animation.filled_frames)}  rest={animation.rest_frame}  "
+        f"зеркальных={len(animation.mislabeled_frames)}  "
+        f"выбросов={len(animation.spike_frames)}  "
+        f"отброшено до={dropped_before}, после={dropped_after}"
+    )
+    print(
+        f"масштаб: {animation.scale_m_per_px:.6f} m/px  "
+        f"корень x={translation[:, 0].min():+.3f}..{translation[:, 0].max():+.3f}  "
+        f"y={translation[:, 1].min():+.3f}..{translation[:, 1].max():+.3f} m"
+    )
+    print(
+        f"FK:    raw mean={raw.mean():.2f} max={raw.max():.2f} мм  "
+        f"после сглаживания mean={smoothed.mean():.2f} max={smoothed.max():.2f} мм"
+    )
+    print(f"сглаживание: sigma={args.smooth:g} кадров")
+    if debug_path:
+        print(f"debug: {debug_path}")
+    print(f"bvh:   {target}")
+
+    if args.json:
+        payload = {
+            "video": str(path),
+            "model": str(model),
+            "width": detection.width,
+            "height": detection.height,
+            "fps": detection.fps,
+            "frame_count": detection.frame_count,
+            "detected_frames": detection.detected_count,
+            "labels": labels,
+            "side": side,
+            "range": [animation.start, animation.end],
+            "animation_frames": animation.frame_count,
+            "filled_frames": animation.filled_frames,
+            "mislabeled_frames": animation.mislabeled_frames,
+            "spike_frames": animation.spike_frames,
+            "rest_frame": animation.rest_frame,
+            "smooth_sigma": args.smooth,
+            "hand_length_m": args.hand_length,
+            "scale_m_per_px": animation.scale_m_per_px,
+            "origin_px": animation.origin_px.round(4).tolist(),
+            "root_translation_m": animation.translation.round(6).tolist(),
+            "reconstruction_raw_m": animation.reconstruction_raw.round(6).tolist(),
+            "reconstruction_smoothed_m": animation.reconstruction_smoothed.round(6).tolist(),
+            "bvh": str(target),
+            "debug_video": None if debug_path is None else str(debug_path),
+        }
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"json:  {args.json}")
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m hand_bvh",
-        description="Строит BVH-риг кисти по фотографии (21 точка MediaPipe): плоский 2D или 3D.",
+        description="Строит BVH-риг кисти по фото (2D/3D) или анимацию по видео (3D).",
     )
-    parser.add_argument("image", nargs="?", type=Path, help="фото кисти (jpg/png)")
+    parser.add_argument("image", nargs="?", type=Path, help="фото (jpg/png) или видео (mp4/mov)")
     parser.add_argument("-o", "--out-dir", type=Path, default=None, help="куда сохранить BVH")
     parser.add_argument("--model", default=None, help="путь к hand_landmarker.task")
     parser.add_argument("--hand-length", type=float, default=0.19,
@@ -199,8 +417,28 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--det-conf", type=float, default=0.3)
     parser.add_argument("--pres-conf", type=float, default=0.3)
     parser.add_argument("--debug-image", type=Path, default=None, help="сохранить фото с точками")
-    parser.add_argument("--json", type=Path, default=None, help="сохранить координаты в JSON")
+    parser.add_argument("--json", type=Path, default=None, help="сохранить координаты/отчёт в JSON")
     parser.add_argument("--selftest", action="store_true", help="проверить математику без фото")
+
+    video = parser.add_argument_group("видео")
+    video.add_argument("--video", type=Path, default=None,
+                       help="видео для покадровой анимации (всегда 3D)")
+    video.add_argument("--hand", choices=["auto", "left", "right"], default="auto",
+                       help="какую руку анимировать (по умолчанию доминирующая метка)")
+    video.add_argument("--start", type=int, default=None, help="первый кадр (включительно)")
+    video.add_argument("--end", type=int, default=None, help="последний кадр (включительно)")
+    video.add_argument("--pad", choices=["trim", "hold"], default="trim",
+                       help="края: обрезать по найденным кадрам или держать крайнюю позу")
+    video.add_argument("--smooth", type=float, default=2.0,
+                       help="sigma гауссова сглаживания поворотов и корня, кадры (0 = выкл.)")
+    video.add_argument("--rest-frame", type=int, default=None,
+                       help="кадр для rest-скелета (по умолчанию самый раскрытый)")
+    video.add_argument("--origin", choices=["reference", "center"], default="reference",
+                       help="точка отсчёта перемещения корня")
+    video.add_argument("--track-conf", type=float, default=0.3)
+    video.add_argument("--process-width", type=int, default=960)
+    video.add_argument("--debug-video", type=Path, default=None,
+                       help="видео с наложением MediaPipe (зелёный) и рига (красный)")
     return parser
 
 
@@ -208,18 +446,31 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.selftest:
         return selftest()
-    if args.image is None:
+
+    video_path = args.video
+    image_path = args.image
+    if (
+        video_path is None
+        and image_path is not None
+        and image_path.suffix.lower() in VIDEO_SUFFIXES
+    ):
+        video_path = image_path
+        image_path = None
+    if video_path is not None:
+        return run_video(args, video_path)
+
+    if image_path is None:
         build_parser().print_help()
         return 2
-    if not args.image.is_file():
-        print(f"Файл не найден: {args.image}", file=sys.stderr)
+    if not image_path.is_file():
+        print(f"Файл не найден: {image_path}", file=sys.stderr)
         return 2
     if args.frames < 1:
         print("--frames должен быть >= 1", file=sys.stderr)
         return 2
 
     model = find_model(args.model)
-    image = read_image(args.image)
+    image = read_image(image_path)
     hands = detect_hands(
         image,
         model,
@@ -238,9 +489,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     scale = args.scale if args.scale else args.hand_length / float(np.mean(lengths))
 
-    out_dir = args.out_dir or args.image.parent
+    out_dir = args.out_dir or image_path.parent
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = args.image.stem
+    stem = image_path.stem
 
     # В объединённом файле обе кисти должны жить в одной системе координат,
     # иначе запястья схлопнутся в (0, 0). Берём общий центр запястий.
@@ -301,7 +552,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json:
         payload = {
-            "image": str(args.image),
+            "image": str(image_path),
             "model": str(model),
             "image_size": [widths, heights],
             "scale_m_per_px": scale,

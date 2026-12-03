@@ -82,6 +82,77 @@ def _hierarchy(bones: list[Bone]) -> list[str]:
     return lines
 
 
+def _depth_first_order(bones: list[Bone]) -> list[int]:
+    """Порядок значений в MOTION — depth-first, как в иерархии."""
+    children: dict[int, list[int]] = {index: [] for index in range(len(bones))}
+    for index, bone in enumerate(bones):
+        if bone.parent >= 0:
+            children[bone.parent].append(index)
+    roots = [index for index, bone in enumerate(bones) if bone.parent < 0]
+    if len(roots) != 1:
+        raise ValueError("В BVH должен быть ровно один корень")
+    order: list[int] = []
+
+    def collect(index: int) -> None:
+        order.append(index)
+        for child in children[index]:
+            collect(child)
+
+    collect(roots[0])
+    return order
+
+
+def _motion_row(bones: list[Bone], order: list[int]) -> str:
+    values: list[float] = []
+    for index in order:
+        bone = bones[index]
+        values.extend(_values(bone, bone.parent < 0))
+    return " ".join(_number(value) for value in values)
+
+
+def write_bvh_animation(
+    path: Path,
+    rest_bones: list[Bone],
+    poses: list[list[Bone]],
+    *,
+    fps: float = 30.0,
+) -> Path:
+    """Пишет mногокадровый BVH.
+
+    rest_bones задают иерархию (OFFSET и End Site) и не должны содержать
+    перемещения корня. poses — покадровые позы с той же структурой.
+    """
+    if not rest_bones:
+        raise ValueError("Пустой скелет")
+    if not poses:
+        raise ValueError("Нет кадров анимации")
+    if not np.isfinite(fps) or fps <= 0:
+        raise ValueError("Некорректный fps")
+
+    expected = [(bone.name, bone.parent) for bone in rest_bones]
+    for frame_index, pose in enumerate(poses):
+        if len(pose) != len(rest_bones):
+            raise ValueError(f"Кадр {frame_index}: разное число костей")
+        for bone, reference in zip(pose, rest_bones):
+            if (bone.name, bone.parent) != (reference.name, reference.parent):
+                raise ValueError(f"Кадр {frame_index}: структура скелета не совпадает")
+
+    order = _depth_first_order(rest_bones)
+    lines = [
+        "HIERARCHY",
+        *_hierarchy(rest_bones),
+        "MOTION",
+        f"Frames: {len(poses)}",
+        f"Frame Time: {1.0 / fps:.10f}",
+    ]
+    lines.extend(_motion_row(pose, order) for pose in poses)
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="ascii")
+    return path
+
+
 def write_bvh(path: Path, bones: list[Bone], *, fps: float = 30.0, frames: int = 1) -> Path:
     """Пишет BVH. frames > 1 дублирует одну и ту же позу."""
     if not bones:
@@ -90,33 +161,4 @@ def write_bvh(path: Path, bones: list[Bone], *, fps: float = 30.0, frames: int =
         raise ValueError("Некорректный fps")
     if frames < 1:
         raise ValueError("frames должен быть >= 1")
-
-    lines = ["HIERARCHY", *_hierarchy(bones), "MOTION", f"Frames: {frames}", f"Frame Time: {1.0 / fps:.10f}"]
-
-    # Порядок значений в MOTION — depth-first, как в иерархии.
-    order: list[int] = []
-    children: dict[int, list[int]] = {index: [] for index in range(len(bones))}
-    for index, bone in enumerate(bones):
-        if bone.parent >= 0:
-            children[bone.parent].append(index)
-    root = next(index for index, bone in enumerate(bones) if bone.parent < 0)
-
-    def collect(index: int) -> None:
-        order.append(index)
-        for child in children[index]:
-            collect(child)
-
-    collect(root)
-    values = []
-    for index in order:
-        bone = bones[index]
-        values.extend(_values(bone, bone.parent < 0))
-    row = " ".join(_number(value) for value in values)
-
-    # Одна и та же поза на всех кадрах.
-    lines.extend(row for _ in range(frames))
-
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines) + "\n", encoding="ascii")
-    return path
+    return write_bvh_animation(path, bones, [bones] * frames, fps=fps)
