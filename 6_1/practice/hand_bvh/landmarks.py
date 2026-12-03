@@ -1,7 +1,10 @@
 """Детекция 21 точки кисти через MediaPipe HandLandmarker (Tasks API).
 
-Возвращаются пиксельные координаты исходного изображения (x вправо, y вниз),
-как в MediaPipe: точка 0 — запястье, далее 4 точки на каждый палец.
+Возвращаются:
+    * points — пиксельные координаты исходного изображения (x вправо, y вниз);
+    * world  — 3D-точки в метрах от MediaPipe (hand_world_landmarks);
+    * depth  — нормированная глубина (hand_landmarks.z).
+Точка 0 — запястье, далее по 4 точки на каждый палец.
 """
 
 from __future__ import annotations
@@ -56,11 +59,19 @@ HAND_EDGES = (
 
 @dataclass
 class Hand2D:
-    """Одна обнаруженная кисть."""
+    """Одна обнаруженная кисть.
 
-    points: np.ndarray          # (21, 2), пиксели
-    handedness: str = "Unknown"  # "Left" / "Right"
+    points: (21, 2) пиксели исходного изображения.
+    world:  (21, 3) метры, hand_world_landmarks MediaPipe; начало координат —
+            геометрический центр кисти, оси привязаны к камере.
+    depth:  (21,) нормированная глубина из hand_landmarks.z (не метры).
+    """
+
+    points: np.ndarray                  # (21, 2), пиксели
+    handedness: str = "Unknown"         # "Left" / "Right"
     score: float = 0.0
+    world: np.ndarray | None = None     # (21, 3), метры
+    depth: np.ndarray | None = None     # (21,), нормированная z
 
 
 def read_image(path: Path) -> np.ndarray:
@@ -124,12 +135,24 @@ def detect_hands(
         )
         if points.shape != (21, 2):
             continue
+
+        depth = np.array([landmark.z for landmark in landmarks], dtype=np.float64)
+
+        world = None
+        if index < len(result.hand_world_landmarks):
+            world = np.array(
+                [[landmark.x, landmark.y, landmark.z] for landmark in result.hand_world_landmarks[index]],
+                dtype=np.float64,
+            )
+            if world.shape != (21, 3):
+                world = None
+
         label, score = "Unknown", 0.0
         if index < len(result.handedness) and result.handedness[index]:
             category = result.handedness[index][0]
             label = category.category_name or "Unknown"
             score = float(category.score)
-        hands.append(Hand2D(points=points, handedness=label, score=score))
+        hands.append(Hand2D(points=points, handedness=label, score=score, world=world, depth=depth))
     return hands
 
 

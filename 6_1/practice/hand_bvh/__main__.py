@@ -1,4 +1,7 @@
-"""CLI: фото -> 21 точка -> плоский BVH-риг.
+"""CLI: фото -> 21 точка (2D + 3D) -> плоский BVH-риг.
+
+3D-координаты MediaPipe сохраняются в JSON (`--json`), BVH пока строится
+по плоскости XY.
 
 Примеры:
     python -m hand_bvh hand.jpg
@@ -17,6 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from .bvh import write_bvh
+from .diagnostics import affine_reprojection_rms, bone_length_ratios
 from .landmarks import HAND_EDGES, Hand2D, detect_hands, draw_debug, read_image, write_image
 from .rig import FINGERS, build_hand_rig, combine_hands, fk, synthetic_hand
 
@@ -213,6 +217,10 @@ def main(argv: list[str] | None = None) -> int:
                     "handedness": hand.handedness,
                     "points_px": hand.points.round(4).tolist(),
                     "points_m": points.round(6).tolist(),
+                    "points_world_m": None if hand.world is None else hand.world.round(6).tolist(),
+                    "points_world_wrist_m": None if hand.world is None else (hand.world - hand.world[0]).round(6).tolist(),
+                    "world_hand_length_m": None if hand.world is None else round(float(np.linalg.norm(hand.world[12] - hand.world[0])), 6),
+                    "depth_norm": None if hand.depth is None else hand.depth.round(6).tolist(),
                 }
                 for side, hand, points, _ in prepared
             ],
@@ -223,6 +231,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"json:  {args.json}")
 
     print(f"scale: {scale:.6f} m/px  (hand_length={args.hand_length:.3f} m)")
+    for side, hand, _, _ in prepared:
+        if hand.world is None:
+            continue
+        z = hand.world[:, 2]
+        rms = affine_reprojection_rms(hand.world, hand.points)
+        ratios = bone_length_ratios(hand.world, hand.points)
+        print(
+            f"{side:8s} 3D z={z.min():+.3f}..{z.max():+.3f} m  "
+            f"reproj={rms:.2f} px  3D/2D len(median)={np.median(ratios):.2f}"
+        )
     for target, side, bones, points in written:
         if points is None:
             print(f"{side:8s} bones={len(bones):2d}  {target}  (combined)")
