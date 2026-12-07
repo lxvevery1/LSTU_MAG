@@ -1,0 +1,8 @@
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Планирование и поддержка преобразования.}{3}{section.1}%
+\contentsline {section}{\numberline {2}Управление изменениями.}{4}{section.2}%
+\contentsline {section}{\numberline {3}Управление сервисными активами и конфигурациями.}{5}{section.3}%
+\contentsline {section}{\numberline {4}Управление релизами и развёртыванием.}{8}{section.4}%
+\contentsline {section}{\numberline {5}Подтверждение и тестирование услуг.}{10}{section.5}%
+\contentsline {section}{\numberline {6}Оценка изменений.}{11}{section.6}%
+\contentsline {section}{\numberline {7}Управление знаниями.}{12}{section.7}%

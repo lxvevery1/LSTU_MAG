@@ -1,0 +1,10 @@
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Управление событиями.}{3}{section.1}%
+\contentsline {section}{\numberline {2}Управление инцидентами.}{3}{section.2}%
+\contentsline {section}{\numberline {3}Управление запросами на обслуживание.}{4}{section.3}%
+\contentsline {section}{\numberline {4}Управление проблемами.}{5}{section.4}%
+\contentsline {section}{\numberline {5}Управление доступом.}{6}{section.5}%
+\contentsline {section}{\numberline {6}Служба поддержки пользователей.}{6}{section.6}%
+\contentsline {section}{\numberline {7}Управление технической поддержкой.}{7}{section.7}%
+\contentsline {section}{\numberline {8}Управление приложениями.}{7}{section.8}%
+\contentsline {section}{\numberline {9}Управление эксплуатацией ИТ.}{8}{section.9}%
