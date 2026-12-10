@@ -1,0 +1,292 @@
+\documentclass[14pt,a4paper]{extarticle}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont{Liberation Serif}
+\newfontfamily\cyrillicfont{Liberation Serif}
+\setmonofont{Liberation Mono}
+\newfontfamily\cyrillicfonttt{Liberation Mono}
+
+\usepackage{geometry}
+\geometry{left=2.8cm,right=2.5cm,top=1.8cm,bottom=1.8cm}
+
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!70!black}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+
+% Полноширинная линия-поле с текстом
+\newcommand{\fieldline}[2][\linewidth]{%
+  \underline{\makebox[#1][l]{#2}}}
+\newcommand{\blankline}[1][\linewidth]{%
+  \rule{#1}{0.4pt}}
+
+\begin{document}
+
+% Ширина подписи «Студент» — чтобы поля студента и руководителя
+% имели одинаковую длину.
+\newlength{\studentfield}
+\settowidth{\studentfield}{Студент\quad}
+
+% ==================== Страница 1. Титульный лист ====================
+\begin{center}
+  {\small ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ ОБРАЗОВАТЕЛЬНОЕ\\
+  УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ\\
+  «ЛИПЕЦКИЙ ГОСУДАРСТВЕННЫЙ ТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ»}
+\end{center}
+
+\vspace{6.2cm}
+
+\begin{center}
+  {\LARGE\bfseries ДНЕВНИК}\\[0.5cm]
+  {\LARGE\bfseries ПРОИЗВОДСТВЕННОЙ ПРАКТИКИ}
+\end{center}
+
+\vspace{4.0cm}
+
+\noindent
+Студент\quad\underline{\makebox[\dimexpr\linewidth-\studentfield\relax][c]{Станиславчук С.М.}}\\[-2pt]
+\hspace*{\studentfield}\makebox[\dimexpr\linewidth-\studentfield\relax][c]{\scriptsize подпись, ФИО}
+
+\vspace{0.9cm}
+
+\noindent
+Группа\quad\underline{\makebox[\dimexpr\linewidth-\studentfield\relax][c]{М-РИТ-25}}
+
+\vspace{0.9cm}
+
+\noindent
+Руководитель от предприятия
+
+\vspace{1.15cm}
+
+\noindent
+\hspace*{\studentfield}\underline{\makebox[\dimexpr\linewidth-\studentfield\relax][c]{Ненахова К.В.}}\\[-2pt]
+\hspace*{\studentfield}\makebox[\dimexpr\linewidth-\studentfield\relax][c]{\scriptsize подпись, ФИО}
+
+\vfill
+
+\begin{center}
+  Липецк 2026
+\end{center}
+
+% ==================== Страница 2. Анкета ====================
+\newpage
+\small
+
+\noindent
+\makebox[3.0cm][l]{Студент}\fieldline[11.6cm]{Станиславчук Сергей Михайлович}\\[-2pt]
+\hspace*{3.0cm}{\scriptsize\hfill (Ф.И.О.)\hfill}
+
+\vspace{0.25cm}
+
+\noindent
+\makebox[3.0cm][l]{Группа}\fieldline[4.5cm]{М-РИТ-25}
+
+\vspace{0.25cm}
+
+\noindent
+\makebox[3.0cm][l]{Направление}\fieldline[4.5cm]{09.04.01}\hspace{0.25cm}\fieldline[8cm]{«Информатика и вычислительная техника»}
+
+\vspace{0.25cm}
+
+\noindent
+Место прохождения практики \fieldline[8.7cm]{«НЛМК»}\\[-2pt]
+\hspace*{5.6cm}{\scriptsize (Полное наименование предприятия / организации)}
+
+\vspace{0.25cm}
+
+\noindent
+Индивидуальное задание \fieldline[9.9cm]{Разработка сервера десктоп-приложения «АИС для}\\[0.15cm]
+\fieldline[15.6cm]{организации коллективного использования медицинского оборудования»}
+
+\vspace{0.35cm}
+
+{\bfseries 1. Календарные сроки практики}
+
+\vspace{0.2cm}
+
+\noindent
+Дата организационного собрания\hspace{1.2cm}\fieldline[1.2cm]{"~8~"}\hspace{0.2cm}\fieldline[2.8cm]{сентября}\hspace{0.2cm}\fieldline[2.2cm]{2026~г.}
+
+\vspace{0.25cm}
+
+\noindent
+Дата начала практики\hspace{3.3cm}\fieldline[1.2cm]{"~1~"}\hspace{0.2cm}\fieldline[2.8cm]{сентября}\hspace{0.2cm}\fieldline[2.2cm]{2026~г.}
+
+\vspace{0.25cm}
+
+\noindent
+Дата окончания практики\hspace{2.6cm}\fieldline[1.2cm]{"~18~"}\hspace{0.2cm}\fieldline[2.8cm]{декабря}\hspace{0.2cm}\fieldline[2.2cm]{2026~г.}
+
+\vspace{0.4cm}
+
+{\bfseries 2. Руководитель практики от Липецкого государственного\\[0.1cm]
+технического университета}
+
+\vspace{0.2cm}
+
+\noindent
+Кафедра \fieldline[10.5cm]{автоматизированных систем управления}
+
+\vspace{0.25cm}
+
+\noindent
+Ученая степень, должность \fieldline[9.2cm]{Кандидат технических наук, доцент}
+
+\vspace{0.25cm}
+
+\noindent
+Фамилия Имя Отчество \fieldline[9.2cm]{Домашнев Павел Алексеевич}
+
+\vspace{0.4cm}
+
+{\bfseries 3. Руководитель НИР / ВКР}
+
+\vspace{0.2cm}
+
+\noindent
+Кафедра \fieldline[10.5cm]{автоматизированных систем управления}
+
+\vspace{0.25cm}
+
+\noindent
+Ученая степень, должность \fieldline[9.2cm]{Кандидат технических наук, доцент}
+
+\vspace{0.25cm}
+
+\noindent
+Фамилия Имя Отчество \fieldline[9.2cm]{Гаев Леонид Витальевич}
+
+\vspace{0.4cm}
+
+{\bfseries 4. Руководитель практики от предприятия}
+
+\vspace{0.2cm}
+
+\noindent
+Ученая степень, должность \fieldline[9.2cm]{Генеральный директор}
+
+\vspace{0.25cm}
+
+\noindent
+Фамилия Имя Отчество \fieldline[9.2cm]{Ненахова Ксения Витальевна}
+
+\vspace{0.7cm}
+
+\noindent
+Дата сдачи зачета по технике безопасности "8" сентября 2026~г.
+
+\vspace{1.5cm}
+
+{\bfseries 5. Проходил практику:}
+
+\vspace{0.2cm}
+
+\underline{стажерами (дублерами)} / на оплачиваемом рабочем месте (подчеркнуть)
+
+% ==================== Страница 3. Ежедневные записи ====================
+\newpage
+\normalsize
+
+\begin{center}
+  {\bfseries 6. Ежедневные записи студента по практике}
+\end{center}
+
+\vspace{0.3cm}
+
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{3pt}
+\noindent
+{\footnotesize
+\begin{tabular}{|>{\centering\arraybackslash}p{2.3cm}|p{9.4cm}|>{\centering\arraybackslash}p{3.2cm}|}
+\hline
+{\small\textbf{Дата}} & {\small\textbf{Описание работы, выполненной студентом}} & {\small\shortstack{\textbf{Отметка}\\\textbf{руководителя}}}\\
+\hline
+\multicolumn{1}{|c|}{1} & \multicolumn{1}{c|}{2} & \multicolumn{1}{c|}{3}\\
+\hline
+10.09.26 & Поиск подходов к захвату движения кисти: обзор существующих решений и библиотек компьютерного зрения. & \\
+\hline
+17.09.26 & Знакомство с проектом RGBMocap (\url{https://github.com/toyxyz/toyxyz_RGBMocap}), изучение его устройства и принципа работы. & \\
+\hline
+24.09.26 & Установка и тестирование RGBMocap, оценка пригодности проекта для поставленной задачи. & \\
+\hline
+01.10.26 & Изучение анатомии кисти и схемы 21 ключевой точки MediaPipe HandLandmarker. & \\
+\hline
+08.10.26 & Освоение MediaPipe в режиме IMAGE: детекция кисти на фотографии, выбор нужной руки по метке и уверенности. & \\
+\hline
+15.10.26 & Проектирование 2D-рига кисти из 16 костей, задание rest-позы и прямой кинематики. & \\
+\hline
+22.10.26 & Реализация математики поворотов: минимальный поворот между направлениями, кватернионы, разложение Эйлера ZXY. & \\
+\hline
+29.10.26 & Разработка 3D-рига по фотографии, проверка точности восстановления всех 21 точки. & \\
+\hline
+05.11.26 & Изучение видео-режима MediaPipe: трекинг между кадрами, метки Left/Right и источники скачков ориентации. & \\
+\hline
+12.11.26 & Проектирование расширенного 21-костного рига для видео с отдельными метакарпальными суставами. & \\
+\hline
+19.11.26 & Реализация видео-пайплайна: отбраковка некорректных кадров, заполнение пропусков, перевод координат в систему BVH. & \\
+\hline
+26.11.26 & Подгонка ориентации корня методом Кабша и покадровое решение локальных поворотов. & \\
+\hline
+03.12.26 & Сглаживание кватернионов поворотов и перемещения корня, устранение покадрового дрожания. & \\
+\hline
+10.12.26 & Реализация записи многокадрового BVH и проверка импорта результата в Blender. & \\
+\hline
+17.12.26 & Отладка, самопроверки (selftest), оформление отчёта и документации. & \\
+\hline
+\end{tabular}
+}
+
+% ==================== Страница 4. Разделы 7--9 ====================
+\newpage
+
+{\bfseries 7. Перечень материалов, собранных студентом в период прохождения\\[0.1cm]
+преддипломной практики для выполнения НИР / ВКР}
+
+\vspace{0.15cm}
+
+\noindent
+\fieldline{Изучена документация MediaPipe Hand Landmarker, формат BVH,}\\[0.12cm]
+\fieldline{импорт mocap-анимации в Blender, метод Кабша и кватернионное}\\[0.12cm]
+\fieldline{сглаживание поворотов. Использованные источники:}\\[0.12cm]
+\fieldline{MediaPipe: \href{https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker}{ai.google.dev/edge/mediapipe/solutions/vision/hand\_landmarker}}\\[0.12cm]
+\fieldline{BVH: \href{https://research.cs.wisc.edu/graphics/Courses/cs-838-1999/Jeff/BVH.html}{research.cs.wisc.edu/graphics/Courses/cs-838-1999/Jeff/BVH.html}}\\[0.12cm]
+\fieldline{Blender: \href{https://docs.blender.org/manual/en/latest/addons/io_anim_bvh.html}{docs.blender.org/manual/en/latest/addons/io\_anim\_bvh.html}}
+
+\vspace{0.35cm}
+
+{\bfseries 8. Предложения руководителя от предприятия по теме НИР / ВКР}
+
+\vspace{0.15cm}
+
+\noindent
+\fieldline{Рекомендовано развивать конвейер захвата движения кисти: добавить}\\[0.12cm]
+\fieldline{перемещение кисти по глубине и автоматический ретаргетинг}\\[0.12cm]
+\fieldline{BVH на готовый риг.}
+
+\vspace{0.35cm}
+
+{\bfseries 9. Другие сведения (экскурсии, чтение лекций, встречи с передовиками
+производства, участие в общественных и спортивных мероприятиях,
+участие в рационализаторской работе и т.д.)}
+
+\vspace{0.3cm}
+
+\noindent
+\blankline\\[0.75cm]
+\blankline\\[0.75cm]
+\blankline\\[0.75cm]
+\blankline\\[0.75cm]
+\blankline\\[0.75cm]
+\blankline
+
+\end{document}
