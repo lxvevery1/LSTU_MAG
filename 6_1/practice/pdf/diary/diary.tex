@@ -26,8 +26,18 @@
 % Полноширинная линия-поле с текстом
 \newcommand{\fieldline}[2][\linewidth]{%
   \underline{\makebox[#1][l]{#2}}}
+\newcommand{\fieldlinec}[2][\linewidth]{%
+  \underline{\makebox[#1][c]{#2}}}
 \newcommand{\blankline}[1][\linewidth]{%
   \rule{#1}{0.4pt}}
+
+% Поле с подписью: ширина подписи измеряется в текущем кегле,
+% поэтому линия всегда заканчивается у правого поля.
+\newsavebox{\fieldmeasure}
+\newcommand{\fieldrow}[2]{%
+  \sbox{\fieldmeasure}{#1}%
+  \usebox{\fieldmeasure}%
+  \fieldline[\dimexpr\linewidth-\wd\fieldmeasure\relax]{#2}}
 
 \begin{document}
 
@@ -35,10 +45,6 @@
 % имели одинаковую длину.
 \newlength{\studentfield}
 \settowidth{\studentfield}{Студент\quad}
-
-% Ширина подписи «Индивидуальное задание» — для переноса текста задания.
-\newlength{\assignmentfield}
-\settowidth{\assignmentfield}{Индивидуальное задание\quad}
 
 % ==================== Страница 1. Титульный лист ====================
 \begin{center}
@@ -86,35 +92,50 @@
 \newpage
 \small
 
-% Ширина подписи «Ученая степень, должность» — для переноса длинной должности.
-\newlength{\degreefield}
-\settowidth{\degreefield}{Ученая степень, должность\ }
+% Ширины подписей измеряются в текущем кегле.
+\newlength{\labelcol}
+\settowidth{\labelcol}{Направление\quad}
+\newlength{\placecol}
+\settowidth{\placecol}{Место прохождения практики\quad}
+\newlength{\fieldsep}
+\settowidth{\fieldsep}{\quad}
+\newlength{\codecol}
+\settowidth{\codecol}{09.04.01}
+\setlength{\codecol}{\dimexpr\codecol+2\fieldsep\relax}
+
+\newcommand{\fieldrowaligned}[2]{%
+  \makebox[\labelcol][l]{#1}%
+  \fieldline[\dimexpr\linewidth-\labelcol\relax]{#2}}
 
 \noindent
-\makebox[3.0cm][l]{Студент}\fieldline[12.5cm]{Станиславчук Сергей Михайлович}\\[-2pt]
-\hspace*{3.0cm}{\scriptsize\hfill (Ф.И.О.)\hfill}
+\fieldrowaligned{Студент\quad}{Станиславчук Сергей Михайлович}\\[-2pt]
+\hspace*{\labelcol}{\scriptsize\hfill (Ф.И.О.)\hfill}
 
 \vspace{0.25cm}
 
 \noindent
-\makebox[3.0cm][l]{Группа}\fieldline[4.5cm]{М-РИТ-25}
+\fieldrowaligned{Группа\quad}{М-РИТ-25}
 
 \vspace{0.25cm}
 
 \noindent
-\makebox[3.0cm][l]{Направление}\fieldline[4.5cm]{09.04.01}\hspace{0.25cm}\fieldline[7.8cm]{«Информатика и вычислительная техника»}
+\makebox[\labelcol][l]{Направление\quad}%
+\fieldlinec[\codecol]{09.04.01}%
+\hspace{\fieldsep}%
+\fieldline[\dimexpr\linewidth-\labelcol-\codecol-\fieldsep\relax]{«Информатика и вычислительная техника»}
 
 \vspace{0.25cm}
 
 \noindent
-Место прохождения практики \fieldline[10cm]{ПАО «Новолипецкий металлургический комбинат»}\\[-2pt]
-\hspace*{5.6cm}{\scriptsize (Полное наименование предприятия / организации)}
+\makebox[\placecol][l]{Место прохождения практики\quad}%
+\fieldline[\dimexpr\linewidth-\placecol\relax]{ПАО «Новолипецкий металлургический комбинат»}\\[-2pt]
+\hspace*{\placecol}{\scriptsize (Полное наименование предприятия / организации)}
 
 \vspace{0.25cm}
 
 \noindent
-Индивидуальное задание\quad\fieldline[\dimexpr\linewidth-\assignmentfield+23pt\relax]{Разработка конвейера захвата положения кисти по видео}\\[0.15cm]
-\fieldline[\dimexpr\linewidth-\assignmentfield+165pt\relax]{с экспортом анимации в текстовый формат}\\[0.15cm]
+\fieldrow{Индивидуальное задание\quad}{Разработка конвейера захвата положения кисти по видео}\\[0.15cm]
+\fieldline{с экспортом анимации в текстовый формат}\\[0.15cm]
 
 \vspace{0.35cm}
 
@@ -122,18 +143,30 @@
 
 \vspace{0.2cm}
 
+% Ширины полей даты: три равные колонки добирают строку до правого поля.
+\newlength{\datecol}
+\settowidth{\datecol}{Дата организационного собрания\quad}
+\newlength{\datefieldwidth}
+\setlength{\datefieldwidth}{\dimexpr\linewidth-\datecol-2\fieldsep\relax}
+\divide\datefieldwidth by 3
+\newcommand{\daterow}[4]{%
+  \makebox[\datecol][l]{#1\quad}%
+  \fieldlinec[\datefieldwidth]{#2}\hspace{\fieldsep}%
+  \fieldlinec[\datefieldwidth]{#3}\hspace{\fieldsep}%
+  \fieldlinec[\datefieldwidth]{#4}}
+
 \noindent
-Дата организационного собрания\hspace{1.2cm}\fieldline[1.2cm]{"~31~"}\hspace{0.2cm}\fieldline[2.8cm]{августа}\hspace{0.2cm}\fieldline[2.2cm]{2026~г.}
+\daterow{Дата организационного собрания}{"~31~"}{августа}{2026~г.}
 
 \vspace{0.25cm}
 
 \noindent
-Дата начала практики\hspace{3.3cm}\fieldline[1.2cm]{"~1~"}\hspace{0.2cm}\fieldline[2.8cm]{сентября}\hspace{0.2cm}\fieldline[2.2cm]{2026~г.}
+\daterow{Дата начала практики}{"~1~"}{сентября}{2026~г.}
 
 \vspace{0.25cm}
 
 \noindent
-Дата окончания практики\hspace{2.6cm}\fieldline[1.2cm]{"~19~"}\hspace{0.2cm}\fieldline[2.8cm]{декабря}\hspace{0.2cm}\fieldline[2.2cm]{2026~г.}
+\daterow{Дата окончания практики}{"~19~"}{декабря}{2026~г.}
 
 \vspace{0.4cm}
 
@@ -143,17 +176,17 @@
 \vspace{0.2cm}
 
 \noindent
-Кафедра \fieldline[13.7cm]{автоматизированных систем управления}
+\fieldrow{Кафедра \quad}{автоматизированных систем управления}
 
 \vspace{0.25cm}
 
 \noindent
-Ученая степень, должность \fieldline[10.3cm]{Кандидат технических наук, доцент}
+\fieldrow{Ученая степень, должность\ }{Кандидат технических наук, доцент}
 
 \vspace{0.25cm}
 
 \noindent
-Фамилия Имя Отчество \fieldline[10.95cm]{Домашнев Павел Алексеевич}
+\fieldrow{Фамилия Имя Отчество \quad}{Домашнев Павел Алексеевич}
 
 \vspace{0.4cm}
 
@@ -162,17 +195,17 @@
 \vspace{0.2cm}
 
 \noindent
-Кафедра \fieldline[13.7cm]{автоматизированных систем управления}
+\fieldrow{Кафедра \quad}{автоматизированных систем управления}
 
 \vspace{0.25cm}
 
 \noindent
-Ученая степень, должность \fieldline[10.3cm]{Кандидат технических наук, доцент}
+\fieldrow{Ученая степень, должность\ }{Кандидат технических наук, доцент}
 
 \vspace{0.25cm}
 
 \noindent
-Фамилия Имя Отчество \fieldline[10.95cm]{Гаев Леонид Витальевич}
+\fieldrow{Фамилия Имя Отчество \quad}{Гаев Леонид Витальевич}
 
 \vspace{0.4cm}
 
@@ -181,13 +214,13 @@
 \vspace{0.2cm}
 
 \noindent
-Ученая степень, должность\ \fieldline[\dimexpr\linewidth-\degreefield\relax]{Специалист в сфере управления по обучению и}\\[0.15cm]
+\fieldrow{Ученая степень, должность\ }{Специалист в сфере управления по обучению и}\\[0.15cm]
 \fieldline{развитию персонала}
 
 \vspace{0.25cm}
 
 \noindent
-Фамилия Имя Отчество \fieldline[10.95cm]{Ненахова Ксения Витальевна}
+\fieldrow{Фамилия Имя Отчество \quad}{Ненахова Ксения Витальевна}
 
 \vspace{0.7cm}
 
