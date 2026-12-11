@@ -24,10 +24,12 @@
 \linespread{1.15}
 
 % Полноширинная линия-поле с текстом
+% \strut задаёт одинаковую глубину поля: линия не опускается под
+% выносные элементы букв и остаётся на одном уровне с соседними полями.
 \newcommand{\fieldline}[2][\linewidth]{%
-  \underline{\makebox[#1][l]{#2}}}
+  \underline{\makebox[#1][l]{\strut #2}}}
 \newcommand{\fieldlinec}[2][\linewidth]{%
-  \underline{\makebox[#1][c]{#2}}}
+  \underline{\makebox[#1][c]{\strut #2}}}
 \newcommand{\blankline}[1][\linewidth]{%
   \rule{#1}{0.4pt}}
 
@@ -63,23 +65,23 @@
 \vspace{4.0cm}
 
 \noindent
-Студент\quad\underline{\makebox[\dimexpr\linewidth-\studentfield\relax][c]{Станиславчук С.М.}}\\[-2pt]
+Студент\quad\underline{\makebox[\dimexpr\linewidth-\studentfield\relax][c]{\strut Станиславчук С.М.}}\\[-2pt]
 \hspace*{\studentfield}\makebox[\dimexpr\linewidth-\studentfield\relax][c]{\scriptsize подпись, ФИО}
 
 \vspace{0.9cm}
 
 \noindent
-Группа \quad\underline{\makebox[\dimexpr\linewidth-\studentfield\relax][c]{М-РИТ-25}}
+Группа \quad\underline{\makebox[\dimexpr\linewidth-\studentfield\relax][c]{\strut М-РИТ-25}}
 
 \vspace{0.9cm}
 
 \noindent
 Руководитель от предприятия
 
-\vspace{0.9cm}
+\vspace{0.5cm}
 
 \noindent
-\hspace*{\studentfield}\underline{\makebox[\dimexpr\linewidth-\studentfield\relax][c]{Ненахова К.В.}}\\[-2pt]
+\hspace*{\studentfield}\underline{\makebox[\dimexpr\linewidth-\studentfield\relax][c]{\strut Ненахова К.В.}}\\[-2pt]
 \hspace*{\studentfield}\makebox[\dimexpr\linewidth-\studentfield\relax][c]{\scriptsize подпись, ФИО}
 
 \vfill
