@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.5.25)  11 DEC 2026 18:54
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.5.25)  11 DEC 2026 19:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -496,41 +496,37 @@ LaTeX Font Info:    External font `cmex7' loaded for size
  [1
 
 ]
+\degreefield=\skip58
 LaTeX Font Info:    External font `cmex7' loaded for size
-(Font)              <6> on input line 90.
+(Font)              <6> on input line 94.
 
-Overfull \hbox (1.42268pt too wide) in paragraph at lines 100--102
-[]$[]$ $[]$ 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 111--114
+Underfull \hbox (badness 10000) in paragraph at lines 115--118
 
  []
 
 [2]
 LaTeX Font Info:    External font `cmex7' loaded for size
-(Font)              <5> on input line 214.
+(Font)              <5> on input line 219.
 
-Underfull \hbox (badness 2772) in paragraph at lines 222--222
+Underfull \hbox (badness 2772) in paragraph at lines 227--227
 [][][][][][] [] [][][][][][] [] [][][][][][][][]$[][]\TU/LiberationSerif(1)/m/n
 /10 ), изучение его устройства и
  []
 
 
-Underfull \hbox (badness 1248) in paragraph at lines 224--224
+Underfull \hbox (badness 1248) in paragraph at lines 229--229
 []|\TU/LiberationSerif(1)/m/n/10 Установка и тестирование RGBMocap, оценка приг
 одности
  []
 
 
-Underfull \hbox (badness 7814) in paragraph at lines 226--226
+Underfull \hbox (badness 7814) in paragraph at lines 231--231
 []|\TU/LiberationSerif(1)/m/n/10 Изучение анатомии кисти и схемы 21 ключевой то
 чки
  []
 
 
-Underfull \hbox (badness 4886) in paragraph at lines 232--232
+Underfull \hbox (badness 4886) in paragraph at lines 237--237
 []|\TU/LiberationSerif(1)/m/n/10 Реализация математики поворотов: минимальный п
 оворот
  []
@@ -544,10 +540,10 @@ Package rerunfilecheck Info: File `diary.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 12292 strings out of 469438
- 249284 string characters out of 5471046
+ 12293 strings out of 469438
+ 249295 string characters out of 5471046
  713637 words of memory out of 5000000
- 40739 multiletter control sequences out of 15000+600000
+ 40740 multiletter control sequences out of 15000+600000
  632932 words of font info for 95 fonts, out of 8000000 for 9000
  682 hyphenation exceptions out of 8191
  73i,12n,93p,282b,342s stack positions out of 10000i,1000n,20000p,200000b,200000s
