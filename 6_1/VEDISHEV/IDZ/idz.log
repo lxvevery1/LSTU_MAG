@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.5.25)  13 DEC 2026 16:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.5.25)  13 DEC 2026 17:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1572,8 +1572,8 @@ LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
  [2] [3] (./parts/01.tex
 [4] [5]) (./parts/02.tex [6]) (./parts/03.tex [7] [8]) (./parts/04.tex [9]
 [10]) (./parts/05.tex [11] [12{/usr/share/texmf-dist/fonts/enc/dvips/newtx/ntx-
-ot1-tlf.enc}]) (./parts/06.tex [13] [14]) (./parts/07.tex [15] [16] [17])
-(./parts/08.tex [18] [19]) [20] [21] (./idz.aux)
+ot1-tlf.enc}]) (./parts/06.tex [13] [14]) (./parts/07.tex [15] [16])
+(./parts/08.tex [17] [18] [19]) [20] [21] (./idz.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
@@ -1583,14 +1583,14 @@ L3 programming layer <2020/03/25>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `idz.out' has not changed.
-(rerunfilecheck)             Checksum: FAF732E9BFEC28FA243CD9BAF5A6EAAA;3418.
+(rerunfilecheck)             Checksum: DCEE8A19C0ED67EF645ACD16899CCA62;3420.
  ) 
 Here is how much of TeX's memory you used:
- 32748 strings out of 468980
- 575123 string characters out of 5462461
- 983298 words of memory out of 5000000
- 60655 multiletter control sequences out of 15000+600000
- 677796 words of font info for 188 fonts, out of 8000000 for 9000
+ 32747 strings out of 468980
+ 575088 string characters out of 5462461
+ 983533 words of memory out of 5000000
+ 60657 multiletter control sequences out of 15000+600000
+ 679609 words of font info for 193 fonts, out of 8000000 for 9000
  430 hyphenation exceptions out of 8191
  84i,10n,94p,1000b,918s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texmf
@@ -1601,10 +1601,10 @@ b></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm2074.pfb></usr/share/t
 exmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texmf-dist/fonts/type
 1/public/newtx/txsys.pfb></usr/share/texmf-dist/fonts/type1/public/newtx/ztmr.p
 fb>
-Output written on idz.pdf (21 pages, 223304 bytes).
+Output written on idz.pdf (21 pages, 230074 bytes).
 PDF statistics:
- 285 PDF objects out of 1000 (max. 8388607)
- 240 compressed objects within 3 object streams
- 87 named destinations out of 1000 (max. 500000)
+ 276 PDF objects out of 1000 (max. 8388607)
+ 231 compressed objects within 3 object streams
+ 78 named destinations out of 1000 (max. 500000)
  28778 words of extra memory for PDF output out of 29859 (max. 10000000)
 
