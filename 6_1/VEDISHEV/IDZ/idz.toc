@@ -26,39 +26,31 @@
 \contentsline {subsection}{\numberline {4.3}Управление уровнем услуг}{9}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Управление доступностью}{10}{subsection.4.4}%
 \contentsline {subsection}{\numberline {4.5}Управление мощностями}{10}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}Управление непрерывностью ИТ-услуг}{11}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.6}Управление непрерывностью ИТ-услуг}{10}{subsection.4.6}%
 \contentsline {subsection}{\numberline {4.7}Управление информационной безопасностью}{11}{subsection.4.7}%
 \contentsline {subsection}{\numberline {4.8}Управление подрядчиками}{11}{subsection.4.8}%
 \contentsline {section}{\numberline {5}Управление изменениями и рисками}{12}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Эффективное планирование и управление потоком изменений}{12}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Управление рисками, связанными с изменением услуг}{12}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Успешное внедрение изменений, отражающих новые требования бизнеса}{12}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Обеспечение качественных и актуальных знаний}{13}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Контроль за используемыми сервисными активами}{13}{subsection.5.5}%
-\contentsline {section}{\numberline {6}Управление активами, конфигурациями и релизами}{13}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Планирование и поддержка преобразования}{13}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Управление изменениями}{14}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Управление сервисными активами и конфигурациями}{14}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Управление релизами и развёртыванием}{14}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Подтверждение и тестирование услуг}{14}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}Оценка изменений}{15}{subsection.6.6}%
-\contentsline {subsection}{\numberline {6.7}Управление знаниями}{15}{subsection.6.7}%
-\contentsline {section}{\numberline {7}Эксплуатация услуги архива видеонаблюдения}{15}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Управление событиями}{15}{subsection.7.1}%
+\contentsline {subsection}{\numberline {5.1}Управление рисками, связанными с изменением услуг}{12}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Контроль за используемыми сервисными активами}{13}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Управление активами, конфигурациями и релизами}{14}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Определение конфигурации}{14}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Критерий смены конфигурации}{15}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Эксплуатация услуги архива видеонаблюдения}{16}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Управление событиями}{16}{subsection.7.1}%
 \contentsline {subsection}{\numberline {7.2}Управление инцидентами}{16}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Управление запросами на обслуживание}{16}{subsection.7.3}%
-\contentsline {subsection}{\numberline {7.4}Управление проблемами}{16}{subsection.7.4}%
-\contentsline {subsection}{\numberline {7.5}Управление доступом}{16}{subsection.7.5}%
-\contentsline {subsection}{\numberline {7.6}Служба поддержки пользователей}{17}{subsection.7.6}%
-\contentsline {subsection}{\numberline {7.7}Управление технической поддержкой}{17}{subsection.7.7}%
-\contentsline {subsection}{\numberline {7.8}Управление приложениями}{17}{subsection.7.8}%
-\contentsline {subsection}{\numberline {7.9}Управление эксплуатацией ИТ}{17}{subsection.7.9}%
-\contentsline {subsection}{\numberline {7.10}Результаты эксплуатации}{18}{subsection.7.10}%
-\contentsline {section}{\numberline {8}Непрерывное улучшение услуги}{18}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Меры по совершенствованию услуг}{18}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Факторы совершенствования услуг}{18}{subsection.8.2}%
+\contentsline {subsection}{\numberline {7.3}Управление запросами на обслуживание}{17}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Управление проблемами}{17}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Управление доступом}{17}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Служба поддержки пользователей}{18}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Управление технической поддержкой}{18}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7.8}Управление приложениями}{18}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7.9}Управление эксплуатацией ИТ}{18}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7.10}Результаты эксплуатации}{19}{subsection.7.10}%
+\contentsline {section}{\numberline {8}Непрерывное улучшение услуги}{19}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Меры по совершенствованию услуг}{19}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Факторы совершенствования услуг}{19}{subsection.8.2}%
 \contentsline {subsection}{\numberline {8.3}Измерение текущей деятельности поставщика услуг}{19}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}Факторы, связанные с результатами}{19}{subsection.8.4}%
-\contentsline {subsection}{\numberline {8.5}Совершенствование процессов, услуг и инфраструктуры}{19}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.4}Факторы, связанные с результатами}{20}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Совершенствование процессов, услуг и инфраструктуры}{20}{subsection.8.5}%
 \contentsline {section}{Заключение}{20}{subsection.8.5}%
-\contentsline {section}{Список источников}{20}{subsection.8.5}%
+\contentsline {section}{Список источников}{21}{subsection.8.5}%
