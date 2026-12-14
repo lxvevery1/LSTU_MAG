@@ -10,6 +10,7 @@
 \usepackage{ltablex}
 \usepackage{booktabs}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage{indentfirst}
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -19,7 +20,12 @@
 \usepackage{float}
 \usepackage{tocloft}
 \usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows}
 \usepackage{newtxtext,newtxmath}
+
+% Размеры формул по стандарту: индексы 10,5 и 7 пт.
+\DeclareMathSizes{14.4}{14.4}{10.5}{7}
 
 \titleformat{\section}
   {\normalfont\bfseries}
@@ -38,9 +44,9 @@
 \captionsetup{justification=centering}
 \renewcommand{\ttdefault}{cmtt}
 \keepXColumns
-\setlength{\parindent}{3em}
-\newgeometry{left=2.5cm,right=2.5cm,top=3cm,bottom=2.5cm}
-\graphicspath{{../}{./}{./images/}}
+\setlength{\parindent}{1.25cm}
+\newgeometry{left=2.5cm,right=2cm,top=2cm,bottom=2cm}
+\graphicspath{{../}{./}{./images/}{./img/}}
 
 \renewcommand{\contentsname}{\hspace*{4em}{\small Содержание}}
 \setlength{\cftbeforesecskip}{0.5em}
@@ -63,6 +69,36 @@
     \refstepcounter{figure}
     \caption*{Рисунок \thefigure\ — #3}
     \label{#4}
+  \end{figure}
+}
+
+% Пара «исходное изображение | результат в Blender».
+\newcommand{\pairfigure}[6]{%
+  % #1 левый файл, #2 правый файл, #3 высота, #4 доля левой колонки,
+  % #5 подпись, #6 метка
+  \begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{#4\textwidth}
+      \centering
+      \IfFileExists{#1}{%
+        \includegraphics[height=#3,keepaspectratio]{#1}%
+      }{%
+        \fbox{\parbox[c][#3][c]{0.9\linewidth}{\centering\itshape
+          Место для рисунка\\ \texttt{\detokenize{#1}}}}%
+      }
+    \end{minipage}\hfill
+    \begin{minipage}[c]{\dimexpr\textwidth-#4\textwidth-1em\relax}
+      \centering
+      \IfFileExists{#2}{%
+        \includegraphics[height=#3,keepaspectratio]{#2}%
+      }{%
+        \fbox{\parbox[c][#3][c]{0.9\linewidth}{\centering\itshape
+          Место для рисунка\\ \texttt{\detokenize{#2}}}}%
+      }
+    \end{minipage}
+    \refstepcounter{figure}
+    \caption*{Рисунок \thefigure\ — #5}
+    \label{#6}
   \end{figure}
 }
 
@@ -104,20 +140,26 @@
 \textbf{Кафедра} \hspace{2em} автоматизированных систем управления
 \end{minipage}
 
-\vspace{6em}
+\vspace{3em}
 
 \begin{center}
-\textbf{ОТЧЁТ ПО ПРАКТИКЕ} \\
-по дисциплине \\ <<Прикладные задачи искусственного интеллекта>>
+\textbf{ОТЧЕТ} \\
+о производственной практике \\
+<<Проектно-технологическая практика>> \\
+в ПАО "НЛМК"
 \end{center}
 
-\vspace{6em}
+\vspace{3em}
 
 \noindent
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c r }
     Студент М-РИТ-25-1 & \makebox[4cm]{\hrulefill} & Станиславчук С.М. \\[2em]
-Руководитель & \\
-Профессор & \makebox[4cm]{\hrulefill} & Седых И.А. \\
+    Руководитель от кафедры & \makebox[4cm]{\hrulefill} & Домашнев П.В. \\
+    \\
+Руководитель ВКР & \\
+канд. техн. наук & \makebox[4cm]{\hrulefill} & Гаев Л.В. \\
+    \\
+Руководитель от предприятия & \makebox[4cm]{\hrulefill} & КТО? \\
 \end{tabular*}
 
 \vfill
@@ -126,6 +168,127 @@
 \end{center}
 
 \thispagestyle{empty}
+
+% ==================== Задание на практику ====================
+\newpage
+\thispagestyle{empty}
+\begingroup
+\normalsize
+\setstretch{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.15em}
+% Межсловные пробелы тянутся автоматически, как при выравнивании по ширине в Word.
+\setlength{\emergencystretch}{3em}
+\setlength{\spaceskip}{0.3333em plus 0.35em minus 0.25em}
+\sloppy
+
+\begin{center}
+  Липецкий государственный технический университет\\[0.35em]
+  Институт компьютерных наук\\[0.35em]
+  Кафедра автоматизированных систем управления
+\end{center}
+
+\vspace{0.6em}
+
+\begin{center}
+  \textbf{ЗАДАНИЕ НА ПРОИЗВОДСТВЕННУЮ ПРАКТИКУ}
+\end{center}
+
+\vspace{0.3em}
+
+\newcommand{\formfield}[2][\linewidth]{%
+  \underline{\makebox[#1][l]{\strut #2}}}
+
+\newlength{\fname}
+\settowidth{\fname}{Станиславчуку Сергею Михайловичу}
+\addtolength{\fname}{10pt}
+\newlength{\lstudent}
+\settowidth{\lstudent}{Студенту\ }
+\newlength{\lgrp}
+\settowidth{\lgrp}{группы\ }
+\newlength{\formgap}
+\settowidth{\formgap}{\quad}
+\newlength{\ldirection}
+\settowidth{\ldirection}{Направление\ }
+\newlength{\fsupervisor}
+\settowidth{\fsupervisor}{Канд. техн. наук, доц. Домашнев П.В.}
+\addtolength{\fsupervisor}{4pt}
+\newlength{\fstudent}
+\settowidth{\fstudent}{Станиславчук С.М.}
+\addtolength{\fstudent}{10pt}
+
+\noindent
+Студенту\ \formfield[\fname]{Станиславчуку Сергею Михайловичу}%
+\hspace{\formgap}%
+группы\ \formfield[\dimexpr\linewidth-\lstudent-\fname-\formgap-\lgrp\relax]%
+  {М-РИТ-25-1}
+
+\vspace{0.3em}
+
+\noindent
+Направление\ \formfield[\dimexpr\linewidth-\ldirection\relax]%
+  {09.04.01 «Информатика и вычислительная техника»}
+
+\vspace{0.4em}
+
+\noindent\textbf{Изучить информацию по общей программе практики:}
+
+\noindent 1. Структуру, деятельность, продукты для анализа бизнес-процессов,
+задачи подразделения.
+
+\noindent 2. Используемые на предприятии и в подразделении средства
+автоматизации.
+
+\noindent 3. Действующий порядок разработки и использования средств
+автоматизации: техническую политику предприятия в области систем
+автоматизации, инструменты реализации технической политики, требования к
+компонентам систем автоматизации и т.п.
+
+\vspace{0.3em}
+
+\noindent
+Выполнить индивидуальное задание по разработке конвейера захвата положения
+кисти по видео с экспортом анимации в текстовый формат:
+
+\noindent 1. Изучить возможности MediaPipe Hand Landmarker и схему 21 ключевой
+точки кисти.
+
+\noindent 2. Разработать 2D- и 3D-риг кисти, прямую кинематику и математику
+поворотов.
+
+\noindent 3. Реализовать экспорт анимации в формат BVH и проверить импорт
+результата в Blender.
+
+\vspace{0.6em}
+
+\noindent
+Руководитель практики от ЛГТУ\ \formfield[\fsupervisor]%
+  {Канд. техн. наук, доц. Домашнев П.В.}
+
+\vspace{0.3em}
+
+\noindent
+Задание принял к исполнению студент\ \formfield[\fstudent]{Станиславчук С.М.}
+
+\endgroup
+
+% ==================== Аннотация ====================
+\newpage
+\textbf{Аннотация}
+
+\vspace{0.35em}
+
+\indent С. 20. Ил. 4. Табл. 2. Литература 5 назв.
+
+\vspace{0.35em}
+
+Документ включает в себя описание характеристик предприятия и выполнение
+задания, выданного руководителем практики. Содержание указанных разделов
+соответствует стандартам ЕСПД (Единая система программной документации)
+соответствующих наименований. В работе рассмотрены основные этапы выполнения
+задания, включая разработку конвейера захвата движения кисти на языке Python
+с использованием MediaPipe, OpenCV и NumPy и экспорт анимации в формат BVH
+для Blender.
 
 \newpage
 \tableofcontents
@@ -171,6 +334,7 @@ HandLandmarker, а языковая модель в итоговом решен�
 \end{itemize}
 
 % ---------------------------------------------------------------------------
+\clearpage
 \section{Постановка задачи}
 
 Исходная идея проекта описана в постановке: нужно получить две программы.
@@ -193,6 +357,7 @@ HandLandmarker, а языковая модель в итоговом решен�
 \end{itemize}
 
 % ---------------------------------------------------------------------------
+\clearpage
 \section{Обзор инструментов}
 
 \subsection{MediaPipe HandLandmarker}
@@ -205,7 +370,7 @@ MediaPipe HandLandmarker возвращает 21 ключевую точку к�
 \begin{itemize}
     \item \texttt{hand\_landmarks} — координаты в пикселях изображения и
           нормированная глубина $z$;
-    \item \texttt{hand\_world\_landmarks} — 21 точка в метрах в системе
+    \item \texttt{hand\_\allowbreak world\_\allowbreak landmarks} — 21 точка в метрах в системе
           координат кисти.
 \end{itemize}
 Именно второй набор используется для построения объёмного рига.
@@ -228,6 +393,7 @@ Blender импортирует BVH через \texttt{File \textrightarrow{} Imp
 ретаргетить на персонажа.
 
 % ---------------------------------------------------------------------------
+\clearpage
 \section{Архитектура решения}
 
 Программа оформлена как пакет \texttt{hand\_bvh}. Модули разделены по
@@ -257,14 +423,59 @@ Blender импортирует BVH через \texttt{File \textrightarrow{} Imp
 % чтобы нумерация таблиц оставалась сквозной.
 \addtocounter{table}{-1}
 
-Общий поток данных:
-\begin{center}
-\small
-фото/видео $\rightarrow$ 21 точка $\rightarrow$ метры, система BVH
-$\rightarrow$ риг и повороты $\rightarrow$ сглаживание $\rightarrow$ BVH.
-\end{center}
+Общий поток данных показан на рисунке~\ref{fig:data_flow}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\small,
+        node distance=5mm,
+        stage/.style={
+            draw, rounded corners=2pt, fill=blue!4,
+            minimum width=11.4cm, minimum height=9mm,
+            align=center, inner sep=3pt
+        },
+        io/.style={stage, fill=green!8},
+        note/.style={
+            draw, dashed, rounded corners=2pt, fill=orange!10,
+            align=center, font=\footnotesize, text width=3.2cm, inner sep=3pt
+        },
+        arr/.style={-latex, thick},
+        dasharr/.style={-latex, dashed, thick}
+    ]
+        \node[io] (src) {Фото / видео};
+        \node[stage, below=of src] (det)
+            {MediaPipe HandLandmarker: 21 ключевая точка\\
+             \footnotesize видео: отбраковка кадров и заполнение пропусков};
+        \node[stage, below=of det] (conv)
+            {Перевод в метры и систему BVH: $(x, -y, -z)$, ось $Y$ вверх};
+        \node[stage, below=of conv] (rig)
+            {Риг кисти и решение поворотов};
+        \node[stage, below=of rig] (smooth)
+            {Сглаживание поворотов и перемещения корня};
+        \node[io, below=of smooth] (bvh)
+            {Файл BVH: иерархия и/или покадровая анимация};
+        \node[io, below=of bvh] (blender)
+            {Blender: арматура и действие};
+
+        \node[note, right=6mm of bvh] (json)
+            {JSON\\диагностика и метрики};
+
+        \draw[arr] (src) -- (det);
+        \draw[arr] (det) -- (conv);
+        \draw[arr] (conv) -- (rig);
+        \draw[arr] (rig) -- (smooth);
+        \draw[arr] (smooth) -- (bvh);
+        \draw[arr] (bvh) -- (blender);
+        \draw[dasharr] (bvh.east) -- (json.west);
+    \end{tikzpicture}
+    \refstepcounter{figure}
+    \caption*{Рисунок \thefigure\ — Общий поток данных}
+    \label{fig:data_flow}
+\end{figure}
 
 % ---------------------------------------------------------------------------
+\clearpage
 \section{Реализация}
 
 \subsection{Детекция точек}
@@ -278,14 +489,14 @@ $\rightarrow$ риг и повороты $\rightarrow$ сглаживание $\
 
 Для фотографии строится риг из 16 костей: корень-запястье и пять цепочек по
 три фаланги. В плоском 2D-режиме поза задаётся только поворотами вокруг оси
-$Z$; в объёмном 3D-режиме — тремя поворотами. Rest-поза — «выпрямленная»
-кисть: метакарпали направлены как на фотографии, а фаланги их продолжают.
+$Z$; в объёмном 3D-режиме — тремя поворотами.
+Rest-поза: метакарпали направлены как на фотографии, а фаланги их продолжают.
 
-Для видео используется расширенный риг из 21 кости: у каждого пальца
-появляется собственный метакарпальный сустав, расположенный в запястье
-(смещение равно нулю) и нацеливающий следующую кость на соответствующую
-MCP-точку. Благодаря этому воспроизводятся все 21 точка, включая подвижное
-основание большого пальца, которое жёсткими смещениями описать нельзя.
+Для видео используется расширенный риг из 21 кости: у каждого пальца появляется
+собственный метакарпальный сустав, расположенный в запястье и нацеливающий
+следующую кость на соответствующую MCP-точку (metacapophalangeal joint).
+Благодаря этому воспроизводится каждая из 21 точек, включая подвижное основание
+большого пальца, которое жёсткими смещениями описать нельзя.
 
 Длины костей берутся как медианы по всем валидным кадрам видео. Медиана
 устойчива к выбросам, поэтому несколько некорректных кадров не портят скелет.
@@ -313,7 +524,7 @@ $\mathbf{b}$, строится через векторное произведе�
     \item Детекция 21 точки на каждом кадре в режиме \texttt{VIDEO}.
     \item Отбраковка кадров, на которых MediaPipe поставил чужую метку
           \texttt{Left/Right}: вместе с меткой библиотека зеркалит
-          \texttt{hand\_world\_landmarks}, что даёт скачки ориентации около
+          \texttt{hand\_\allowbreak world\_\allowbreak landmarks}, что даёт скачки ориентации около
           $180^\circ$.
     \item Отбраковка изолированных выбросов ориентации: если кадр отличается
           от обоих соседей сильнее, чем соседи друг от друга, его глубина
@@ -364,17 +575,15 @@ $\mathbf{b}$, строится через векторное произведе�
 \end{itemize}
 
 % ---------------------------------------------------------------------------
+\clearpage
 \section{Результаты}
 
 \subsection{Исходные данные}
 
 В качестве исходного материала использовалось видео
-\texttt{hand\_pose\_left.mp4}, снятое на бытовую камеру от первого лица.
-Кадр исходного видео приведён на рисунке~\ref{fig:video_source}.
-
-\reportfigure{0.8\textwidth}{fig_video_source.png}%
-  {Исходное видео с кистью}%
-  {fig:video_source}
+\texttt{hand\_\allowbreak pose\_\allowbreak left.mp4}, снятое на бытовую камеру от первого лица.
+Кадры исходного видео и восстановленные по ним позы рига в Blender
+показаны на рисунках~\ref{fig:video_open} и~\ref{fig:video_fist}.
 
 \subsection{Фотография: риг кисти}
 
@@ -385,7 +594,7 @@ $\mathbf{b}$, строится через векторное произведе�
 рисунке~\ref{fig:photo_rig} показаны исходное фото кистей и результат в
 Blender.
 
-\reportfigure{0.95\textwidth}{fig_photo_rig.png}%
+\pairfigure{img/hand_woman_photo.jpg}{img/hand_woman_blender.png}{5.5cm}{0.32}%
   {Исходное фото кистей (слева) и полученный риг в Blender (справа)}%
   {fig:photo_rig}
 
@@ -399,7 +608,7 @@ Blender.
     \refstepcounter{table}
     \caption*{\raggedleft Таблица \thetable\ --- Параметры видео и результат обработки}
     \label{tab:video}
-    \begin{tabular}{lr}
+    \begin{tabularx}{\linewidth}{@{}Xr@{}}
         \toprule
         Параметр & Значение \\
         \midrule
@@ -419,7 +628,7 @@ Blender.
         Ошибка FK после сглаживания (среднее / максимум) & 20{,}2 / 53{,}8 мм \\
         Костей в видео-риге & 21 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 Ошибка после сглаживания больше ошибки до него — это ожидаемо: сглаженные
@@ -430,14 +639,20 @@ $32$--$38^\circ$ на 99-м процентиле и в максимуме) пр�
 трекинга.
 
 Результат импортируется в Blender: арматура содержит 21 кость, действие —
-167 ключевых кадров (диапазон 1--167). На рисунке~\ref{fig:video_animation}
-показан кадр полученной анимации в Blender.
+167 ключевых кадров (диапазон 1--167). На рисунке~\ref{fig:video_open}
+показано соответствие кадра видео с раскрытой кистью и позы рига в Blender,
+на рисунке~\ref{fig:video_fist} — то же для кадра с кулаком.
 
-\reportfigure{0.95\textwidth}{fig_video_animation.png}%
-  {Видео и полученная анимация в Blender}%
-  {fig:video_animation}
+\pairfigure{img/hand_from_video_frame.png}{img/hand_blender.png}{6.0cm}{0.40}%
+  {Кадр видео с раскрытой кистью (слева) и восстановленная поза рига в Blender (справа)}%
+  {fig:video_open}
+
+\pairfigure{img/fist_from_video_frame.png}{img/fist_blender.png}{5.6cm}{0.45}%
+  {Кадр видео с кулаком (слева) и восстановленная поза рига в Blender (справа)}%
+  {fig:video_fist}
 
 % ---------------------------------------------------------------------------
+\clearpage
 \section{Ограничения и направления развития}
 
 \begin{itemize}
@@ -456,6 +671,7 @@ $32$--$38^\circ$ на 99-м процентиле и в максимуме) пр�
 \end{itemize}
 
 % ---------------------------------------------------------------------------
+\clearpage
 \section{Заключение}
 
 В ходе практики разработан конвейер, который по фотографии и по видео
