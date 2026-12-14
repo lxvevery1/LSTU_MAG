@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.5.25)  14 DEC 2026 13:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.5.25)  14 DEC 2026 14:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1291,12 +1291,12 @@ LaTeX Info: Redefining \not on input line 2995.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 LaTeX Font Info:    Trying to load font information for T2A+ntxtlf on input lin
-e 117.
-LaTeX Font Info:    No file T2Antxtlf.fd. on input line 117.
+e 119.
+LaTeX Font Info:    No file T2Antxtlf.fd. on input line 119.
 
 
 LaTeX Font Warning: Font shape `T2A/ntxtlf/m/n' undefined
-(Font)              using `T2A/cmr/m/n' instead on input line 117.
+(Font)              using `T2A/cmr/m/n' instead on input line 119.
 
 (./practice_report.aux
 Package babel Info: 'russian' activates 'russian' shorthands.
@@ -1304,54 +1304,54 @@ Package babel Info: 'russian' activates 'russian' shorthands.
 )
 \openout1 = `practice_report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 117.
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 119.
 LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line
- 117.
+ 119.
  (/usr/share/texmf-dist/tex/latex/newtx/omlntxmi.fd
 File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
 )
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 117.
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 117.
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 117.
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 117.
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 117.
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 119.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-117.
+119.
 
 (/usr/share/texmf-dist/tex/latex/newtx/untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 117.
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 117.
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 117.
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 119.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 119.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 117.
+ 119.
 
 (/usr/share/texmf-dist/tex/latex/newtx/lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 119.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 117.
+e 119.
 
 (/usr/share/texmf-dist/tex/latex/newtx/lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 117.
-LaTeX Info: Redefining \th on input line 117.
+LaTeX Font Info:    ... okay on input line 119.
+LaTeX Info: Redefining \th on input line 119.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1387,21 +1387,21 @@ LaTeX Info: Redefining \th on input line 117.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 117.
+Package hyperref Info: Link coloring OFF on input line 119.
 (./practice_report.out) (./practice_report.out)
 \@outlinefile=\write4
 \openout4 = `practice_report.out'.
 
-LaTeX Info: Redefining \microtypecontext on input line 117.
-Package microtype Info: Applying patch `item' on input line 117.
-Package microtype Info: Applying patch `toc' on input line 117.
-Package microtype Info: Applying patch `eqnum' on input line 117.
+LaTeX Info: Redefining \microtypecontext on input line 119.
+Package microtype Info: Applying patch `item' on input line 119.
+Package microtype Info: Applying patch `toc' on input line 119.
+Package microtype Info: Applying patch `eqnum' on input line 119.
 
 
-Package microtype Warning: Unable to apply patch `footnote' on input line 117.
+Package microtype Warning: Unable to apply patch `footnote' on input line 119.
 
-Package microtype Info: Applying patch `verbatim' on input line 117.
-LaTeX Info: Redefining \microtypesetup on input line 117.
+Package microtype Info: Applying patch `verbatim' on input line 119.
+LaTeX Info: Redefining \microtypesetup on input line 119.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1448,102 +1448,102 @@ Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@mv@tabular=\count374
 \c@mv@boldtabular=\count375
-LaTeX Info: Command `\dddot' is already robust on input line 117.
-LaTeX Info: Command `\ddddot' is already robust on input line 117.
-<~/programmer/++Programmer/5_1/LSTU.jpg, id=90, 42.705pt x 63.729pt>
+LaTeX Info: Command `\dddot' is already robust on input line 119.
+LaTeX Info: Command `\ddddot' is already robust on input line 119.
+<~/programmer/++Programmer/5_1/LSTU.jpg, id=91, 42.705pt x 63.729pt>
 File: ~/programmer/++Programmer/5_1/LSTU.jpg Graphic file (type jpg)
 <use ~/programmer/++Programmer/5_1/LSTU.jpg>
 Package pdftex.def Info: ~/programmer/++Programmer/5_1/LSTU.jpg  used on input 
-line 122.
+line 124.
 (pdftex.def)             Requested size: 42.70488pt x 63.72884pt.
 
-Overfull \hbox (38.01276pt too wide) in paragraph at lines 122--123
+Overfull \hbox (38.01276pt too wide) in paragraph at lines 124--125
 [][] 
  []
 
 LaTeX Font Info:    Trying to load font information for OT1+minntx on input lin
-e 132.
+e 134.
 (/usr/share/texmf-dist/tex/latex/newtx/ot1minntx.fd
 File: ot1minntx.fd 2023/09/09 v1.1 font definition file for OT1/minntx
 )
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 14.4pt on input line 132.
+(Font)              scaled to size 14.4pt on input line 134.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `minntx' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 10.5pt on input line 132.
+(Font)              scaled to size 10.5pt on input line 134.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 7.0pt on input line 132.
+(Font)              scaled to size 7.0pt on input line 134.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 14.4pt on input line 132.
+(Font)              scaled to size 14.4pt on input line 134.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 10.5pt on input line 132.
+(Font)              scaled to size 10.5pt on input line 134.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 7.0pt on input line 132.
+(Font)              scaled to size 7.0pt on input line 134.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 14.4pt on input line 132.
+(Font)              scaled to size 14.4pt on input line 134.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 10.5pt on input line 132.
+(Font)              scaled to size 10.5pt on input line 134.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 7.0pt on input line 132.
+(Font)              scaled to size 7.0pt on input line 134.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 14.4pt on input line 132.
+(Font)              scaled to size 14.4pt on input line 134.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 10.5pt on input line 132.
+(Font)              scaled to size 10.5pt on input line 134.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 7.0pt on input line 132.
+(Font)              scaled to size 7.0pt on input line 134.
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-132.
+134.
 
 (/usr/share/texmf-dist/tex/latex/newtx/untxmia.fd
 File: untxmia.fd 2024/04/09 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 14.4pt on input line 132.
+(Font)              scaled to size 14.4pt on input line 134.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 10.5pt on input line 132.
+(Font)              scaled to size 10.5pt on input line 134.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 7.0pt on input line 132.
+(Font)              scaled to size 7.0pt on input line 134.
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-132.
+134.
 
 (/usr/share/texmf-dist/tex/latex/newtx/untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 14.4pt on input line 132.
+(Font)              scaled to size 14.4pt on input line 134.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 10.5pt on input line 132.
+(Font)              scaled to size 10.5pt on input line 134.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 7.0pt on input line 132.
+(Font)              scaled to size 7.0pt on input line 134.
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-132.
+134.
 
 (/usr/share/texmf-dist/tex/latex/newtx/untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 14.4pt on input line 132.
+(Font)              scaled to size 14.4pt on input line 134.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 10.5pt on input line 132.
+(Font)              scaled to size 10.5pt on input line 134.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 7.0pt on input line 132.
+(Font)              scaled to size 7.0pt on input line 134.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 14.4pt on input line 132.
+(Font)              scaled to size 14.4pt on input line 134.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 10.5pt on input line 132.
+(Font)              scaled to size 10.5pt on input line 134.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 7.0pt on input line 132.
+(Font)              scaled to size 7.0pt on input line 134.
 
-Overfull \hbox (51.64203pt too wide) in paragraph at lines 120--133
+Overfull \hbox (51.64203pt too wide) in paragraph at lines 122--135
 []$[]$ 
  []
 
 
 LaTeX Font Warning: Font shape `T2A/ntxtlf/b/n' undefined
-(Font)              using `T2A/ntxtlf/m/n' instead on input line 139.
+(Font)              using `T2A/ntxtlf/m/n' instead on input line 141.
 
 [1
 
@@ -1573,18 +1573,18 @@ LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
 
  [4]
 LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input lin
-e 322.
+e 326.
 
 (/usr/share/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
 File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
 )
 LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
-(Font)              scaled to size 14.4pt on input line 322.
+(Font)              scaled to size 14.4pt on input line 326.
  [5{/usr/share/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc}] [6] [7
 
 ]
 LaTeX Font Info:    Trying to load font information for T2A+cmtt on input line 
-367.
+371.
 
 (/usr/share/texmf-dist/tex/latex/cyrillic/t2acmtt.fd
 File: t2acmtt.fd 2001/08/11 v1.0a Computer Modern Cyrillic font definitions
@@ -1601,106 +1601,106 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 {/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 12.0pt on input line 451.
+(Font)              scaled to size 12.0pt on input line 455.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 8.8pt on input line 451.
+(Font)              scaled to size 8.8pt on input line 455.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 451.
+(Font)              scaled to size 6.6pt on input line 455.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 12.0pt on input line 451.
+(Font)              scaled to size 12.0pt on input line 455.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 8.8pt on input line 451.
+(Font)              scaled to size 8.8pt on input line 455.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 6.6pt on input line 451.
+(Font)              scaled to size 6.6pt on input line 455.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 12.0pt on input line 451.
+(Font)              scaled to size 12.0pt on input line 455.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 8.8pt on input line 451.
+(Font)              scaled to size 8.8pt on input line 455.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.6pt on input line 451.
+(Font)              scaled to size 6.6pt on input line 455.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 12.0pt on input line 451.
+(Font)              scaled to size 12.0pt on input line 455.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 8.8pt on input line 451.
+(Font)              scaled to size 8.8pt on input line 455.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 451.
+(Font)              scaled to size 6.6pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 12.0pt on input line 451.
+(Font)              scaled to size 12.0pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 8.8pt on input line 451.
+(Font)              scaled to size 8.8pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.6pt on input line 451.
+(Font)              scaled to size 6.6pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 12.0pt on input line 451.
+(Font)              scaled to size 12.0pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 8.8pt on input line 451.
+(Font)              scaled to size 8.8pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.6pt on input line 451.
+(Font)              scaled to size 6.6pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 12.0pt on input line 451.
+(Font)              scaled to size 12.0pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 8.8pt on input line 451.
+(Font)              scaled to size 8.8pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.6pt on input line 451.
+(Font)              scaled to size 6.6pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 12.0pt on input line 451.
+(Font)              scaled to size 12.0pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 8.8pt on input line 451.
+(Font)              scaled to size 8.8pt on input line 455.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.6pt on input line 451.
+(Font)              scaled to size 6.6pt on input line 455.
  [9
 
 ] [10]
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 14.4pt on input line 506.
+(Font)              scaled to size 14.4pt on input line 510.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 10.5pt on input line 506.
+(Font)              scaled to size 10.5pt on input line 510.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 7.0pt on input line 506.
+(Font)              scaled to size 7.0pt on input line 510.
  [11
 
 {/usr/share/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}] [12] [13] [14]
-<img/hand_woman_photo.jpg, id=203, 642.4pt x 963.6pt>
+<img/hand_woman_photo.jpg, id=204, 642.4pt x 963.6pt>
 File: img/hand_woman_photo.jpg Graphic file (type jpg)
 <use img/hand_woman_photo.jpg>
-Package pdftex.def Info: img/hand_woman_photo.jpg  used on input line 599.
+Package pdftex.def Info: img/hand_woman_photo.jpg  used on input line 603.
 (pdftex.def)             Requested size: 104.32504pt x 156.49014pt.
-<img/hand_woman_blender.png, id=204, 1104.125pt x 611.28375pt>
+<img/hand_woman_blender.png, id=205, 1104.125pt x 611.28375pt>
 File: img/hand_woman_blender.png Graphic file (type png)
 <use img/hand_woman_blender.png>
-Package pdftex.def Info: img/hand_woman_blender.png  used on input line 599.
+Package pdftex.def Info: img/hand_woman_blender.png  used on input line 603.
 (pdftex.def)             Requested size: 282.65167pt x 156.49014pt.
 
 pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
  been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.608     \refstepcounter{table}
+l.612     \refstepcounter{table}
                                  [15
 
  <./img/hand_woman_photo.jpg> <./img/hand_woman_blender.png>]
-<img/hand_from_video_frame.png, id=218, 728.7225pt x 735.74875pt>
+<img/hand_from_video_frame.png, id=219, 728.7225pt x 735.74875pt>
 File: img/hand_from_video_frame.png Graphic file (type png)
 <use img/hand_from_video_frame.png>
-Package pdftex.def Info: img/hand_from_video_frame.png  used on input line 648.
+Package pdftex.def Info: img/hand_from_video_frame.png  used on input line 652.
 
 (pdftex.def)             Requested size: 169.08153pt x 170.71652pt.
-<img/hand_blender.png, id=219, 623.32875pt x 490.83376pt>
+<img/hand_blender.png, id=220, 623.32875pt x 490.83376pt>
 File: img/hand_blender.png Graphic file (type png)
 <use img/hand_blender.png>
-Package pdftex.def Info: img/hand_blender.png  used on input line 648.
+Package pdftex.def Info: img/hand_blender.png  used on input line 652.
 (pdftex.def)             Requested size: 216.7987pt x 170.71652pt.
  [16]
-<img/fist_from_video_frame.png, id=226, 619.31375pt x 619.31375pt>
+<img/fist_from_video_frame.png, id=227, 619.31375pt x 619.31375pt>
 File: img/fist_from_video_frame.png Graphic file (type png)
 <use img/fist_from_video_frame.png>
-Package pdftex.def Info: img/fist_from_video_frame.png  used on input line 652.
+Package pdftex.def Info: img/fist_from_video_frame.png  used on input line 656.
 
 (pdftex.def)             Requested size: 159.33568pt x 159.3356pt.
-<img/fist_blender.png, id=227, 425.59pt x 451.6875pt>
+<img/fist_blender.png, id=228, 425.59pt x 451.6875pt>
 File: img/fist_blender.png Graphic file (type png)
 <use img/fist_blender.png>
-Package pdftex.def Info: img/fist_blender.png  used on input line 652.
+Package pdftex.def Info: img/fist_blender.png  used on input line 656.
 (pdftex.def)             Requested size: 150.13412pt x 159.3356pt.
  [17 <./img/hand_from_video_frame.png> <./img/hand_blender.png> <./img/fist_fro
 m_video_frame.png> <./img/fist_blender.png>] [18
@@ -1718,13 +1718,13 @@ L3 programming layer <2020/03/25>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `practice_report.out' has not changed.
-(rerunfilecheck)             Checksum: A933EFCAEC23189282025EC46FB7897A;3742.
+(rerunfilecheck)             Checksum: 423D24458CC52A985FFE1014E4748303;3745.
  ) 
 Here is how much of TeX's memory you used:
- 32878 strings out of 468980
- 579238 string characters out of 5462461
- 973648 words of memory out of 5000000
- 60815 multiletter control sequences out of 15000+600000
+ 32880 strings out of 468980
+ 579264 string characters out of 5462461
+ 973696 words of memory out of 5000000
+ 60816 multiletter control sequences out of 15000+600000
  671979 words of font info for 179 fonts, out of 8000000 for 9000
  430 hyphenation exceptions out of 8191
  84i,11n,104p,1012b,837s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1737,10 +1737,10 @@ usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm2074.pfb></usr/share/texmf
 e1/public/newtx/txmiaX.pfb></usr/share/texmf-dist/fonts/type1/public/newtx/txsy
 s.pfb></usr/share/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texm
 f-dist/fonts/type1/public/newtx/ztmr.pfb>
-Output written on practice_report.pdf (20 pages, 2355821 bytes).
+Output written on practice_report.pdf (20 pages, 2355512 bytes).
 PDF statistics:
- 334 PDF objects out of 1000 (max. 8388607)
- 274 compressed objects within 3 object streams
- 68 named destinations out of 1000 (max. 500000)
+ 335 PDF objects out of 1000 (max. 8388607)
+ 275 compressed objects within 3 object streams
+ 69 named destinations out of 1000 (max. 500000)
  25816 words of extra memory for PDF output out of 29859 (max. 10000000)
 

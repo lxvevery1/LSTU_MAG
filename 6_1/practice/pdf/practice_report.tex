@@ -48,7 +48,9 @@
 \newgeometry{left=2.5cm,right=2cm,top=2cm,bottom=2cm}
 \graphicspath{{../}{./}{./images/}{./img/}}
 
-\renewcommand{\contentsname}{\hspace*{4em}{\small Содержание}}
+\addto\captionsrussian{%
+  \renewcommand{\contentsname}{Оглавление}%
+}
 \setlength{\cftbeforesecskip}{0.5em}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsecaftersnum}{.\hspace{2mm}}
@@ -294,7 +296,9 @@
 \tableofcontents
 \newpage
 
-\section{Введение}
+\section*{Введение}
+\phantomsection
+\addcontentsline{toc}{section}{Введение}
 
 Анимация кисти человека — одна из базовых задач трёхмерной графики. Она нужна
 в играх, тренажёрах, системах жестового управления и при создании
@@ -672,7 +676,9 @@ $32$--$38^\circ$ на 99-м процентиле и в максимуме) пр�
 
 % ---------------------------------------------------------------------------
 \clearpage
-\section{Заключение}
+\section*{Заключение}
+\phantomsection
+\addcontentsline{toc}{section}{Заключение}
 
 В ходе практики разработан конвейер, который по фотографии и по видео
 строит объёмный скелет кисти и сохраняет его в BVH. Реализованы детекция 21
@@ -690,6 +696,7 @@ $32$--$38^\circ$ на 99-м процентиле и в максимуме) пр�
 % ---------------------------------------------------------------------------
 \newpage
 \section*{Список источников}
+\phantomsection
 \addcontentsline{toc}{section}{Список источников}
 
 \begin{enumerate}
