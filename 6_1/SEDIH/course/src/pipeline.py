@@ -113,6 +113,11 @@ class HandPoseEstimator:
             )
 
     # --- служебное ---------------------------------------------------------
+    @property
+    def last_rois(self) -> list[tuple[float, float, float]]:
+        """ROI (cx, cy, size) в пикселях, использованные в последнем estimate()."""
+        return list(self._last_rois)
+
     def _timestamp(self) -> int:
         """Монотонный ts в мс; на кадр резервируем 10 мс под несколько ROI."""
         self._frame_idx += 1

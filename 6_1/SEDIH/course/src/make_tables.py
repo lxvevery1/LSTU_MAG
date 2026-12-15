@@ -54,10 +54,11 @@ def write_main(summaries: list[dict]) -> Path:
     cfgs = [c for c in ORDER if c in by_cfg] + sorted(set(by_cfg) - set(ORDER))
     lines = [
         "% автогенерация: python src/make_tables.py",
-        r"\begin{tabular}{lrrrrrr}",
-        r"\toprule",
-        r"конфигурация & PCK@0.1 & PCK@0.2 & AUC & детекция & p50, мс & лишних кистей \\",
-        r"\midrule",
+        r"\begin{tabular}{|l|r|r|r|r|r|r|}",
+        r"\hline",
+        r"\textbf{Конфигурация} & \textbf{PCK@0.1} & \textbf{PCK@0.2} & "
+        r"\textbf{AUC} & \textbf{Детекция} & \textbf{p50, мс} & \textbf{Лишних кистей} \\",
+        r"\hline",
     ]
     for c in cfgs:
         s = by_cfg[c]
@@ -66,7 +67,8 @@ def write_main(summaries: list[dict]) -> Path:
             f"{s['auc']:.3f} & {s['detection_rate'] * 100:.1f}\\,\\% & "
             f"{s['latency_p50_ms']:.0f} & {s['extra_detections']:.2f} \\\\"
         )
-    lines += [r"\bottomrule", r"\end{tabular}", ""]
+        lines.append(r"\hline")
+    lines += [r"\end{tabular}", ""]
     path = TABLES / "pck_main.tex"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -80,16 +82,19 @@ def write_size(summaries: list[dict]) -> Path:
     head = {"small<5%": "< 5\\,\\%", "mid 5-10%": "5–10\\,\\%", "large>=10%": "≥ 10\\,\\%"}
     lines = [
         "% автогенерация: python src/make_tables.py",
-        r"\begin{tabular}{lrrr}",
-        r"\toprule",
-        r"конфигурация & " + " & ".join(head[k] for k in labels) + r" \\",
-        r"\midrule",
+        r"\begin{tabular}{|l|r|r|r|}",
+        r"\hline",
+        r"\textbf{Конфигурация} & "
+        + " & ".join(r"\textbf{" + head[k] + "}" for k in labels)
+        + r" \\",
+        r"\hline",
     ]
     for c in cfgs:
         d = by_cfg[c].get("pck@0.2_by_hand_size", {})
         cells = [f"{d[k]:.3f}" if k in d else "—" for k in labels]
         lines.append(f"{tex_name(c)} & " + " & ".join(cells) + r" \\")
-    lines += [r"\bottomrule", r"\end{tabular}", ""]
+        lines.append(r"\hline")
+    lines += [r"\end{tabular}", ""]
     path = TABLES / "pck_by_size.tex"
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
@@ -117,15 +122,17 @@ def write_dataset() -> Path:
     names = {"test": "тест", "train": "train", "val": "val"}
     lines = [
         "% автогенерация: python src/make_tables.py",
-        r"\begin{tabular}{lrrrrrrr}",
-        r"\toprule",
-        r"выборка & изображений & клипов & левых & правых & кисть, \% & <10\,\% & $0.7h$, px \\",
-        r"\midrule",
+        r"\begin{tabular}{|l|r|r|r|r|r|r|r|}",
+        r"\hline",
+        r"\textbf{Выборка} & \textbf{Изображений} & \textbf{Клипов} & \textbf{Левых} & "
+        r"\textbf{Правых} & \textbf{Кисть, \%} & \textbf{$<$10\,\%} & \textbf{$0.7h$, px} \\",
+        r"\hline",
     ]
     for name, n, g, l, r_, med, frac, head in rows:
         lines.append(f"{names[name]} & {n} & {g} & {l} & {r_} & {med:.1f} & "
                      f"{frac * 100:.1f}\\,\\% & {head:.0f} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}", ""]
+        lines.append(r"\hline")
+    lines += [r"\end{tabular}", ""]
     path = TABLES / "dataset.tex"
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
@@ -139,15 +146,16 @@ def write_per_joint(summaries: list[dict]) -> Path | None:
     labels = [n.replace("_", r"\_") for n in HAND_LABELS]
     lines = [
         "% автогенерация: python src/make_tables.py",
-        r"\begin{tabular}{l" + "r" * len(cfgs) + "}",
-        r"\toprule",
-        r"точка & " + " & ".join(tex_name(c) for c in cfgs) + r" \\",
-        r"\midrule",
+        r"\begin{tabular}{|l|" + "r|" * len(cfgs) + "}",
+        r"\hline",
+        r"\textbf{Точка} & " + " & ".join(r"\textbf{" + tex_name(c) + "}" for c in cfgs) + r" \\",
+        r"\hline",
     ]
     for j, lab in enumerate(labels):
         cells = [f"{pck(errs[c][:, j], 0.2):.2f}" for c in cfgs]
         lines.append(f"{lab} & " + " & ".join(cells) + r" \\")
-    lines += [r"\bottomrule", r"\end{tabular}", ""]
+        lines.append(r"\hline")
+    lines += [r"\end{tabular}", ""]
     path = TABLES / "pck_per_joint.tex"
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
