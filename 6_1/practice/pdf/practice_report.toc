@@ -10,7 +10,7 @@
 \contentsline {section}{\numberline {4}Постановка задачи выпускной квалификационной работы}{18}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Описание системы. Пользователи системы}{18}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Цели разработки, функции системы, диаграмма вариантов использования}{19}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Сравнение с отечественными аналогами}{20}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.3}Сравнение с отечественными аналогами}{19}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Решаемые задачи}{21}{subsection.4.4}%
 \contentsline {subsubsection}{\numberline {4.4.1}Захват кисти по фотографии}{21}{subsubsection.4.4.1}%
 \contentsline {subsubsection}{\numberline {4.4.2}Захват кисти по видео}{21}{subsubsection.4.4.2}%
