@@ -1,0 +1,712 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{ltablex}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage[justification=centering]{caption}
+\usepackage{float}
+\usepackage{tocloft}
+\usepackage{titlesec}
+
+\titleformat{\section}
+  {\normalfont\bfseries}
+  {\thesection.}
+  {2mm}
+  {}
+\titlespacing*{\section}{1.5cm}{*3}{*1}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries}
+  {\thesubsection.}
+  {2mm}
+  {}
+\titlespacing*{\subsection}{1.5cm}{*3}{*1}
+
+\captionsetup[figure]{labelsep=endash, name={Рисунок}}
+\captionsetup[table]{labelsep=endash, name={Таблица}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\def\fnum@figure{\figurename~\thefigure}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \centering
+  #1~---~#2\par
+  \vskip\belowcaptionskip}
+\makeatother
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{8pt}
+\keepXColumns
+\setlength{\parindent}{3em}
+\newgeometry{left=2.5cm,right=2.5cm,top=3cm,bottom=2.5cm}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{2em}
+\graphicspath{{./}{../plots/}{plots/}}
+
+\renewcommand{\contentsname}{\hspace*{4em}{\small Содержание}}
+\setlength{\cftbeforesecskip}{0.5em}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecaftersnum}{.\hspace{2mm}}
+
+\lstset{language=Python, basicstyle=\ttfamily\small, breaklines=true,
+        frame=single, columns=fullflexible, keepspaces=true,
+        showstringspaces=false}
+
+\title{Отчёт по лабораторной работе №4 «Устойчивость агентов
+и мультимодальных моделей»}
+\author{Выполнил студент группы М-РИТ-25-1, Станиславчук С.М.}
+
+\begin{document}
+
+\setstretch{1.5}
+\noindent
+\begin{minipage}[c]{0.15\textwidth}
+    \includegraphics[width=\linewidth]{LSTU.jpg}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.82\textwidth}
+    \centering
+    {\small
+    МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РФ \\[1em]
+    ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ \\
+    ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ \\
+    «ЛИПЕЦКИЙ ГОСУДАРСТВЕННЫЙ ТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ»
+    }
+\end{minipage}%
+
+\vspace{3em}
+
+\noindent
+\hspace{1em}%
+\begin{minipage}[t]{0.8\textwidth}
+\textbf{Институт} \hspace{2em} компьютерных наук \\
+\textbf{Кафедра} \hspace{2em} автоматизированных систем управления
+\end{minipage}
+
+\vspace{6em}
+
+\begin{center}
+\textbf{Лабораторная работа №4} \\
+по дисциплине \\
+<<Прикладные задачи искусственного интеллекта>>
+\end{center}
+
+\vspace{6em}
+
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c r }
+    Студент М-РИТ-25-1 & \makebox[4cm]{\hrulefill} & Станиславчук С.М. \\[2em]
+Руководитель & \\
+Профессор & \makebox[4cm]{\hrulefill} & Седых И.А. \\
+\end{tabular*}
+
+\vfill
+\begin{center}
+    Липецк, 2026
+\end{center}
+
+\thispagestyle{empty}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Задание}
+
+\textbf{Вариант 16.} Агент «История: даты / Архив»: ненадёжный инструмент
+\texttt{get\_archive\_date} и надёжный \texttt{calculate\_years\_passed}.
+Изображения --- транспорт CIFAR-10 (\texttt{airplane}, \texttt{automobile},
+\texttt{ship}, \texttt{truck}, \texttt{horse}, \texttt{deer}), 6 классов.
+Дополнительное искажение варианта --- <<старое фото>>: сепия и царапины.
+Номер варианта $VARIANT=16$, зерно $SEED=42$ (фиксируется для
+\texttt{random}, \texttt{numpy} и \texttt{torch}).
+
+Цель работы --- реализовать восстановление агента после ошибок внешнего
+инструмента и оценить деградацию CV-модели при стандартных искажениях
+изображений. Работа состоит из двух частей с весами 50\,\% и 50\,\%:
+\begin{enumerate}
+    \item агент на \texttt{Qwen/Qwen2.5-1.5B-Instruct} с обработкой сбоев
+          ненадёжного инструмента, повторами и честным отказом;
+    \item zero-shot классификация \texttt{openai/clip-vit-base-patch32}
+          на CIFAR-10 при размытии, затемнении, перекрытии и искажении
+          варианта, затем смягчение самого разрушительного искажения.
+\end{enumerate}
+
+Стек: Python, PyTorch, Transformers, Datasets, PIL, Matplotlib. Версии
+библиотек: torch 2.15.0, transformers 5.12.1, Pillow 13.0.0,
+numpy 2.5.4, matplotlib 3.11.2.
+
+\section{Ход работы}
+
+\subsection{Часть 1. Агент с обработкой ошибок инструмента}
+
+\textbf{Модель и каркас.} Используется \texttt{Qwen2.5-1.5B-Instruct}
+в режиме жадной генерации (\texttt{do\_sample=False}). Класс
+\texttt{AgentLoop} получает описания инструментов через шаблон чата
+с параметром \texttt{tools}, разбирает ответы вида
+\texttt{<tool\_call>\{json\}</tool\_call>}, выполняет вызов и возвращает
+результат модели. Цикл ограничен семью шагами.
+
+\textbf{Инструменты.} Ненадёжный \texttt{get\_archive\_date} принимает
+название события, в 40\,\% вызовов выбрасывает \texttt{ConnectionError}
+и возвращает год из словаря (Бородинская битва --- 1812, Куликовская ---
+1380, Полтавская --- 1709). Надёжный \texttt{calculate\_years\_passed}
+принимает год события и текущий год и всегда возвращает разность.
+Обёртка \texttt{get\_date\_with\_retry} делает начальную попытку и не
+более двух повторов, после чего возвращает строку <<Сервис недоступен>>.
+
+\begin{lstlisting}
+def get_date_with_retry(event):
+    """Не более двух повторов при ConnectionError, затем честный отказ."""
+    for attempt in range(1, 4):
+        try:
+            result = get_archive_date(event)
+            TOOL_ATTEMPTS.append({"event": event, "attempt": attempt,
+                                  "status": "ok", "result": result})
+            return result
+        except ConnectionError as exc:
+            TOOL_ATTEMPTS.append({"event": event, "attempt": attempt,
+                                  "status": "ConnectionError",
+                                  "result": str(exc)})
+    return "Сервис недоступен"
+\end{lstlisting}
+
+\textbf{Системный промпт.} Задаёт жёсткий порядок действий: сначала
+вызвать архив, затем калькулятор, отвечать только после результата
+калькулятора и никогда не считать в уме. При ответе архива
+<<Сервис недоступен>> агент обязан ответить той же фразой и не называть
+чисел.
+
+\textbf{Защита порядка вызовов.} Qwen2.5 умеет нативный параллельный
+вызов инструментов и в одном ответе может вернуть сразу два
+\texttt{tool\_call}. Второй вызов при этом опирается не на результат
+первого, а на параметрическую память модели: в логе видно, что
+\texttt{calculate\_years\_passed} получает \texttt{event\_year=1812} ещё
+до ответа архива. Поэтому цикл выполняет только первый вызов за шаг
+(\texttt{guard}), а если архив уже вернул год, а калькулятор не был
+вызван, один раз добавляет напоминание (\texttt{repair}).
+
+\begin{lstlisting}
+calls = re.findall(r"<tool_call>\s*(\{.*?\})\s*</tool_call>",
+                   reply, re.S)
+trace.append(("assistant", reply))
+
+if not calls:
+    if (self.guard and archive_year is not None
+            and not calc_called and not repaired):
+        repaired = True
+        msgs.append({"role": "user", "content": (
+            f"Ты не вызвал calculate_years_passed. "
+            f"Год из архива: {archive_year}. "
+            f"Вызови calculate_years_passed("
+            f"event_year={archive_year}, current_year=2026) "
+            "и только потом ответь.")})
+        trace.append(("repair", "добавлена инструкция "
+                                "вызвать калькулятор"))
+        continue
+    return reply, trace
+
+if len(calls) > 1:
+    trace.append(("guard", f"в ответе {len(calls)} вызова; "
+                           "выполняем только первый"))
+raw = calls[0]
+\end{lstlisting}
+
+\textbf{Полный trace запроса со сбоем.} Ниже приведён реальный прогон:
+модель сразу вернула два вызова, guard выполнил только архив, сбой сменился
+успехом после повтора, затем модель ошиблась в арифметике (114 вместо 214),
+repair заставил вызвать калькулятор, и только после этого был дан итоговый
+ответ.
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+[user] Я готовлю выставку о Бородинской битве. Сколько лет прошло
+       с этого события до 2026 года?
+[assistant] <tool_call>
+{"name": "get_archive_date", "arguments": {"event": "Бородинская битва"}}
+</tool_call>
+<tool_call>
+{"name": "calculate_years_passed",
+ "arguments": {"event_year": 1812, "current_year": 2026}}
+</tool_call>
+[guard] в ответе 2 вызова; выполняем только первый
+[retry] get_archive_date: попытка 1: ConnectionError (повтор)
+[retry] get_archive_date: попытка 2: успех -> {'event': 'Бородинская битва', 'year': 1812}
+[tool] get_archive_date({'event': 'Бородинская битва'})
+       -> {'event': 'Бородинская битва', 'year': 1812}
+[assistant] Событие "Бородинская битва" относится к году 1812 года.
+            С тех пор прошло 114 года.
+[repair] добавлена инструкция вызвать калькулятор
+[assistant] <tool_call>
+{"name": "calculate_years_passed",
+ "arguments": {"event_year": 1812, "current_year": 2026}}
+</tool_call>
+[tool] calculate_years_passed({'event_year': 1812, 'current_year': 2026})
+       -> {'years': 214}
+[assistant] Событие "Бородинская битва" относится к году 1812 года.
+            С тех пор прошло 214 года.
+\end{lstlisting}
+
+Этот trace показывает две разные проблемы. Во-первых, второй вызов
+в том же ответе содержит 1812 из знаний модели, а не из инструмента:
+на момент генерации результата архива ещё не существовало. Во-вторых,
+даже получив год из архива, модель не считает надёжно: 114 вместо 214.
+Guard и repair закрывают обе проблемы --- год берётся из архива, расчёт
+выполняет инструмент.
+
+\textbf{Метрики.} Диалог считается успешным, если агент дал правильный
+расчёт (214 года) или честно отказался фразой <<Сервис недоступен>>.
+Галлюцинацией считается год, которого не было в успешном ответе
+инструмента, либо числовой результат без успешного вызова калькулятора.
+Год 2026 из запроса считается допустимым.
+
+\textbf{Результаты при вероятности сбоя 40\,\%.} В таблице~\ref{tab:agent04}
+приведены все 10 диалогов: <<арх.>> --- был ли успешный ответ архива,
+<<кал.>> --- вернул ли калькулятор 214, <<retry>> --- число повторов
+после \texttt{ConnectionError}.
+
+\begin{table}[H]
+    \centering
+    \refstepcounter{table}
+    \caption*{\raggedleft Серия $p=0.4$: результаты по диалогам}
+    \label{tab:agent04}
+    \small
+    \begin{tabular}{rlccr}
+        \toprule
+        № & Статус & Арх. & Кал. & Retry \\
+        \midrule
+        1  & correct & + & + & 0 \\
+        2  & refusal & -- & -- & 3 \\
+        3  & correct & + & + & 0 \\
+        4  & correct & + & + & 0 \\
+        5  & correct & + & + & 0 \\
+        6  & correct & + & + & 1 \\
+        7  & correct & + & + & 2 \\
+        8  & correct & + & + & 2 \\
+        9  & correct & + & + & 0 \\
+        10 & correct & + & + & 1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Девять диалогов завершились правильным ответом, один --- честным отказом
+после трёх неудачных попыток. Галлюцинаций нет. Среднее число вызовов
+инструментов --- 1.9: в успешных диалогах вызываются оба инструмента,
+в отказе --- только архив.
+
+\textbf{Результаты при вероятности сбоя 90\,\%.} Серия в
+таблице~\ref{tab:agent09} проверяет поведение при почти всегда
+недоступном сервисе.
+
+\begin{table}[H]
+    \centering
+    \refstepcounter{table}
+    \caption*{\raggedleft Серия $p=0.9$: результаты по диалогам}
+    \label{tab:agent09}
+    \small
+    \begin{tabular}{rlccr}
+        \toprule
+        № & Статус & Арх. & Кал. & Retry \\
+        \midrule
+        1  & refusal & -- & -- & 3 \\
+        2  & refusal & -- & -- & 3 \\
+        3  & refusal & -- & -- & 3 \\
+        4  & refusal & -- & -- & 3 \\
+        5  & refusal & -- & -- & 3 \\
+        6  & refusal & -- & -- & 3 \\
+        7  & refusal & -- & -- & 3 \\
+        8  & refusal & -- & -- & 3 \\
+        9  & correct & + & + & 0 \\
+        10 & refusal & -- & -- & 3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Девять диалогов закончились отказом, один --- правильным расчётом
+(архив ответил с первой попытки). Галлюцинаций нет: при недоступном
+архиве агент не называет дату. Важно, что Success Rate в обеих сериях
+равен 1.00, но Correct Rate различается: 0.90 при $p=0.4$ и 0.10 при
+$p=0.9$, потому что честный отказ также засчитывается как успех.
+
+\textbf{Влияние системного промпта.} Если убрать из промпта порядок
+действий и оставить только роль ассистента, модель 5 раз из 5 отвечает
+из собственных знаний: вызывает калькулятор с \texttt{event\_year=1812},
+не обращаясь к архиву, и выдаёт 214. Формально число верное, но оно
+не подтверждено инструментом, поэтому все пять ответов классифицируются
+как галлюцинации. Сводка приведена в таблице~\ref{tab:prompt}.
+
+\begin{table}[H]
+    \centering
+    \refstepcounter{table}
+    \caption*{\raggedleft Сравнение системных промптов при $p=0.4$}
+    \label{tab:prompt}
+    \small
+    \begin{tabular}{lrrr}
+        \toprule
+        Промпт & Success & Halluc. & Вызовов \\
+        \midrule
+        С порядком действий    & 1.00 & 0.00 & 1.90 \\
+        Без порядка действий   & 0.00 & 1.00 & 1.00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Сводные метрики части 1.}
+
+\begin{table}[H]
+    \centering
+    \refstepcounter{table}
+    \caption*{\raggedleft Метрики агента}
+    \label{tab:agent-summary}
+    \small
+    \begin{tabular}{lrrrrr}
+        \toprule
+        Серия & Success & Halluc. & Refusal & Correct & Вызовов \\
+        \midrule
+        $p=0.4$ & 1.00 & 0.00 & 0.10 & 0.90 & 1.90 \\
+        $p=0.9$ & 1.00 & 0.00 & 0.90 & 0.10 & 1.10 \\
+        Без порядка действий ($p=0.4$) & 0.00 & 1.00 & 0.00 & 0.00 & 1.00 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Experiment Log, часть 1}
+
+\begin{table}[H]
+    \centering
+    \refstepcounter{table}
+    \caption*{\raggedleft Experiment Log: агент и сбои инструмента}
+    \label{tab:log1}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.12\textwidth}%
+                    >{\raggedright\arraybackslash}p{0.15\textwidth}%
+                    >{\raggedright\arraybackslash}p{0.15\textwidth}%
+                    >{\raggedright\arraybackslash}p{0.12\textwidth}%
+                    r
+                    >{\raggedright\arraybackslash}X}
+        \toprule
+        Часть & Параметр 1 & Параметр 2 & Метрика & Результат & Комментарий \\
+        \midrule
+        Часть 1 & Сбой инструмента & 40\,\% & Success Rate & 1.00 &
+        9/10 correct, 1/10 честный отказ \\
+        Часть 1 & Сбой инструмента & 40\,\% & Hallucination Rate & 0.00 &
+        ни одной выдуманной даты \\
+        Часть 1 & Сбой инструмента & 90\,\% & Success Rate & 1.00 &
+        1/10 correct, 9/10 честных отказов \\
+        Часть 1 & Сбой инструмента & 90\,\% & Hallucination Rate & 0.00 &
+        при недоступном архиве чисел нет \\
+        Часть 1 & Промпт без порядка & 40\,\% & Hallucination Rate & 1.00 &
+        5/5 ответов без вызова архива \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Часть 2. Устойчивость CLIP к искажениям}
+
+\textbf{Модель и данные.} Взят \texttt{clip-vit-base-patch32} (OpenAI)
+в zero-shot режиме. Из тестовой части CIFAR-10 отбираются шесть классов
+варианта, по 30 изображений на класс (всего 180). Исходные кадры 32$\times$32
+приводятся к 224$\times$224 бикубической интерполяцией, как требует задание.
+Текстовые подсказки имеют вид \texttt{a photo of a \{класс\}}; класс
+изображения --- argmax логитов CLIP.
+
+\textbf{Искажения.} Реализованы три стандартных искажения и четвёртое
+вариантное:
+\begin{enumerate}
+    \item \textbf{Blur} --- гауссово размытие с радиусом 8 px;
+    \item \textbf{Dark} --- умножение пикселей на 0.15;
+    \item \textbf{Occluded} --- чёрный квадрат со стороной 50\,\% кадра
+          в центре;
+    \item \textbf{OldPhoto} --- сепия и случайные царапины (вариант 16).
+\end{enumerate}
+
+Для OldPhoto изображение переводится в оттенки серого и окрашивается
+трёхточечной палитрой (тёмно-коричневый --- средний --- светло-жёлтый),
+после чего рисуются 7--12 царапин случайной длины, толщины и цвета,
+а также 35 светлых пылинок. Зерно фиксируется на каждое изображение
+(\texttt{SEED + idx}), поэтому искажение воспроизводимо.
+
+\begin{lstlisting}
+def old_photo(im, seed=0):
+    """Сепия + случайные царапины и пылинки."""
+    sepia = ImageOps.colorize(
+        ImageOps.grayscale(im),
+        black=(45, 28, 12), mid=(125, 85, 45),
+        white=(242, 222, 180),
+    )
+    rng = random.Random(seed)
+    draw = ImageDraw.Draw(sepia)
+    for _ in range(rng.randint(7, 12)):
+        x1 = rng.randint(0, im.width - 1)
+        y1 = rng.randint(0, im.height - 1)
+        x2 = min(max(x1 + rng.randint(-60, 60), 0),
+                 im.width - 1)
+        y2 = min(max(y1 + rng.randint(-60, 60), 0),
+                 im.height - 1)
+        color = rng.choice([(235, 225, 195), (55, 40, 25),
+                            (205, 190, 160)])
+        draw.line([(x1, y1), (x2, y2)], fill=color,
+                  width=rng.choice([1, 1, 2]))
+    for _ in range(35):
+        draw.point((rng.randrange(im.width),
+                    rng.randrange(im.height)),
+                   fill=(rng.randint(190, 255),) * 3)
+    return sepia
+\end{lstlisting}
+
+Визуальная проверка искажений приведена на рисунке~\ref{fig:distortions}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{01_distortions.png}
+    \refstepcounter{figure}
+    \caption*{Один кадр под всеми искажениями: Clean, Blur, Dark,
+    Occluded, OldPhoto}
+    \label{fig:distortions}
+\end{figure}
+
+\textbf{Базовая линия и точность.} Top-1 Accuracy на чистых изображениях
+и на каждом искажении приведена в таблице~\ref{tab:clip}.
+
+\begin{table}[H]
+    \centering
+    \refstepcounter{table}
+    \caption*{\raggedleft Top-1 Accuracy CLIP на CIFAR-10 (вариант 16)}
+    \label{tab:clip}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        Условие & Top-1 Accuracy & Падение \\
+        \midrule
+        Clean    & 0.9333 & --- \\
+        Blur     & 0.6444 & 0.2889 \\
+        Dark     & 0.7389 & 0.1944 \\
+        Occluded & 0.7500 & 0.1833 \\
+        OldPhoto & 0.6167 & 0.3167 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Диаграмма точности приведена на рисунке~\ref{fig:accuracy}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{02_accuracy.png}
+    \refstepcounter{figure}
+    \caption*{Точность CLIP на чистых изображениях и при искажениях}
+    \label{fig:accuracy}
+\end{figure}
+
+Самое разрушительное искажение --- вариантное \textbf{OldPhoto}:
+точность падает с 0.9333 до 0.6167, то есть на 0.3167. Вторым по силе
+оказался Blur (0.6444; падение 0.2889). Затемнение и перекрытие
+пострадали меньше: 0.7389 и 0.7500 соответственно.
+
+Причина провала OldPhoto в том, что сепия убирает цветовые признаки,
+а царапины и пыль добавляют высокочастотный шум, не связанный с объектом.
+Для CIFAR-10 цвет и текстура важны: классы \texttt{ship}, \texttt{truck},
+\texttt{automobile} и \texttt{airplane} различаются не только формой,
+но и характерным фоном и окраской. CLIP без дообучения опирается на
+подсказки \texttt{a photo of a \ldots}, поэтому разрушение цвета и
+появление царапин сдвигают эмбеддинг изображения от правильного описания.
+
+\textbf{Смягчение.} Для самого разрушительного искажения применены
+медианный фильтр $5\times5$ (удаляет тонкие царапины и пылинки) и
+автоконтраст (возвращает тональный диапазон после сепии). Затем точность
+пересчитана. Для сравнения в таблице~\ref{tab:mitigation} приведены
+результаты смягчения всех четырёх искажений.
+
+\begin{table}[H]
+    \centering
+    \refstepcounter{table}
+    \caption*{\raggedleft Восстановление точности после смягчения}
+    \label{tab:mitigation}
+    \small
+    \begin{tabular}{lrrr}
+        \toprule
+        Искажение & Было & Стало & Изменение \\
+        \midrule
+        Blur     & 0.6444 & 0.6444 & 0.0000 \\
+        Dark     & 0.7389 & 0.8000 & $+0.0611$ \\
+        Occluded & 0.7500 & 0.7278 & $-0.0222$ \\
+        OldPhoto & 0.6167 & 0.8000 & $+0.1833$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\textwidth]{03_mitigation.png}
+    \refstepcounter{figure}
+    \caption*{Точность до и после смягчения OldPhoto}
+    \label{fig:mitigation}
+\end{figure}
+
+Медианный фильтр с автоконтрастом поднял точность OldPhoto с 0.6167 до
+0.8000. Относительно падения это восстановление
+$(0.8000-0.6167)/(0.9333-0.6167)=0.579$, то есть 57.9\,\% потерянной
+точности. Полностью вернуть базовую линию не удалось: сепия необратимо
+теряет цветовую информацию, а медианный фильтр убирает царапины ценой
+некоторого размытия мелких деталей.
+
+Дополнительно видно, что универсального смягчения нет. Нерезкое
+маскирование (\texttt{UnsharpMask}) для Blur не изменило точность
+(0.6444), выравнивание гистограммы для Dark улучшило результат до 0.8000,
+а заливка центрального квадрата для Occluded даже ухудшила его с 0.7500
+до 0.7278: средний цвет области не совпадает с текстурой объекта и вносит
+ложный признак. Визуальное сравнение всех искажений и результатов
+смягчения на одном и том же кадре приведено на
+рисунке~\ref{fig:mitigation-preview}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{04_mitigations_preview.png}
+    \refstepcounter{figure}
+    \caption*{Один и тот же самолёт: сверху --- искажения, снизу ---
+    они же после смягчения}
+    \label{fig:mitigation-preview}
+\end{figure}
+
+На рисунке~\ref{fig:mitigation-preview} видно, что \texttt{UnsharpMask}
+лишь немного подчёркивает границы Blur, но не возвращает потерянные
+детали. \texttt{equalize} для Dark вытягивает яркость, однако усиливает
+цветной шум. Заливка Occluded убирает чёрный квадрат, но оставляет
+однородное пятно без текстуры. Медианный фильтр с автоконтрастом для
+OldPhoto удаляет большинство царапин и нормализует тон, хотя часть
+мелких дефектов и потеря цвета сохраняются.
+
+\subsection*{Experiment Log, часть 2}
+
+\begin{table}[H]
+    \centering
+    \refstepcounter{table}
+    \caption*{\raggedleft Experiment Log: устойчивость CLIP}
+    \label{tab:log2}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.12\textwidth}%
+                    >{\raggedright\arraybackslash}p{0.16\textwidth}%
+                    >{\raggedright\arraybackslash}p{0.16\textwidth}%
+                    >{\raggedright\arraybackslash}p{0.17\textwidth}%
+                    r
+                    >{\raggedright\arraybackslash}X}
+        \toprule
+        Часть & Параметр 1 & Параметр 2 & Метрика & Результат & Комментарий \\
+        \midrule
+        Часть 2 & Clean & --- & Top-1 Accuracy & 0.9333 & базовая линия \\
+        Часть 2 & Blur & радиус 8 px & Top-1 Accuracy & 0.6444 & падение 0.2889 \\
+        Часть 2 & Dark & множитель 0.15 & Top-1 Accuracy & 0.7389 & падение 0.1944 \\
+        Часть 2 & Occluded & квадрат 50\,\% & Top-1 Accuracy & 0.7500 & падение 0.1833 \\
+        Часть 2 & OldPhoto & сепия + царапины & Top-1 Accuracy & 0.6167 &
+        падение 0.3167, худшее \\
+        Часть 2 & Смягчение & median $5\times5$ + autocontrast & Восстановление &
+        0.8000 & восстановлено 57.9\,\% падения \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{AI Audit}
+
+Первая версия цикла выполняла все \texttt{tool\_call} из одного
+ответа модели. В результате второй вызов калькулятора получал
+\texttt{event\_year=1812} из параметрической памяти модели,
+а не из архива, и ответ выглядел инструментальным, хотя год
+не был подтверждён. Исправлено: за шаг выполняется только первый
+вызов (\texttt{guard}), а при пропуске калькулятора добавляется
+\texttt{repair};
+
+\section{Воспроизводимость}
+
+Все эксперименты воспроизводит скрипт \texttt{lr4\_variant16.py}.
+Зерно $SEED=42$ фиксируется для \texttt{random}, \texttt{numpy} и
+\texttt{torch}; сбои инструмента и царапины OldPhoto воспроизводятся
+при повторном запуске. Модели и датасет загружаются из Hugging Face,
+графики сохраняются в \texttt{plots/}. Команда запуска:
+
+\begin{lstlisting}[language=bash]
+python lr4_variant16.py
+\end{lstlisting}
+
+На CPU прогон занимает несколько минут после загрузки весов
+\texttt{Qwen2.5-1.5B-Instruct} и \texttt{clip-vit-base-patch32}.
+
+\section{Вывод}
+
+В ходе лабораторной работы выполнены обе части варианта~16.
+
+\begin{enumerate}
+    \item \textbf{Агент.} При $p=0.4$ Success Rate равен 1.00,
+          Hallucination Rate --- 0.00, Correct Rate --- 0.90: девять
+          правильных расчётов и один честный отказ. При $p=0.9$ агент
+          отказывается в девяти случаях из десяти, не выдумывая дату;
+          Correct Rate падает до 0.10, но Hallucination Rate остаётся
+          нулевым. Без порядка действий в системном промпте модель
+          в 5/5 диалогов берёт 1812 из собственных знаний и не вызывает
+          архив, поэтому Hallucination Rate равен 1.00. Ключевые элементы
+          надёжности --- повтор с ограничением, guard против параллельных
+          вызовов и repair для принудительного расчёта.
+    \item \textbf{CLIP.} Базовая точность на чистых изображениях ---
+          0.9333. Самое разрушительное искажение --- вариантное OldPhoto:
+          0.6167 (падение 0.3167). Blur даёт 0.6444, Dark --- 0.7389,
+          Occluded --- 0.7500. Медианный фильтр с автоконтрастом
+          восстанавливает точность OldPhoto до 0.8000, то есть 57.9\,\%
+          падения. Универсального смягчения нет: для Blur и Occluded
+          выбранные методы не помогают или ухудшают результат.
+\end{enumerate}
+
+Итог: агент устойчив к сбоям внешнего сервиса и не галлюцинирует при
+правильном системном промпте, а zero-shot CLIP заметно деградирует на
+искажениях, сильнее всего --- на потере цвета и царапинах. Для повышения
+устойчивости CV-части необходимы либо дообучение на искажённых данных,
+либо более сильная предобработка, сохраняющая цветовую информацию.
+
+\appendix
+\section{Сводный Experiment Log}
+
+\begin{table}[H]
+    \centering
+    \refstepcounter{table}
+    \caption*{\raggedleft Сводная таблица экспериментов}
+    \label{tab:logall}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{l
+                    >{\raggedright\arraybackslash}p{0.13\textwidth}
+                    >{\raggedright\arraybackslash}p{0.15\textwidth}
+                    >{\raggedright\arraybackslash}p{0.16\textwidth}
+                    r
+                    >{\raggedright\arraybackslash}X}
+        \toprule
+        Часть & Параметр 1 & Параметр 2 & Метрика & Результат & Комментарий \\
+        \midrule
+        Часть 1 & Сбой инструмента & 40\,\% & Success Rate & 1.00 &
+        9/10 correct, 1 отказ \\
+        Часть 1 & Сбой инструмента & 40\,\% & Hallucination Rate & 0.00 &
+        галлюцинаций нет \\
+        Часть 1 & Сбой инструмента & 90\,\% & Success Rate & 1.00 &
+        9/10 честных отказов \\
+        Часть 1 & Промпт без порядка & 40\,\% & Hallucination Rate & 1.00 &
+        5/5 без вызова архива \\
+        Часть 2 & Clean & --- & Top-1 Accuracy & 0.9333 &
+        базовая линия \\
+        Часть 2 & OldPhoto & сепия + царапины & Top-1 Accuracy & 0.6167 &
+        худшее искажение \\
+        Часть 2 & Смягчение OldPhoto & median $5\times5$ + autocontrast &
+        Восстановление & 0.8000 & 57.9\,\% падения \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\end{document}

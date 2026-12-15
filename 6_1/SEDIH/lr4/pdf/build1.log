@@ -1,0 +1,135 @@
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./report.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/share/texmf-dist/tex/latex/extsizes/extarticle.cls
+Document Class: extarticle 1996/10/08 v1.0 Non Standard LaTeX document class
+(/usr/share/texmf-dist/tex/latex/extsizes/size14.clo)
+(/usr/share/texmf-dist/tex/latex/base/exscale.sty))
+(/usr/share/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texmf-dist/tex/latex/l3backend/l3backend-xetex.def)))
+(/usr/share/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
+(/usr/share/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/usr/share/texmf-dist/tex/latex/polyglossia/polyglossia.sty
+(/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/share/texmf-dist/tex/latex/polyglossia/gloss-latex.ldf))
+(/usr/share/texmf-dist/tex/latex/polyglossia/gloss-russian.ldf
+(/usr/share/texmf-dist/tex/latex/polyglossia/xpg-cyrillicnumbers.sty)
+(/usr/share/texmf-dist/tex/latex/polyglossia/babelsh.def))
+(/usr/share/texmf-dist/tex/latex/polyglossia/gloss-english.ldf)
+(/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/share/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texmf-dist/tex/latex/tools/tabularx.sty)
+(/usr/share/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texmf-dist/tex/latex/ltablex/ltablex.sty)
+(/usr/share/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/share/texmf-dist/tex/latex/hyperref/hxetex.def
+(/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texmf-dist/tex/latex/tools/indentfirst.sty)
+(/usr/share/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texmf-dist/tex/latex/microtype/microtype-xetex.def)
+(/usr/share/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics-def/xetex.def)))
+(/usr/share/texmf-dist/tex/latex/setspace/setspace.sty)
+(/usr/share/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texmf-dist/tex/latex/listings/lstpatch.sty)
+(/usr/share/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texmf-dist/tex/latex/listings/listings.cfg))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(/usr/share/texmf-dist/tex/latex/caption/caption.sty
+(/usr/share/texmf-dist/tex/latex/caption/caption3.sty)
+(/usr/share/texmf-dist/tex/latex/caption/ltcaption.sty))
+(/usr/share/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texmf-dist/tex/latex/tocloft/tocloft.sty)
+(/usr/share/texmf-dist/tex/latex/titlesec/titlesec.sty)
+(/usr/share/texmf-dist/tex/latex/listings/lstlang1.sty) (./report.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(./report.out) (./report.out)
+
+Package microtype Warning: Unable to apply patch `footnote' on input line 75.
+
+(/usr/share/texmf-dist/tex/latex/microtype/mt-cmr.cfg) [1] (./report.toc)
+[2]
+Underfull \hbox (badness 2073) in paragraph at lines 158--164
+\TU/LiberationSerif(1)/m/n/14.4 режиме жадной генерации (\TU/LiberationMono(1)/
+m/n/14.4 do_sample=False\TU/LiberationSerif(1)/m/n/14.4 ). Класс \TU/Liberation
+Mono(1)/m/n/14.4 AgentLoop
+[3]
+Underfull \hbox (badness 7558) in paragraph at lines 165--172
+[]\TU/LiberationSerif(1)/b/n/14.4 Инструменты. \TU/LiberationSerif(1)/m/n/14.4 
+Ненадёжный \TU/LiberationMono(1)/m/n/14.4 get_archive_date \TU/LiberationSerif(
+1)/m/n/14.4 принимает
+[4]
+Underfull \hbox (badness 7133) in paragraph at lines 195--203
+[]\TU/LiberationSerif(1)/b/n/14.4 Защита порядка вызовов. \TU/LiberationSerif(1
+)/m/n/14.4 Qwen2.5 умеет нативный парал-
+
+Underfull \hbox (badness 2671) in paragraph at lines 195--203
+\TU/LiberationSerif(1)/m/n/14.4 лельный вызов инструментов и в одном ответе мож
+ет вернуть сра-
+
+Underfull \hbox (badness 1163) in paragraph at lines 195--203
+\TU/LiberationSerif(1)/m/n/14.4 зу два \TU/LiberationMono(1)/m/n/14.4 tool_call
+\TU/LiberationSerif(1)/m/n/14.4 . Второй вызов при этом опирается не на резуль-
+
+
+Underfull \hbox (badness 5431) in paragraph at lines 195--203
+\TU/LiberationMono(1)/m/n/14.4 calculate_years_passed \TU/LiberationSerif(1)/m/
+n/14.4 получает \TU/LiberationMono(1)/m/n/14.4 event_year=1812 \TU/LiberationSe
+rif(1)/m/n/14.4 ещё до
+[5] [6] [7] [8] [9] [10] [11] [12] [13] [14]
+Underfull \hbox (badness 1043) in paragraph at lines 623--631
+[]\TU/LiberationSerif(1)/m/n/14.4 Весь код лабораторной (структура скрипта, инс
+трументы, цикл
+
+Underfull \hbox (badness 1824) in paragraph at lines 634--641
+[]\TU/LiberationSerif(1)/m/n/14.4 первая версия цикла выполняла все \TU/Liberat
+ionMono(1)/m/n/14.4 tool_call \TU/LiberationSerif(1)/m/n/14.4 из одного от-
+
+Underfull \hbox (badness 2564) in paragraph at lines 634--641
+\TU/LiberationSerif(1)/m/n/14.4 вета модели. В результате второй вызов калькуля
+тора получал
+[15] (/usr/share/texmf-dist/tex/latex/listings/lstlang1.sty)
+(/usr/share/texmf-dist/tex/latex/listings/lstlang1.sty) [16] [17] [18]
+(./report.aux) )
+(see the transcript file for additional information)
+Output written on report.pdf (18 pages).
+Transcript written on report.log.

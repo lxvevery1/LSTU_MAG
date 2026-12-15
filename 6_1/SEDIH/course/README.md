@@ -167,6 +167,15 @@ PCK@α = доля точек, у которых ||pred − gt||₂ ≤ α · 0.7
 .venv/bin/python src/demo_live.py --fast --record demo.mp4
 ```
 
+Демонстрационный ролик собирается из кадров клипа `Berry_roof_story`
+(40 кадров, 10 fps) и рендерится с позой **на каждом кадре** и **без
+сглаживания**:
+
+```bash
+.venv/bin/python src/make_sample_clip.py
+# → results/renders/sample_clip.mp4, sample_clip_source.mp4, sample_clip.jsonl
+```
+
 Замеры на CPU (4 ядра, без GPU), кадр 640×360: «поза + ROI» ≈350 мс/кадр
 (≈3 FPS) при пересчёте позы каждый кадр; `--pose-every 3` даёт ≈300 мс, так
 как основное время тратит HandLandmarker (два вызова на кадр), а не поза.
@@ -186,6 +195,7 @@ course/
 ├── src/make_tables.py     # LaTeX-таблицы для отчёта
 ├── src/make_vis.py        # галереи GT/prediction
 ├── src/infer_video.py     # пост-рендер видео
+├── src/make_sample_clip.py # сборка демо-клипа (pose каждый кадр, smooth 0)
 ├── src/demo_live.py       # realtime-демо
 ├── results/               # таблицы, графики, рендеры
 └── report/                # LaTeX-отчёт (make → report.pdf)
