@@ -146,7 +146,7 @@
     OpenPose & тепловые карты + PAF & да & низкая \\
     BlazePose & поза тела, 33 точки & да & только запястье \\
     MediaPipe Hands & детектор ладони + регрессор & да & зависит от масштаба \\
-    \textcolor{accent}{\textbf{Наш пайплайн}} & \textcolor{accent}{\textbf{поза $\to$ ROI $\to$ Hands}} & \textcolor{accent}{\textbf{да}} & \textcolor{accent}{\textbf{высокая}} \\
+    \textcolor{accent}{\textbf{Мой пайплайн}} & \textcolor{accent}{\textbf{поза $\to$ ROI $\to$ Hands}} & \textcolor{accent}{\textbf{да}} & \textcolor{accent}{\textbf{высокая}} \\
     \bottomrule
   \end{tabular}}
 
@@ -191,8 +191,8 @@
 
       \vspace{0.1cm}
       {\small
-      Основная метрика --- $\mathrm{PCK}_{0.2}$; также AUC кривой $\mathrm{PCK}(\alpha)$,
-      детекция и задержка на кадр.}
+      Основная метрика --- $\mathrm{PCK}_{0.2}$ ($h_i$ --- размер головы);
+      также AUC кривой $\mathrm{PCK}(\alpha)$, детекция и задержка на кадр.}
     \end{column}
 
     \begin{column}{0.50\textwidth}
@@ -281,7 +281,7 @@
     \begin{column}{0.58\textwidth}
       \centering
       \includegraphics[width=\linewidth]{../results/figs/roi_bbox.png}\\[0.05cm]
-      {\scriptsize Голубой --- ROI по позе, зелёный --- GT-bbox,\\ розовый --- ROI HandLandmarker}
+      {\scriptsize Голубой --- ROI по позе, зелёный --- GT-bbox,\\ розовый --- внутренний ROI MediaPipe Hands}
     \end{column}
   \end{columns}
 \end{frame}
@@ -298,21 +298,21 @@
         % ось предплечья
         \coordinate (E) at (0,0);
         \coordinate (W) at (2.0,0);
-        \coordinate (C) at (2.65,0);
-        % ROI
+        \coordinate (C) at (2.312,0);
+        % ROI (сторона L = 2.6, смещение центра 0.12L = 0.312)
         \draw[accent, thick, fill=softgray, fill opacity=0.55]
-          (1.35,-1.3) rectangle (3.95,1.3);
+          (1.012,-1.3) rectangle (3.612,1.3);
         % предплечье и направление
         \draw[thick, black!65] (E) -- (W);
-        \draw[-{Stealth[length=2.2mm]}, thick, accentlite] (W) -- (3.35,0);
+        \draw[-{Stealth[length=2.2mm]}, thick, accentlite] (W) -- (3.25,0);
         % точки
         \fill[black!70] (E) circle (2pt) node[below] {локоть $\mathbf{e}$};
         \fill[alertred] (W) circle (2.5pt) node[below=2pt] {запястье $\mathbf{w}$};
         \fill[accent] (C) circle (2pt);
-        \draw[dashed] (C) -- (2.65,0.55) node[above] {центр $\mathbf{c}$};
+        \draw[dashed] (C) -- (2.312,0.55) node[above] {центр $\mathbf{c}$};
         % размеры
-        \draw[<->] (1.35,1.55) -- (3.95,1.55) node[midway, above] {$L=3s$};
-        \draw[<->] (2.0,-1.55) -- (2.65,-1.55) node[midway, below] {$0.12L$};
+        \draw[<->] (1.012,1.55) -- (3.612,1.55) node[midway, above] {$L=3s$};
+        \draw[<->] (2.0,-1.55) -- (2.312,-1.55) node[midway, below] {$0.12L$};
       \end{tikzpicture}
 
       \vspace{0.1cm}
@@ -327,23 +327,23 @@
         \item bbox / ширина плеч $=0.454$; bbox / предплечье $=0.724$
       \end{itemize}
 
-      \vspace{0.25cm}
+      \vspace{0.12cm}
       \centering
       \scriptsize
       \begin{tabular}{@{}lccccc@{}}
         \toprule
-        \textbf{Кроп} & $1.3\times$ & $2.2\times$ & $3.0\times$ & $3.6\times$ & $4.6\times$ \\
+        \textbf{Коэф.} & $2.0\times$ & $2.5\times$ & $3.0\times$ & $4.5\times$ & $5.5\times$ \\
         \midrule
-        Доля $\le 0.2$ & 0.508 & 0.725 & \textcolor{accent}{\textbf{0.775}} & 0.808 & 0.825 \\
-        Детекция & 60.0\% & 84.2\% & \textcolor{accent}{\textbf{93.3\%}} & 93.3\% & 94.2\% \\
+        Доля $\le 0.2$ & 0.742 & 0.717 & \textcolor{accent}{\textbf{0.775}} & 0.758 & 0.758 \\
+        Детекция & 92.5\% & 92.5\% & \textcolor{accent}{\textbf{93.3\%}} & 92.5\% & 92.5\% \\
         \bottomrule
-      \end{tabular}\\[0.1cm]
-      {\scriptsize Калибровка кропа на 120 кадрах; $3.0\times$ --- выбранный ROI}
+      \end{tabular}\\[0.08cm]
+      {\scriptsize Перебор «поза $\to$ ROI» на 120 кадрах: доля кадров с медианной ошибкой $\le 0.2$ (не PCK; не GT-bbox)}
 
-      \vspace{0.25cm}
+      \vspace{0.04cm}
       \raggedright
       \begin{block}{Выбор}
-        \small $L=3s$: запас компенсирует ошибку позы; дубли склеиваются при $2\%$ меньшей стороны кадра
+        \small $3.0\times$ --- лучший PCK; при $4.5$--$5.5\times$ кисть мельче в кропе $512\times512$.
       \end{block}
     \end{column}
   \end{columns}
