@@ -1,0 +1,541 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ---------------------------------------------------------------------------
+% Шрифты и язык (XeLaTeX)
+% ---------------------------------------------------------------------------
+\usepackage{fontspec}
+\usepackage[english,russian]{babel}
+\setsansfont{Liberation Sans}
+\setmonofont[Scale=0.85]{Liberation Mono}
+\babelfont[russian]{sf}{Liberation Sans}
+\babelfont[russian]{tt}[Scale=0.85]{Liberation Mono}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xcolor}
+
+% ---------------------------------------------------------------------------
+% Оформление
+% ---------------------------------------------------------------------------
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{accentlite}{HTML}{4B83B8}
+\definecolor{alertred}{HTML}{C0392B}
+\definecolor{okgreen}{HTML}{2E7D32}
+\definecolor{softgray}{HTML}{F2F5F8}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black!88}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=white,bg=accent}
+\setbeamercolor{footline}{fg=black!55}
+\setbeamercolor{block title}{fg=white,bg=accentlite}
+\setbeamercolor{block body}{bg=softgray}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamertemplate{itemize item}{\textcolor{accent}{\small$\blacktriangleright$}}
+\setbeamertemplate{enumerate item}{\textcolor{accent}{\bfseries\insertenumlabel.}}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.82cm,dp=0.20cm,leftskip=0.55cm,rightskip=0.4cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle\par
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.62\paperwidth,ht=2.2ex,dp=1.2ex,leftskip=0.55cm]{footline}
+      \scriptsize Станиславчук С.М.\quad\textbar\quad Нейронные сети и глубокое обучение
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.38\paperwidth,ht=2.2ex,dp=1.2ex,rightskip=0.55cm]{footline}
+      \hfill\scriptsize \insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+}
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+
+% ===========================================================================
+% 1. Титульный слайд
+% ===========================================================================
+\begin{frame}[plain]
+  \begin{minipage}[c]{1.6cm}
+    \includegraphics[width=1.5cm]{../report/LSTU.jpg}
+  \end{minipage}%
+  \begin{minipage}[c]{0.8\textwidth}
+    {\scriptsize
+    Министерство науки и высшего образования РФ\\
+    Липецкий государственный технический университет\\
+    Институт компьютерных наук $\cdot$ кафедра АСУ}
+  \end{minipage}
+
+  \vspace{1.0cm}
+  \begin{center}
+    {\color{accent}\small Курсовая работа по дисциплине <<Нейронные сети и глубокое обучение>>}\\[0.35cm]
+    {\Large\bfseries Разработка двухступенчатого пайплайна детекции\\[0.15cm]
+    21 ключевой точки кисти на изображениях и видео\\[0.15cm] в реальном времени}
+  \end{center}
+
+  \vfill
+  \begin{columns}
+    \begin{column}{0.68\textwidth}
+      {\small Студент: Станиславчук С.М., М-РИТ-25-1}\\[0.15cm]
+      {\small Руководитель: профессор, д.т.н. Седых И.А.}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \raggedleft{\small Липецк, 2026}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 2. Проблема и цель
+% ===========================================================================
+\begin{frame}{Проблема: кисть слишком мелкая для полного кадра}
+
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../results/figs/vis_full.png}\\[-0.05cm]
+      {\scriptsize Полный кадр: пропуски (miss) и грубые ошибки}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../results/figs/vis_pose.png}\\[-0.05cm]
+      {\scriptsize Поза $\to$ ROI: пропуски устранены, но есть промахи}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.15cm}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}\small
+        \item Кисть --- мелкий объект: медиана $\approx 8.7\%$ кадра, у $62.8\%$ теста --- меньше $10\%$
+        \item 21 точка, сильное самоперекрытие пальцев
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Цель}
+        \small Построить пайплайн «поза $\to$ ROI» на готовых моделях MediaPipe, оценить PCK и запустить realtime
+      \end{block}
+    \end{column}
+  \end{columns}
+  {\scriptsize Зелёный --- эталон, красный --- предсказание.}
+\end{frame}
+
+% ===========================================================================
+% 3. Обзор подходов
+% ===========================================================================
+\begin{frame}{Обзор подходов: готовые модели + правильный масштаб}
+
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \small
+  \begin{tabular}{@{}p{3.2cm} p{4.9cm} c p{4.4cm}@{}}
+    \toprule
+    \textbf{Подход} & \textbf{Принцип} & \textbf{Готовые веса} & \textbf{Работа на мелкой кисти} \\
+    \midrule
+    Stacked Hourglass & тепловые карты & нет & высокая, но нужен кроп \\
+    OpenPose & тепловые карты + PAF & да & низкая \\
+    BlazePose & поза тела, 33 точки & да & только запястье \\
+    MediaPipe Hands & детектор ладони + регрессор & да & зависит от масштаба \\
+    \textcolor{accent}{\textbf{Наш пайплайн}} & \textcolor{accent}{\textbf{поза $\to$ ROI $\to$ Hands}} & \textcolor{accent}{\textbf{да}} & \textcolor{accent}{\textbf{высокая}} \\
+    \bottomrule
+  \end{tabular}}
+
+  \vspace{0.8cm}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Что берём из литературы}
+        \small Идея «детектор + кроп + регрессор» и нормировка ошибки на $0.7h$ (CMU Panoptic Hand DB)
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Открытый вопрос}
+        \small Как подать кадр, чтобы внутренний детектор ладони не терял мелкую кисть?
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 4. Постановка задачи и метрика
+% ===========================================================================
+\begin{frame}{Постановка задачи и метрика PCK}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \small
+      \begin{itemize}
+        \item Вход: кадр $\mathbf{I}\in\mathbb{R}^{H\times W\times 3}$
+        \item Выход: 21 точка $\mathbf{p}_j=(x_j,y_j)$: запястье + по 4 точки на каждый палец
+        \item Если кисть не найдена --- промах по всем 21 точке (без исключения кадров)
+      \end{itemize}
+
+      \vspace{0.2cm}
+      \[
+        \mathrm{PCK}_{\alpha}
+        = \frac{1}{21N}\sum_{i=1}^{N}\sum_{j=1}^{21}
+          \mathbf{1}\!\left[
+            \frac{\lVert \hat{\mathbf{p}}_{ij}-\mathbf{p}^{*}_{ij}\rVert_2}
+                 {0.7\,h_i}\le \alpha
+          \right]
+      \]
+
+      \vspace{0.1cm}
+      {\small
+      Основная метрика --- $\mathrm{PCK}_{0.2}$; также AUC кривой $\mathrm{PCK}(\alpha)$,
+      детекция и задержка на кадр.}
+    \end{column}
+
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../results/figs/gt_examples.png}\\[-0.05cm]
+      {\scriptsize Примеры эталонной разметки CMU Panoptic Hand DB}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 5. Данные
+% ===========================================================================
+\begin{frame}{Данные: 846 тестовых изображений, кисти мелкие}
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \textbf{Выборка} & \textbf{Изобр.} & \textbf{Клипов} \\
+        \midrule
+        тест  & 846  & 220 \\
+        train & 1409 & 431 \\
+        val   & 503  & 59  \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.3cm}
+      \begin{itemize}
+        \item CMU Panoptic Hand DB; разбиение train/val \textbf{по клипам} (пересечений с тестом 0)
+        \item 420 левых / 426 правых кистей
+        \item Медианный размер кисти --- $8.7\%$ кадра; $62.8\%$ теста --- $<10\%$
+        \item Порог $\mathrm{PCK}_{0.2}$: медиана $\approx 19.6$~px
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../results/figs/hand_size_hist.png}\\[-0.05cm]
+      {\scriptsize Распределение относительного размера кисти}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 6. Метод: пайплайн
+% ===========================================================================
+\begin{frame}{Метод: двухступенчатый пайплайн «поза $\to$ ROI»}
+
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \begin{tikzpicture}[
+          node distance=0.16cm,
+          box/.style={draw=accent, fill=softgray, rounded corners=2pt,
+                      minimum width=4.4cm, minimum height=0.48cm,
+                      font=\scriptsize\bfseries, align=center, text=black!88},
+          arr/.style={-{Stealth[length=2mm]}, accent, thick}
+        ]
+        \node[box] (a) {Кадр $\to$ letterbox $512\times512$};
+        \node[box, below=of a] (b) {PoseLandmarker: поза тела};
+        \node[box, below=of b] (c) {ROI $L=3s$ вокруг запястья};
+        \node[box, below=of c] (d) {HandLandmarker по кропу ROI};
+        \node[box, below=of d] (e) {21 точка + обратный пересчёт};
+        \draw[arr] (a) -- (b);
+        \draw[arr] (b) -- (c);
+        \draw[arr] (c) -- (d);
+        \draw[arr] (d) -- (e);
+      \end{tikzpicture}
+
+      \vspace{0.15cm}
+      \[
+        s \approx 0.45\,w_{\text{ш}} \approx 0.72\,l_{\text{п}}
+      \]
+      \[
+        \scalebox{0.86}{$\displaystyle
+        \mathbf{c} = \mathbf{w} + 0.12\,L\,
+        \frac{\mathbf{w}-\mathbf{e}}{\lVert\mathbf{w}-\mathbf{e}\rVert_2}$}
+      \]
+
+      {\scriptsize Если ROI пуст --- проход по всему кадру.\\
+      Для видео --- EMA ($\alpha=0.5$).}
+    \end{column}
+
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../results/figs/roi_bbox.png}\\[0.05cm]
+      {\scriptsize Голубой --- ROI по позе, зелёный --- GT-bbox,\\ розовый --- ROI HandLandmarker}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 7. Калибровка ROI
+% ===========================================================================
+\begin{frame}{Калибровка ROI: компромисс между охватом и масштабом}
+
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.92, every node/.style={font=\scriptsize}]
+        % ось предплечья
+        \coordinate (E) at (0,0);
+        \coordinate (W) at (2.0,0);
+        \coordinate (C) at (2.65,0);
+        % ROI
+        \draw[accent, thick, fill=softgray, fill opacity=0.55]
+          (1.35,-1.3) rectangle (3.95,1.3);
+        % предплечье и направление
+        \draw[thick, black!65] (E) -- (W);
+        \draw[-{Stealth[length=2.2mm]}, thick, accentlite] (W) -- (3.35,0);
+        % точки
+        \fill[black!70] (E) circle (2pt) node[below] {локоть $\mathbf{e}$};
+        \fill[alertred] (W) circle (2.5pt) node[below=2pt] {запястье $\mathbf{w}$};
+        \fill[accent] (C) circle (2pt);
+        \draw[dashed] (C) -- (2.65,0.55) node[above] {центр $\mathbf{c}$};
+        % размеры
+        \draw[<->] (1.35,1.55) -- (3.95,1.55) node[midway, above] {$L=3s$};
+        \draw[<->] (2.0,-1.55) -- (2.65,-1.55) node[midway, below] {$0.12L$};
+      \end{tikzpicture}
+
+      \vspace{0.1cm}
+      {\scriptsize Смещение центра к пальцам вдоль вектора «локоть $\to$ запястье»}
+    \end{column}
+
+    \begin{column}{0.56\textwidth}
+      \small
+      По 120 тестовым кадрам:
+      \begin{itemize}
+        \item ошибка запястья от позы $\approx 0.17$ bbox (p90 $=0.50$)
+        \item bbox / ширина плеч $=0.454$; bbox / предплечье $=0.724$
+      \end{itemize}
+
+      \vspace{0.25cm}
+      \centering
+      \scriptsize
+      \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        \textbf{Кроп} & $1.3\times$ & $2.2\times$ & $3.0\times$ & $3.6\times$ & $4.6\times$ \\
+        \midrule
+        Доля $\le 0.2$ & 0.508 & 0.725 & \textcolor{accent}{\textbf{0.775}} & 0.808 & 0.825 \\
+        Детекция & 60.0\% & 84.2\% & \textcolor{accent}{\textbf{93.3\%}} & 93.3\% & 94.2\% \\
+        \bottomrule
+      \end{tabular}\\[0.1cm]
+      {\scriptsize Калибровка кропа на 120 кадрах; $3.0\times$ --- выбранный ROI}
+
+      \vspace{0.25cm}
+      \raggedright
+      \begin{block}{Выбор}
+        \small $L=3s$: запас компенсирует ошибку позы; дубли склеиваются при $2\%$ меньшей стороны кадра
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 8. Основные результаты
+% ===========================================================================
+\begin{frame}{Основные результаты: $+0.129$ PCK@0.2 без обучения}
+
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \centering
+      \scriptsize
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Конфигурация} & $\mathbf{PCK_{0.2}}$ & \textbf{Детекция} & \textbf{p50, мс} \\
+        \midrule
+        полный кадр & 0.643 & 83.0\% & 152 \\
+        полный кадр, 720p & 0.645 & 83.1\% & 159 \\
+        полный кадр, 480p & 0.630 & 81.4\% & 134 \\
+        $2\times2$ тайла & 0.711 & 93.3\% & 399 \\
+        \textcolor{accent}{\textbf{поза $\to$ ROI}} & \textcolor{accent}{\textbf{0.772}} & \textcolor{accent}{\textbf{94.2\%}} & \textcolor{accent}{\textbf{380}} \\
+        поза $\to$ ROI + кадр & 0.787 & 94.2\% & 522 \\
+        кроп по GT-bbox & 0.808 & 92.0\% & 130 \\
+        \bottomrule
+      \end{tabular}\\[0.1cm]
+      {\scriptsize 846 тестовых изображений, CPU (4 ядра, без GPU)}
+
+      \vspace{0.3cm}
+      \raggedright
+      \small
+      Кроп по позе закрывает $\approx 78\%$ разрыва между полным кадром и «оракулом».
+      Ансамбль даёт $+0.015$ PCK ценой $+37\%$ задержки.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../results/figs/pck_curve.png}\\[-0.05cm]
+      {\scriptsize PCK-кривые по порогу $\alpha$; порядок конфигураций сохраняется}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 9. CDF ошибок и разрез по суставам
+% ===========================================================================
+\begin{frame}{Ошибки: тяжелее левый хвост, сложнее кончики пальцев}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../results/figs/error_cdf.png}\\[-0.05cm]
+      {\scriptsize CDF нормированной ошибки точки}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../results/figs/pck_per_joint.png}\\[-0.05cm]
+      {\scriptsize $\mathrm{PCK}_{0.2}$ по 21 суставу}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.25cm}
+  \begin{itemize}\small
+    \item У «поза $\to$ ROI» больше точек с ошибкой $<0.1$: выигрыш даёт устранение пропусков, а не уточнение координат
+    \item Чаще ошибаются кончики пальцев и большой палец --- больше степеней свободы и самоперекрытие
+  \end{itemize}
+\end{frame}
+
+% ===========================================================================
+% 10. Разрез по размеру кисти
+% ===========================================================================
+\begin{frame}{Главный эффект: мелкие кисти $<5\%$ кадра}
+
+  \centering
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Конфигурация} & $\mathbf{<5\%}$ & $\mathbf{5\text{--}10\%}$ & $\mathbf{\ge 10\%}$ \\
+    \midrule
+    полный кадр & 0.215 & 0.612 & 0.917 \\
+    720p / 480p & 0.198 / 0.165 & 0.625 / 0.606 & 0.916 / 0.917 \\
+    $2\times2$ тайла & 0.454 & 0.704 & 0.861 \\
+    \textcolor{accent}{\textbf{поза $\to$ ROI}} & \textcolor{accent}{\textbf{0.532}} & \textcolor{accent}{\textbf{0.757}} & \textcolor{accent}{\textbf{0.922}} \\
+    поза $\to$ ROI + кадр & 0.560 & 0.775 & 0.927 \\
+    кроп по GT-bbox & 0.691 & 0.763 & 0.925 \\
+    \bottomrule
+  \end{tabular}\\[0.05cm]
+  {\scriptsize $\mathrm{PCK}_{0.2}$ в зависимости от размера кисти (доля кадра)}
+
+  \vspace{0.45cm}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \centering
+      \begin{beamercolorbox}[wd=\linewidth,sep=6pt,center]{block body}
+        {\color{accent}\Large\bfseries $0.215 \to 0.532$}\\[0.1cm]
+        {\scriptsize выигрыш $\times 2.5$ на мелких кистях}
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      \begin{beamercolorbox}[wd=\linewidth,sep=6pt,center]{block body}
+        {\color{okgreen}\Large\bfseries $\approx 0.92$}\\[0.1cm]
+        {\scriptsize при размере $\ge 10\%$ все конфигурации равны}
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      \begin{beamercolorbox}[wd=\linewidth,sep=6pt,center]{block body}
+        {\color{alertred}\Large\bfseries $0.691$}\\[0.1cm]
+        {\scriptsize «оракул» --- остаточный резерв лендмаркера}
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 11. Видео и realtime
+% ===========================================================================
+\begin{frame}{Видео и режим реального времени}
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{itemize}
+        \item \texttt{infer\_video.py}: пост-рендер, скелет + HUD, H.264, JSONL
+        \item \texttt{demo\_live.py}: вебкамера $640\times480$, поза раз в $N$ кадров, ROI 384 px
+      \end{itemize}
+
+      \vspace{0.2cm}
+      \centering
+      \scriptsize
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Режим (CPU)} & \textbf{Задержка} & \textbf{FPS} \\
+        \midrule
+        pose, поза каждый кадр & $\approx 350$ мс & $\approx 3$ \\
+        поза раз в 3--5 кадров & $\approx 280$--$300$ мс & $\approx 3.4$ \\
+        только полный кадр & $\approx 110$ мс & $\approx 9$ \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.25cm}
+      \raggedright
+      \begin{block}{Узкое место}
+        \small Два вызова HandLandmarker (по одному на запястье); на GPU обе модели ускоряются аппаратно.
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../results/figs/vis_pose.png}\\[-0.05cm]
+      {\scriptsize Примеры работы «поза $\to$ ROI» на тесте}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% 12. Выводы
+% ===========================================================================
+\begin{frame}{Выводы}
+
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \begin{beamercolorbox}[wd=\linewidth,sep=9pt,center]{block body}
+        {\color{accent}\Large\bfseries $0.643 \to 0.772$}\\[0.15cm]
+        {\scriptsize $\mathrm{PCK}_{0.2}$: полный кадр $\to$ поза $\to$ ROI\\ (оракул $0.808$)}
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \begin{beamercolorbox}[wd=\linewidth,sep=9pt,center]{block body}
+        {\color{okgreen}\Large\bfseries $78\%$}\\[0.15cm]
+        {\scriptsize разрыва до «оракула» закрыто без обучения модели}
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \begin{beamercolorbox}[wd=\linewidth,sep=9pt,center]{block body}
+        {\color{alertred}\Large\bfseries $\times 2.5$}\\[0.15cm]
+        {\scriptsize на кистях $<5\%$ кадра: $0.215 \to 0.532$}
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.55cm}
+  \begin{itemize}\small
+    \item Главный фактор качества --- не замена модели, а масштаб, в котором лендмаркер видит кисть
+    \item Конфигурация \texttt{pose} --- лучший баланс качества и задержки; ансамбль --- опция, тайлы проигрывают
+    \item Реализованы пост-рендер видео и realtime-демо с вебкамеры; замерена скорость на CPU
+  \end{itemize}
+\end{frame}
+
+\end{document}
