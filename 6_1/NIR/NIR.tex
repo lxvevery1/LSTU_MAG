@@ -1,57 +1,5 @@
-\documentclass[14pt,a4paper]{extarticle}
-
-\usepackage{fontspec}
-\setmainfont{Liberation Serif}
-\setsansfont{Liberation Sans}
-\setmonofont{Liberation Mono}
-
-\usepackage[russian]{babel}
-\addto\captionsrussian{\renewcommand{\contentsname}{Оглавление}}
-\usepackage{geometry}
-\geometry{left=30mm,right=15mm,top=20mm,bottom=20mm}
-\usepackage{setspace}
-\onehalfspacing
-\usepackage{indentfirst}
-\usepackage{titlesec}
-\usepackage{tocloft}
-\usepackage{graphicx}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{enumitem}
-\usepackage{caption}
-\usepackage{cite}
-\usepackage{hyperref}
-\hypersetup{
- colorlinks=true,
- linkcolor=black,
- citecolor=black,
- urlcolor=blue,
- pdftitle={Литературный обзор методов бесконтактного захвата движения по RGB-видео}
-}
-\usepackage{microtype}
+\input{preamble}
 \setlength{\emergencystretch}{3em}
-
-\captionsetup{font=small,labelfont=bf,justification=centering}
-\captionsetup[figure]{name=Рисунок,labelsep=endash}
-\captionsetup[table]{name=Таблица,labelsep=endash}
-\setlength{\parindent}{1.25cm}
-\setlist[itemize]{leftmargin=1.6cm}
-\setlist[enumerate]{leftmargin=1.6cm}
-\renewcommand{\arraystretch}{0.92}
-
-\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{1em}{}
-\titleformat{\subsection}{\normalfont\bfseries\normalsize}{\thesubsection}{1em}{}
-\titlespacing*{\section}{0pt}{1.1\baselineskip}{0.5\baselineskip}
-\titlespacing*{\subsection}{0pt}{0.8\baselineskip}{0.3\baselineskip}
-
-\renewcommand{\contentsname}{Оглавление}
-\renewcommand{\cfttoctitlefont}{\normalfont\bfseries\large}
-\renewcommand{\cftaftertoctitle}{}
-\setlength{\cftbeforetoctitleskip}{0pt}
-\setlength{\cftaftertoctitleskip}{1.2\baselineskip}
 
 \begin{document}
 
@@ -72,20 +20,17 @@
 
 \vspace{0.8cm}
 
-{\Large\bfseries ЛИТЕРАТУРНЫЙ ОБЗОР МЕТОДОВ БЕСКОНТАКТНОГО ЗАХВАТА ДВИЖЕНИЯ ПО RGB-ВИДЕО И АНАЛИЗ СУЩЕСТВУЮЩИХ РЕШЕНИЙ\par}
-
-\vspace{0.6cm}
-
-{\normalsize на примере проекта toyxyz RGB MoCap\par}
+{\Large\bfseries МЕТОДЫ БЕСКОНТАКТНОГО ЗАХВАТА ДВИЖЕНИЯ ПО RGB-ВИДЕО И АНАЛИЗ СУЩЕСТВУЮЩИХ РЕШЕНИЙ\par}
 
 \vspace{3.5cm}
 
 \begin{flushleft}
-\large
-Студент \hfill \underline{\hspace{4.2cm}}\\[0.2cm]
-Группа \hfill \underline{\hspace{4.2cm}}\\[0.2cm]
-Руководитель \hfill \underline{\hspace{4.2cm}}\\[0.2cm]
-Учёная степень, звание \hfill \underline{\hspace{4.2cm}}
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c r }
+    Студент М-РИТ-25-1 & \makebox[4cm]{\hrulefill} & Станиславчук С.М. \\[2em]
+Руководитель & \\
+К.т.н., доцент & \makebox[4cm]{\hrulefill} & Гаев Л.В. \\
+\end{tabular*}
 \end{flushleft}
 
 \vfill
@@ -113,9 +58,9 @@ VR/AR, спорте, медицине и инженерии. Традицион�
 
 Альтернатива — бесконтактный захват по обычному RGB-видео со смартфона,
 веб-камеры или архива. Развитие параметрических моделей тела SMPL
-\cite{smpl}, SMPL-H на основе MANO \cite{mano} и SMPL-X \cite{smplx}, а
+\cite{smpl}, SMPL-H на основе MANO и SMPL-X \cite{smplx}, а
 также методов восстановления человеческой сетки (human mesh recovery, HMR)
-— HMR \cite{hmr}, VIBE \cite{vibe} и GVHMR \cite{gvhmr} — сделало такой
+— HMR \cite{hmr}, VIBE и GVHMR \cite{gvhmr} — сделало такой
 подход практически пригодным: по одному или нескольким видео
 восстанавливаются поза, форма тела, положение камеры и траектория в мировых
 координатах.
@@ -125,7 +70,7 @@ VR/AR, спорте, медицине и инженерии. Традицион�
 FlowHMR, GVHMR, MAMMA, PromptHMR, GEM-X и ViDiHand2, трекинг, коррекцию
 контактов, ретаргетинг и экспорт в FBX, BVH, VMD, Blender и Unreal Engine.
 Проект \cite{rgbmocap}, его руководство пользователя \cite{rgmguide} и
-список научных цитирований \cite{rgmcitations} рассматриваются как пример
+список научных цитирований рассматриваются как пример
 проектируемой системы и источник инженерных решений.
 
 \textbf{Актуальность} обзора определяется разрывом между развитием научных
@@ -157,8 +102,7 @@ FlowHMR, GVHMR, MAMMA, PromptHMR, GEM-X и ViDiHand2, трекинг, корре
 \emph{motion retargeting}, \emph{RGB mocap}, а также русскоязычные
 формулировки «бесконтактный захват движения» и «восстановление скелета по
 видео». Запросы комбинировались операторами И/ИЛИ, применялся метод
-«снежного кома» — просмотр списков литературы и цитирующих работ
-\cite{scholar}.
+«снежного кома» — просмотр списков литературы и цитирующих работ.
 
 Критерии включения: соответствие теме; научная или инженерная значимость;
 воспроизводимость (код, веса или документация); актуальность (2015--2026,
@@ -169,15 +113,15 @@ FlowHMR, GVHMR, MAMMA, PromptHMR, GEM-X и ViDiHand2, трекинг, корре
 
 \subsection{Научные публикации и базы данных}
 
-\textbf{arXiv} \cite{arxiv} — основной источник препринтов по
+\textbf{arXiv} — основной источник препринтов по
 компьютерному зрению (ExMR, FlowHMR, ViDiHand2, GENMO/GEM-X); они
 оперативны, но не рецензируются, поэтому их сведения сопоставлялись с кодом
-и документацией. \textbf{CVF Open Access} \cite{cvf} содержит материалы
+и документацией. \textbf{CVF Open Access} содержит материалы
 CVPR, ICCV и WACV (MAMMA, PromptHMR, GVHMR). \textbf{IEEE Xplore}
-\cite{ieee} использовался для работ по трёхмерному зрению (3DV, IEEE
-Transactions, FootMR), \textbf{ACM Digital Library} \cite{acm} — для
+ использовался для работ по трёхмерному зрению (3DV, IEEE
+Transactions, FootMR), \textbf{ACM Digital Library} — для
 SIGGRAPH и ACM Transactions on Graphics (SMPL, MANO), \textbf{SpringerLink}
-\cite{springer} — для ECCV (GeoCalib, RIFE). \textbf{Google Scholar}
+ — для ECCV (GeoCalib, RIFE). \textbf{Google Scholar}
  применялся для поиска более поздних работ по графу
 цитирований.
 
@@ -187,30 +131,14 @@ SIGGRAPH и ACM Transactions on Graphics (SMPL, MANO), \textbf{SpringerLink}
 от статей, репозитории содержат актуальные инструкции, зависимости,
 ограничения версий и известные проблемы. Основной объект —
 \url{https://github.com/toyxyz/toyxyz_RGBMocap} с
-руководством пользователя и списком научных цитирований
-. Дополнительно изучались репозитории ExMR, FlowHMR,
-GVHMR, PromptHMR и MAMMA, а также карточки моделей на Hugging Face.
+руководством пользователя и списком научных цитирований. Дополнительно изучались репозитории ExMR, FlowHMR,
+GVHMR, PromptHMR и MAMMA.
 Фиксировались дата обращения и, где возможно, версия или коммит;
 утверждения из README проверялись по коду или статье.
 
-Документация Blender \cite{blender}, FBX SDK \cite{fbx}, Unreal Live Link
-\cite{livelink}, описания SMPL/SMPL-X и спецификации BVH/VMD нужны для
+Документация Blender, FBX SDK, Unreal Live Link, описания SMPL/SMPL-X и спецификации BVH/VMD нужны для
 понимания того, как результат восстановления превращается в анимацию: как
 устроены иерархия скелета, системы координат и корневое движение.
-
-\subsection{Коммерческие материалы и достоверность}
-
-Сведения о коммерческих системах собирались на официальных сайтах
-производителей; конкретные источники указаны в разделе 3.
-Они носят рекламный характер и не позволяют независимо проверить точность,
-поэтому в сравнительной таблице характеристики приводятся качественно,
-без вымышленных числовых значений.
-
-Для достоверности применялось правило трёх источников: метод подтверждён,
-если сведения совпадали в статье, коде и документации; при расхождении
-приоритет отдавался статье. Ссылки оформлены в числовом виде; в
-списке литературы приведены авторы, название, издание, год, URL и дата
-обращения.
 
 % ----------------------------------------------------------------------
 \section{Методы, которые будут использованы в системе}
@@ -230,7 +158,7 @@ GVHMR, PromptHMR и MAMMA, а также карточки моделей на Hu
  node distance=5mm and 6mm,
  box/.style={draw, rounded corners=2pt, align=center, text width=3.3cm,
  minimum height=1.15cm, font=\small, fill=gray!5},
- arrow/.style={-{Latex[length=2mm]}, thick}
+ arrow/.style={-latex, thick}
 ]
 \node[box] (video) {RGB-видео\\ (файл, веб-камера)};
 \node[box, right=of video] (prep) {Подготовка:\\ обрезка, FPS,\\ интерполяция RIFE};
@@ -250,7 +178,8 @@ GVHMR, PromptHMR и MAMMA, а также карточки моделей на Hu
 \draw[arrow] (corr) -- (retarget);
 \draw[arrow] (retarget) -- (export);
 \end{tikzpicture}
-\caption{Обобщённый конвейер бесконтактного захвата движения}
+\refstepcounter{figure}
+\caption*{Рисунок \thefigure\ — Обобщённый конвейер бесконтактного захвата движения}
 \label{fig:pipeline}
 \end{figure}
 
@@ -259,8 +188,7 @@ GVHMR, PromptHMR и MAMMA, а также карточки моделей на Hu
 работает локально: нужны 64-битная Windows, GPU NVIDIA и OpenGL 4.3 (есть
 экспериментальные ветки Linux и macOS). Модели и веса занимают десятки
 гигабайт — шесть полнотельных конвейеров с зависимостями оцениваются
-примерно в 78 ГБ. Локальная обработка повышает
-конфиденциальность, но требует мощного оборудования.
+примерно в 78 ГБ.
 
 \subsection{Обнаружение и сопровождение людей}
 
@@ -277,32 +205,64 @@ GVHMR, PromptHMR и MAMMA, а также карточки моделей на Hu
 одного человека и может переключаться при перекрытии. В MAMMA \cite{mamma}
 и PromptHMR \cite{prompthmr} обнаружение и сопоставление выполняются при
 реконструкции, так как нужна согласованность между ракурсами или совместное
-восстановление взаимодействующих людей. Основные риски — потеря
-идентичности, «прилипание» маски к фону и объединение двух людей;
-применяются ручной выбор, маски и проверка результата.
+восстановление взаимодействующих людей.
 
 \subsection{Параметрические модели тела}
 
 Практически все методы HMR используют параметрические модели. В модели
-\textbf{SMPL} поверхность задаётся функцией от параметров формы
-$\beta$ и позы $\theta$:
+\textbf{SMPL} трёхмерная поверхность человеческого тела задаётся в виде
+функции от двух наборов параметров — формы тела $\beta$ и позы $\theta$:
 \begin{equation}
-M(\beta,\theta) = W\bigl(T_P(\beta,\theta),\, J(\beta),\, \theta,\, \mathcal{W}\bigr),
+M(\beta,\theta) = W\bigl(T_P(\beta,\theta),\, J(\beta),\, \theta,\, \mathcal{W}\bigr).
 \end{equation}
-где $T_P$ — деформированная поверхность в позе покоя, $J$ — положения
-суставов, $W$ — линейный скиннинг, $\mathcal{W}$ — веса влияния суставов.
-Модель даёт компактное, анатомически согласованное представление, удобное
-для хранения и переноса на другой скелет.
+Иными словами, вместо хранения тысяч координат вершин SMPL хранит
+относительно небольшой набор чисел, по которым можно восстановить всё тело в
+нужной форме и позе.
 
-\textbf{SMPL-H} расширяет SMPL кистями на основе MANO, а
-\textbf{SMPL-X} добавляет артикулированные кисти и выражение
-лица. SMPL-X используют ExMR, GVHMR, MAMMA и PromptHMR; FlowHMR работает
-с SMPL-H, GEM-X — с представлением SOMA Native77 \cite{genmo}. Разные
-представления — инженерная проблема: результаты нужно приводить к общему
-скелету перед сравнением или ретаргетингом. Ограничения моделей — тело в
-облегающей одежде, плохое представление свободной одежды, волос,
-аксессуаров и предметов, ошибки на нестандартных пропорциях. Поэтому
-результат HMR — правдоподобная скелетная анимация, а не «копия человека».
+\textbf{Входные параметры.} Вектор $\beta$ описывает индивидуальные
+особенности телосложения: рост и пропорции, ширину плеч и бёдер, объём мышц
+и общую комплекцию. Его изменение позволяет получить худое, полное или
+мускулистое тело, не меняя исходную топологию сетки. Вектор $\theta$ задаёт
+положение суставов и частей тела — сгибание локтей и коленей, повороты плеч
+и бёдер, положение позвоночника и ориентацию головы; обычно поза
+представляется набором параметров вращения суставов.
+
+\textbf{Промежуточные элементы.} $T_P(\beta,\theta)$ — поверхность тела с
+учётом формы и корректировок позы, то есть геометрия до применения
+окончательных преобразований суставов. В классической SMPL сначала
+формируется базовая геометрия по $\beta$, а затем применяются корректировки,
+компенсирующие деформации, возникающие при изменении позы, поэтому $T_P$
+зависит и от $\beta$, и от $\theta$. $J(\beta)$ — положения суставов: по
+параметрам формы вычисляются координаты скелета, например, у человека с более
+длинными ногами соответствующим образом изменяются положения тазобедренных,
+коленных и голеностопных суставов.
+
+\textbf{Преобразование поверхности.} $W$ — функция линейного скелетного
+скиннинга (Linear Blend Skinning, LBS), которая отвечает за деформацию
+поверхности в соответствии с движением скелета. $\mathcal{W}$ — веса
+влияния суставов: каждая вершина сетки может зависеть от нескольких
+суставов, а веса определяют степень этого влияния. Например, вершина в
+области локтя может зависеть от плечевого и локтевого суставов
+одновременно и перемещается с учётом соответствующих весов.
+
+В итоге процесс можно представить как последовательность: по $\beta$
+определяется форма тела; по $\beta$ вычисляются положения суставов $J$; по
+$\beta$ и $\theta$ формируется поверхность с корректировками $T_P$; функция
+$W$ деформирует её согласно положениям суставов и весам $\mathcal{W}$;
+получается итоговая модель $M$. Главная идея SMPL — описать сложную
+трёхмерную модель человека относительно небольшим набором параметров: вместо
+непосредственного управления каждой вершиной достаточно изменить $\beta$ и
+$\theta$. Для HMR это особенно важно: нейросеть может предсказывать именно
+эти параметры по изображению, после чего SMPL восстанавливает
+соответствующую трёхмерную поверхность.
+
+Модель \textbf{SMPL-H} дополняет SMPL моделью кистей, основанной на MANO,
+тогда как \textbf{SMPL-X} дополнительно учитывает артикуляцию кистей и мимику
+лица. Представление SMPL-X используется в моделях ExMR, GVHMR, MAMMA и
+PromptHMR. FlowHMR основана на SMPL-H, а GEM-X использует представление
+SOMA Native77 \cite{genmo}.
+
+Различия в используемых скелетных представлениях создают дополнительные трудности при совместной обработке результатов: перед их сравнением или переносом анимации на другие модели (ретаргетингом) необходимо привести скелеты к единой структуре. Кроме того, существующие методы HMR имеют ряд ограничений. Они ориентированы преимущественно на восстановление человеческого тела в облегающей одежде и недостаточно точно описывают свободную одежду, волосы, аксессуары и взаимодействующие с человеком предметы. Качество восстановления также снижается при наличии нестандартных пропорций тела. Таким образом, результат работы HMR следует рассматривать прежде всего как правдоподобную скелетную анимацию, а не как полноценную реконструкцию внешнего вида человека.
 
 \subsection{Восстановление позы и формы}
 
@@ -313,7 +273,7 @@ M(\beta,\theta) = W\bigl(T_P(\beta,\theta),\, J(\beta),\, \theta,\, \mathcal{W}\
 предсказывать параметры SMPL. Работа HMR показала end-to-end
 восстановление по одному кадру, VIBE добавила временную
 согласованность. Современные системы используют трансформеры
-\cite{transformer} и генеративные модели, моделирующие неоднозначность
+ и генеративные модели, моделирующие неоднозначность
 позы.
 
 В системе представлены несколько подходов: \textbf{ExMR} \cite{exmr} —
@@ -345,7 +305,7 @@ SOMA; \textbf{ViDiHand2} \cite{vidihand} — кисти и движение го
 параметры камеры, глубину и трёхмерные точки по последовательности кадров
 \cite{vggt}. В многовидовом режиме MAMMA использует синхронизированные
 камеры и автоматическую калибровку, комбинируя VGGT-Omega с оценкой
-вертикали GeoCalib \cite{geocalib}. Предусмотрены ручной ввод
+вертикали GeoCalib. Предусмотрены ручной ввод
 калибровки в JSON и указание приблизительного роста как опорного масштаба.
 Многовидовый захват снижает неоднозначность глубины и перекрытий, но
 требует синхронизации, калибровки и больше ресурсов. Для системы это
@@ -423,6 +383,37 @@ MAMMA использует несколько ракурсов, PromptHMR луч
 экспортом — эти слои определяют, получит ли пользователь готовую анимацию.
 В-третьих, важны открытость и локальность: приложение распространяется по
 лицензии MIT, а сторонние модели и веса сохраняют собственные лицензии.
+Сводное сравнение моделей по представлению тела, поддержке пальцев, входным
+данным и ограничениям приведено в таблице~\ref{tab:models}.
+
+\begin{table}[H]
+\centering
+\refstepcounter{table}
+\caption*{\raggedleft Таблица \thetable\ --- AI-модели, поддерживаемые toyxyz RGB MoCap}
+\label{tab:models}
+\renewcommand{\arraystretch}{1.2}
+\scriptsize
+\begin{tabularx}{\textwidth}{|l|l|l|p{2.4cm}|X|}
+\hline
+\textbf{Модель} & \textbf{Тело} & \textbf{Пальцы} & \textbf{Вход} & \textbf{Сильные стороны / ограничения} \\
+\hline
+ExMR & SMPL-X & да & одно видео & конечности, скорость; монокулярные артефакты \\
+\hline
+FlowHMR & SMPL-H & да & одно видео & высокое качество; медленно, много VRAM \\
+\hline
+GVHMR & SMPL-X & опц. & одно видео & мировые координаты; нестабильность \\
+\hline
+MAMMA & SMPL-X & да & 2+ камеры & многовидовое качество; калибровка, ресурсы \\
+\hline
+PromptHMR & SMPL-X & нет & одно видео & взаимодействие людей; ниже качество \\
+\hline
+GEM-X & SOMA & да & одно видео & скорость; ниже качество движения \\
+\hline
+ViDiHand2 & MANO & да & видео от 1-го лица & кисти и голова; узкая специализация \\
+\hline
+\end{tabularx}
+\end{table}
+\addtocounter{table}{-1}
 
 % ----------------------------------------------------------------------
 \section{Существующие решения}
@@ -442,23 +433,23 @@ AI-сервисы по видео и открытые исследователь
 и анимации; точность также высока, но сохраняются ограничения маркерного
 подхода. \textbf{Xsens} использует инерциальные датчики и не
 требует камер: костюм позволяет работать вне студии, но данные подвержены
-дрейфу и требуют калибровки. \textbf{Rokoko} \cite{rokoko} предлагает
+дрейфу и требуют калибровки. \textbf{Rokoko} предлагает
 инерциальные костюмы и видеозахват Rokoko Vision; сильные стороны — цена и
 удобство, ограничения — точность, дрейф и необходимость носить костюм.
 
 \subsection{Коммерческие AI-сервисы по видео}
 
-\textbf{Plask} \cite{plask} — браузерный сервис, который восстанавливает
+\textbf{Plask} — браузерный сервис, который восстанавливает
 движение по видео, строит скелет и экспортирует анимацию в FBX. Он
 ориентирован на аниматоров и небольшие команды, не требует GPU у
 пользователя и работает по подписке; ограничения — зависимость от облака,
 закрытая модель и монокулярные артефакты. \textbf{DeepMotion}
-\cite{deepmotion} (Animate 3D) — облачный сервис AI-анимации по видео с
+ (Animate 3D) — облачный сервис AI-анимации по видео с
 экспортом в игровые форматы; удобен для прототипирования, но закрыт и
-зависим от облака. \textbf{Move.ai} \cite{moveai} делает ставку на
+зависим от облака. \textbf{Move.ai} делает ставку на
 многокамерный безмаркерный захват с несколькими смартфонами: больше
 ракурсов снижают неоднозначность, но требуются синхронизация, калибровка и
-облачная обработка. \textbf{Radical} \cite{radical} — веб-сервис захвата по
+облачная обработка. \textbf{Radical} — веб-сервис захвата по
 одному видео с акцентом на простоту; он ограничен качеством исходного
 видео и не позволяет вмешиваться в работу модели.
 
@@ -494,51 +485,50 @@ AI-сервисы по видео и открытые исследователь
 
 \subsection{Сравнительный анализ и позиционирование}
 
-В таблице~\ref{tab:commercial} приведено качественное сравнение решений,
-а в таблице~\ref{tab:models} — характеристики AI-моделей, поддерживаемых
-RGB MoCap.
+В таблице~\ref{tab:commercial} приведено качественное сравнение существующих
+решений, а сводные характеристики AI-моделей — в таблице~\ref{tab:models}
+(раздел~2.8).
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Сравнение существующих решений для захвата движения}
+\refstepcounter{table}
+\caption*{\raggedleft Таблица \thetable\ --- Сравнение существующих решений для захвата движения}
 \label{tab:commercial}
+\renewcommand{\arraystretch}{1.2}
 \scriptsize
-\begin{tabularx}{\textwidth}{@{}p{2.2cm}p{2.5cm}p{2.7cm}X@{}}
-\toprule
+\begin{tabularx}{\textwidth}{|p{2.2cm}|p{3.0cm}|p{2.4cm}|X|}
+\hline
 \textbf{Решение} & \textbf{Тип} & \textbf{Вход} & \textbf{Особенности и ограничения} \\
-\midrule
+\hline
 Vicon & оптический & камеры, маркеры & высокая точность; дорого, нужна студия \\
+\hline
 OptiTrack & оптический & камеры, маркеры & точность; стоимость растёт с числом камер \\
+\hline
 Xsens & инерциальный & костюм с IMU & работа вне студии; дрейф, калибровка \\
+\hline
 Rokoko & инерц. + видео & костюм или видео & доступность; точность ниже студийной \\
+\hline
 Plask & AI-видео, облако & одно видео & удобство, FBX; подписка, закрытый алгоритм \\
+\hline
 DeepMotion & AI-видео, облако & одно видео & быстрый старт; облако \\
+\hline
 Move.ai & AI-видео, мультикам & несколько камер & лучше глубина; синхронизация, облако \\
+\hline
 Radical & AI-видео, облако & одно видео & простота; монокулярные артефакты \\
+\hline
 RGB MoCap & AI-видео, локально & видео, мультикам & открытый код, много моделей, коррекция, экспорт; Windows, NVIDIA \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
+\addtocounter{table}{-1}
 
-\begin{table}[htbp]
-\centering
-\caption{AI-модели, поддерживаемые toyxyz RGB MoCap}
-\label{tab:models}
-\scriptsize
-\begin{tabularx}{\textwidth}{@{}p{1.7cm}p{1.7cm}p{1.1cm}p{1.8cm}X@{}}
-\toprule
-\textbf{Модель} & \textbf{Тело} & \textbf{Пальцы} & \textbf{Вход} & \textbf{Сильные стороны / ограничения} \\
-\midrule
-ExMR & SMPL-X & да & одно видео & конечности, скорость; монокулярные артефакты \\
-FlowHMR & SMPL-H & да & одно видео & высокое качество; медленно, много VRAM \\
-GVHMR & SMPL-X & опц. & одно видео & мировые координаты; нестабильность \\
-MAMMA & SMPL-X & да & 2+ камеры & многовидовое качество; калибровка, ресурсы \\
-PromptHMR & SMPL-X & нет & одно видео & взаимодействие людей; ниже качество \\
-GEM-X & SOMA & да & одно видео & скорость; ниже качество движения \\
-ViDiHand2 & MANO & да & видео от 1-го лица & кисти и голова; узкая специализация \\
-\bottomrule
-\end{tabularx}
-\end{table}
+По типу входа решения делятся на три группы. \textbf{Оптические} системы
+отслеживают маркеры несколькими камерами и дают высокую точность, но требуют
+подготовленной площадки. \textbf{Инерциальные} системы измеряют движение
+датчиками IMU в костюме и не зависят от камер, однако подвержены дрейфу и
+требуют калибровки. \textbf{AI-видео} восстанавливает движение нейросетями
+по обычному видео без маркеров и костюма; такие решения доступнее, но
+чувствительны к ракурсу, перекрытиям и качеству видео.
 
 Коммерческие студийные системы выигрывают по точности и предсказуемости,
 но проигрывают по стоимости и мобильности. Облачные AI-сервисы выигрывают
@@ -547,11 +537,10 @@ ViDiHand2 & MANO & да & видео от 1-го лица & кисти и гол
 промежуточную позицию: локальное открытое приложение с несколькими
 моделями и развитым экспортом для технически подготовленных пользователей.
 
-Сильная сторона проекта — не отдельная нейросеть, а интеграция: модели с
+Сильная сторона проекта — интеграция: модели с
 разными компромиссами, единый интерфейс проекта, коррекция контактов,
 ретаргетинг, экспорт в Blender и Unreal Engine, локальная обработка,
-поддержка многокамерного режима, кистей и лица, CLI для пакетной
-обработки. Ограничения: основная платформа —
+поддержка многокамерного режима, кистей и лица. Ограничения: основная платформа —
 Windows с GPU NVIDIA; установка требует десятков гигабайт и выбора весов;
 некоторые модели требуют регистрации и лицензий; объектный трекинг
 экспериментален; основное приложение не работает в реальном времени — для
@@ -585,11 +574,6 @@ PromptHMR, GEM-X и ViDiHand2 дают гибкость и качество, н�
 настройке. RGB MoCap занимает нишу локального открытого интегратора,
 объединяющего несколько моделей, коррекцию и экспорт.
 
-Направления дальнейшей работы: количественное сравнение моделей на едином
-наборе видео, исследование устойчивости коррекции контактов на сложных
-движениях, оптимизация многокамерного режима и развитие реального времени,
-а также создание русскоязычной методики оценки качества захвата.
-
 % ----------------------------------------------------------------------
 \addcontentsline{toc}{section}{Список литературы}
 
@@ -597,6 +581,8 @@ PromptHMR, GEM-X и ViDiHand2 дают гибкость и качество, н�
 \begin{sloppypar}
 \scriptsize
 \begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
 
 \bibitem{vicon}
 Vicon. Motion Capture Systems [Электронный ресурс]. — URL:
@@ -615,11 +601,6 @@ Loper M., Mahmood N., Romero J., Pons-Moll G., Black M. J. SMPL: A Skinned
 Multi-Person Linear Model // ACM Transactions on Graphics. — 2015. —
 Vol. 34, No. 6. — P. 1--16.
 
-\bibitem{mano}
-Romero J., Tzionas D., Black M. J. Embodied Hands: Modeling and Capturing
-Hands and Bodies Together // ACM Transactions on Graphics. — 2017. —
-Vol. 36, No. 6. — P. 1--17.
-
 \bibitem{smplx}
 Pavlakos G., Choutas V., Ghorbani N., Bolkart T., Osman A. A. A., Tzionas D.,
 Black M. J. Expressive Body Capture: 3D Hands, Face, and Body from a Single
@@ -630,11 +611,6 @@ Recognition (CVPR). — 2019. — P. 10975--10985.
 Kanazawa A., Black M. J., Jacobs D. W., Malik J. End-to-end Recovery of Human
 Shape and Pose // Proceedings of the IEEE Conference on Computer Vision and
 Pattern Recognition (CVPR). — 2018. — P. 7122--7131.
-
-\bibitem{vibe}
-Kocabas M., Athanasiou N., Black M. J. VIBE: Video Inference for Human Body
-Pose and Shape Estimation // Proceedings of the IEEE/CVF Conference on Computer
-Vision and Pattern Recognition (CVPR). — 2020. — P. 5253--5263.
 
 \bibitem{gvhmr}
 Shen Z., Pi H., Xia Y., Cen Z., Peng S., Hu Z., Bao H., Hu R., Zhou X.
@@ -650,48 +626,6 @@ URL: \url{https://github.com/toyxyz/toyxyz_RGBMocap} (дата обращени�
 \bibitem{rgmguide}
 RGB MoCap. User Guide [Электронный ресурс] // GitHub. — URL:
 \url{https://github.com/toyxyz/toyxyz_RGBMocap/blob/main/docs/USER_GUIDE.md}
-(дата обращения: 11.12.2026).
-
-\bibitem{rgmcitations}
-RGB MoCap. Research citations [Электронный ресурс] // GitHub. — URL:
-\url{https://github.com/toyxyz/toyxyz_RGBMocap/blob/main/docs/CITATIONS.md}
-(дата обращения: 11.12.2026).
-
-\bibitem{scholar}
-Google Scholar [Электронный ресурс]. — URL:
-\url{https://scholar.google.com/} (дата обращения: 11.12.2026).
-
-\bibitem{arxiv}
-arXiv.org [Электронный ресурс]. — URL: \url{https://arxiv.org/} (дата
-обращения: 11.12.2026).
-
-\bibitem{cvf}
-The Computer Vision Foundation Open Access [Электронный ресурс]. — URL:
-\url{https://openaccess.thecvf.com/} (дата обращения: 11.12.2026).
-
-\bibitem{ieee}
-IEEE Xplore [Электронный ресурс]. — URL: \url{https://ieeexplore.ieee.org/}
-(дата обращения: 11.12.2026).
-
-\bibitem{acm}
-ACM Digital Library [Электронный ресурс]. — URL:
-\url{https://dl.acm.org/} (дата обращения: 11.12.2026).
-
-\bibitem{springer}
-SpringerLink [Электронный ресурс]. — URL:
-\url{https://link.springer.com/} (дата обращения: 11.12.2026).
-
-\bibitem{blender}
-Blender. Documentation [Электронный ресурс]. — URL:
-\url{https://docs.blender.org/} (дата обращения: 11.12.2026).
-
-\bibitem{fbx}
-Autodesk. FBX SDK Documentation [Электронный ресурс]. — URL:
-\url{https://help.autodesk.com/view/FBX/} (дата обращения: 11.12.2026).
-
-\bibitem{livelink}
-Unreal Engine. Live Link Documentation [Электронный ресурс]. — URL:
-\url{https://dev.epicgames.com/documentation/en-us/unreal-engine/live-link-in-unreal-engine}
 (дата обращения: 11.12.2026).
 
 \bibitem{sam}
@@ -717,11 +651,6 @@ Li J., Cao J., Zhang H., Rempe D., Kautz J., Iqbal U., Yuan Y. GENMO:
 A GENeralist Model for Human MOtion // arXiv preprint. — 2025. —
 arXiv:2505.01425.
 
-\bibitem{transformer}
-Vaswani A., Shazeer N., Parmar N., Uszkoreit J., Jones L., Gomez A. N.,
-Kaiser L., Polosukhin I. Attention Is All You Need // Advances in Neural
-Information Processing Systems (NeurIPS). — 2017. — P. 5998--6008.
-
 \bibitem{exmr}
 Wehrbein T., Rosenhahn B. ExMR: Extremity Motion Refinement for Monocular
 Human Motion Capture // arXiv preprint. — 2026. — arXiv:2610.26213.
@@ -741,11 +670,6 @@ Wang J., Chen M., Karaev N., Vedaldi A., Rupprecht C., Novotny D. VGGT:
 Visual Geometry Grounded Transformer // Proceedings of the IEEE/CVF Conference
 on Computer Vision and Pattern Recognition (CVPR). — 2025. — arXiv:2503.11651.
 
-\bibitem{geocalib}
-Veicht A., Sarlin P.-E., Lindenberger P., Pollefeys M. GeoCalib: Single-image
-Calibration with Geometric Optimization // European Conference on Computer
-Vision (ECCV). — 2024.
-
 \bibitem{footmr}
 Wehrbein T., Rosenhahn B. Improving 3D Foot Motion Reconstruction in
 Markerless Monocular Human Motion Capture // International Conference on 3D
@@ -760,26 +684,6 @@ arXiv:2607.11221.
 Huang Z., Zhang T., Heng W., Shi B., Zhou S. Real-Time Intermediate Flow
 Estimation for Video Frame Interpolation // European Conference on Computer
 Vision (ECCV). — 2022. — P. 1--17.
-
-\bibitem{rokoko}
-Rokoko. Motion Capture [Электронный ресурс]. — URL:
-\url{https://www.rokoko.com/} (дата обращения: 11.12.2026).
-
-\bibitem{plask}
-Plask. AI Motion Capture [Электронный ресурс]. — URL:
-\url{https://plask.ai/} (дата обращения: 11.12.2026).
-
-\bibitem{deepmotion}
-DeepMotion. Animate 3D [Электронный ресурс]. — URL:
-\url{https://www.deepmotion.com/} (дата обращения: 11.12.2026).
-
-\bibitem{moveai}
-Move.ai. Markerless Motion Capture [Электронный ресурс]. — URL:
-\url{https://www.move.ai/} (дата обращения: 11.12.2026).
-
-\bibitem{radical}
-Radical. AI Motion Capture [Электронный ресурс]. — URL:
-\url{https://radical.tech/} (дата обращения: 11.12.2026).
 
 \end{thebibliography}
 \end{sloppypar}

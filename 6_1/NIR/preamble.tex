@@ -1,0 +1,161 @@
+% Преамбула отчёта по СТО-2016: класс документа, пакеты, стили,
+% настройки заголовков, перечислений, таблиц и вспомогательные команды.
+% https://www.stu.lipetsk.ru/assets/struct/resources/smk/docs/DocSMQ/sto/sto-13-2016.pdf
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{ltablex}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tocloft}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows,shapes.geometric}
+\usepackage{newtxtext,newtxmath}
+% newtx не содержит кириллических начертаний в T2A, поэтому \bfseries для
+% русского текста не срабатывал. Подставляем cm-super: метрики и рисунок
+% совпадают с прежним запасным вариантом, но появляется настоящее полужирное.
+\DeclareFontFamilySubstitution{T2A}{ntxtlf}{cmr}
+
+% Размеры формул по стандарту: индексы 10,5 и 7 пт.
+\DeclareMathSizes{14.4}{14.4}{10.5}{7}
+
+% Заголовки начинаются с абзацного отступа, как требует 5.1.1. Так как
+% \raggedright обнуляет \leftskip, отступ восстанавливается после него.
+% Каждый следующий уровень сдвинут правее, чтобы оформление рубрик разного
+% уровня различалось.
+\newlength{\sectindent}\setlength{\sectindent}{1.25cm}
+\newlength{\subsectindent}\setlength{\subsectindent}{1.25cm}
+\newlength{\subsubsectindent}\setlength{\subsubsectindent}{1.25cm}
+
+\titleformat{\section}
+  {\normalfont\bfseries\raggedright\leftskip=\sectindent
+   \hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\thesection.}
+  {2mm}
+  {}
+\titlespacing*{\section}{\sectindent}{*3}{*1}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\raggedright\leftskip=\subsectindent
+   \hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\thesubsection}
+  {2mm}
+  {}
+\titlespacing*{\subsection}{\subsectindent}{*3}{*1}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\raggedright\leftskip=\subsubsectindent
+   \hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\thesubsubsection}
+  {2mm}
+  {}
+\titlespacing*{\subsubsection}{\subsubsectindent}{*3}{*1}
+
+\captionsetup{justification=centering}
+\captionsetup[table]{skip=-2pt}
+\renewcommand{\ttdefault}{cmtt}
+\keepXColumns
+% Ячейки X выравниваются по левому краю и центрируются по высоте строки:
+% так текст не прижимается к горизонтальным линиям таблицы.
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}m{#1}}
+\setlength{\parindent}{1.25cm}
+% Перечисления по 5.2: маркер начинается с абзацного отступа, а строки
+% продолжения выравниваются по тексту пункта. Интервалы между пунктами
+% не добавляются: действует обычный полуторный межстрочный интервал.
+\setlist[itemize]{label=--,labelindent=1.25cm,leftmargin=*,labelsep=0.6em,
+  topsep=0.3\baselineskip,itemsep=0pt,parsep=0pt,partopsep=0pt}
+\newlist{gostenum}{enumerate}{1}
+\setlist[gostenum]{label=\arabic*),labelindent=1.25cm,leftmargin=*,align=left,
+  labelsep=0.6em,topsep=0.3\baselineskip,itemsep=0pt,parsep=0pt,
+  partopsep=0pt}
+\newlist{gostalpha}{enumerate}{1}
+% \asbuk раскрывается при вычислении ширины метки, когда счётчик ещё равен
+% нулю, поэтому оборачиваем его в robust-команду.
+\DeclareRobustCommand{\gostletter}[1]{\asbuk{#1}}
+\setlist[gostalpha]{label=\gostletter{gostalphai}),labelindent=1.25cm,leftmargin=*,
+  align=left,labelsep=0.6em,topsep=0.3\baselineskip,itemsep=0pt,parsep=0pt,
+  partopsep=0pt}
+\newgeometry{left=2.5cm,right=2cm,top=2cm,bottom=2cm}
+\graphicspath{{../}{./}{./images/}{./img/}}
+
+\addto\captionsrussian{%
+  \renewcommand{\contentsname}{Оглавление}%
+}
+\setlength{\cftbeforesecskip}{0.5em}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecaftersnum}{.\hspace{2mm}}
+
+% Рисунок с подстановкой: если файла нет, рисуется рамка-заглушка.
+\newcommand{\reportfigure}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{%
+      \includegraphics[width=#1]{#2}%
+    }{%
+      \fbox{\begin{minipage}[c][0.30\textheight][c]{0.86\textwidth}
+        \centering\itshape
+        Место для рисунка\\[0.6em]
+        \texttt{\detokenize{#2}}
+      \end{minipage}}%
+    }
+    \refstepcounter{figure}
+    \caption*{Рисунок \thefigure\ — #3}
+    \label{#4}
+  \end{figure}
+}
+
+% Пара «исходное изображение | результат в Blender».
+\newcommand{\pairfigure}[6]{%
+  % #1 левый файл, #2 правый файл, #3 высота, #4 доля левой колонки,
+  % #5 подпись, #6 метка
+  \begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{#4\textwidth}
+      \centering
+      \IfFileExists{#1}{%
+        \includegraphics[height=#3,keepaspectratio]{#1}%
+      }{%
+        \fbox{\parbox[c][#3][c]{0.9\linewidth}{\centering\itshape
+          Место для рисунка\\ \texttt{\detokenize{#1}}}}%
+      }
+    \end{minipage}\hfill
+    \begin{minipage}[c]{\dimexpr\textwidth-#4\textwidth-1em\relax}
+      \centering
+      \IfFileExists{#2}{%
+        \includegraphics[height=#3,keepaspectratio]{#2}%
+      }{%
+        \fbox{\parbox[c][#3][c]{0.9\linewidth}{\centering\itshape
+          Место для рисунка\\ \texttt{\detokenize{#2}}}}%
+      }
+    \end{minipage}
+    \refstepcounter{figure}
+    \caption*{Рисунок \thefigure\ — #5}
+    \label{#6}
+  \end{figure}
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
