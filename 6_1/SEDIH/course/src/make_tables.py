@@ -56,8 +56,9 @@ def write_main(summaries: list[dict]) -> Path:
         "% автогенерация: python src/make_tables.py",
         r"\begin{tabular}{|l|r|r|r|r|r|r|}",
         r"\hline",
-        r"\textbf{Конфигурация} & \textbf{PCK@0.1} & \textbf{PCK@0.2} & "
-        r"\textbf{AUC} & \textbf{Детекция} & \textbf{p50, мс} & \textbf{Лишних кистей} \\",
+        r"\textbf{Конфигурация} & \textbf{PCK@} & \textbf{PCK@} & "
+        r"\textbf{AUC} & \textbf{Детекция} & \textbf{p50,} & \textbf{Лишних} \\",
+        r" & \textbf{0.1} & \textbf{0.2} & & & \textbf{мс} & \textbf{кистей} \\",
         r"\hline",
     ]
     for c in cfgs:
@@ -124,8 +125,9 @@ def write_dataset() -> Path:
         "% автогенерация: python src/make_tables.py",
         r"\begin{tabular}{|l|r|r|r|r|r|r|r|}",
         r"\hline",
-        r"\textbf{Выборка} & \textbf{Изображений} & \textbf{Клипов} & \textbf{Левых} & "
-        r"\textbf{Правых} & \textbf{Кисть, \%} & \textbf{$<$10\,\%} & \textbf{$0.7h$, px} \\",
+        r"\textbf{Выборка} & \textbf{Изображе-} & \textbf{Клипов} & \textbf{Левых} & "
+        r"\textbf{Правых} & \textbf{Кисть,} & \textbf{$<$10} & \textbf{$0.7h$,} \\",
+        r" & \textbf{ний} & & & & \textbf{\%} & \textbf{\,\%} & \textbf{px} \\",
         r"\hline",
     ]
     for name, n, g, l, r_, med, frac, head in rows:
