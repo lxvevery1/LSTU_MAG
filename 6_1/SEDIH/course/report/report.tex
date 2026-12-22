@@ -366,8 +366,8 @@ MediaPipe Hands~\cite{zhang2020mediapipe} устроен как двухступ
 MediaPipe Hands критически зависит от~того, насколько крупно и~точно
 вырезана кисть.
 
-Идея «детектор + кроп + регрессор» восходит к~работе~\cite{simon2017hand},
-где для~разметки кисти использовалась многоракурсная съёмка, а~финальная
+Идея «детектор + кроп + регрессор» восходит к~работе, в~которой создан
+CMU Panoptic Hand DB: для~разметки кисти использовалась многоракурсная съёмка, а~финальная
 модель также работала с~кропом вокруг найденной кисти. Авторы нормировали
 ошибку на~$0.7$~размера головы, поскольку эта величина приблизительно
 соответствует длине вытянутой кисти и~не~зависит от~масштаба изображения.
@@ -375,7 +375,7 @@ MediaPipe Hands критически зависит от~того, наскол�
 
 \subsection{Датасеты и~метрики}
 
-CMU Panoptic Hand DB~\cite{simon2017hand} является частью большого
+CMU Panoptic Hand DB является частью большого
 многоракурсного датасета Panoptic Studio~\cite{joo2015panoptic}. Для~каждого
 изображения известны 21 точка в~пиксельных координатах, признак левой или
 правой руки и~размер головы. В~учебной версии изображения удобно брать
@@ -762,10 +762,10 @@ $0.17$~bbox кисти, $p_{90}=0.50$; отношение bbox кисти к~ш�
 
 \subsection{Данные и~разбиение}
 
-Используется CMU Panoptic Hand DB~\cite{simon2017hand}. Официальный тестовый
+Используется CMU Panoptic Hand DB. Официальный тестовый
 набор содержит \Ntest{} изображений; изображения берутся из~версии
-Voxel51/hand-keypoints~\cite{voxel51hand}, а~пиксельные аннотации~--- из
-официального архива CMU~\cite{cmuhand}. Соответствие устанавливается
+Voxel51/hand-keypoints, а~пиксельные аннотации~--- из
+официального архива CMU. Соответствие устанавливается
 по~имени файла: проверка показала, что нормированные координаты из
 \texttt{samples.json} после умножения на~ширину и~высоту совпадают
 с~пиксельными координатами CMU с~медианной ошибкой \(0.000\)~px.
@@ -992,7 +992,7 @@ PCK растёт с~\(0.215\) до~\(0.532\), тогда как при~разм�
 
 Иными словами, двухступенчатая схема «поза $\to$ ROI» решает задачу
 обнаружения мелкого объекта, а~не~задачу его~точной локализации. Это
-согласуется с~устройством MediaPipe Hands~\cite{zhang2020mediapipe}:
+согласуется с~устройством MediaPipe Hands:
 внутренний детектор ладони обучался на~кропах и~плохо находит кисть,
 занимающую несколько процентов кадра.
 
@@ -1093,30 +1093,30 @@ $\mathrm{PCK}_{0.2}$, AUC, доля успешной детекции, числ�
             Bootstrapping // Proceedings of the IEEE Conference on Computer
             Vision and Pattern Recognition (CVPR). --- 2017. --- P.~1140--1148.
 
-        \bibitem{joo2015panoptic} Joo~H., Liu~H., Tan~L., Guibas~L.,
-            Sheikh~Y. Panoptic Studio: A Massively Multiview System for Social
-            Motion Capture // Proceedings of the IEEE International Conference
-            on Computer Vision (ICCV). --- 2015. --- P.~3334--3342.
-
-        \bibitem{zhang2020mediapipe} Zhang~F., Bazarevsky~V., Vakunov~A.,
-            Tkachenko~A., Grundmann~M., Lempitsky~R. MediaPipe Hands:
-            On-device Real-time Hand Tracking // arXiv preprint
-            arXiv:2006.10214. --- 2020.
-
-        \bibitem{bazarevsky2020blazepose} Bazarevsky~V., Grishchenko~I.,
-            Raveendran~K., Zhu~T., Zhang~F., Grundmann~M. BlazePose: On-device
-            Real-time Body Pose Tracking // arXiv preprint arXiv:2006.10204.
-            --- 2020.
+        \bibitem{newell2016stacked} Newell~A., Yang~K., Deng~J. Stacked
+            Hourglass Networks for Human Pose Estimation // Proceedings of the
+            European Conference on Computer Vision (ECCV). --- 2016. ---
+            P.~483--499.
 
         \bibitem{cao2017realtime} Cao~Z., Simon~T., Wei~S.-E., Sheikh~Y.
             Realtime Multi-Person 2D Pose Estimation using Part Affinity
             Fields // Proceedings of the IEEE Conference on Computer Vision
             and Pattern Recognition (CVPR). --- 2017. --- P.~7291--7299.
 
-        \bibitem{newell2016stacked} Newell~A., Yang~K., Deng~J. Stacked
-            Hourglass Networks for Human Pose Estimation // Proceedings of the
-            European Conference on Computer Vision (ECCV). --- 2016. ---
-            P.~483--499.
+        \bibitem{bazarevsky2020blazepose} Bazarevsky~V., Grishchenko~I.,
+            Raveendran~K., Zhu~T., Zhang~F., Grundmann~M. BlazePose: On-device
+            Real-time Body Pose Tracking // arXiv preprint arXiv:2006.10204.
+            --- 2020.
+
+        \bibitem{zhang2020mediapipe} Zhang~F., Bazarevsky~V., Vakunov~A.,
+            Tkachenko~A., Grundmann~M., Lempitsky~R. MediaPipe Hands:
+            On-device Real-time Hand Tracking // arXiv preprint
+            arXiv:2006.10214. --- 2020.
+
+        \bibitem{joo2015panoptic} Joo~H., Liu~H., Tan~L., Guibas~L.,
+            Sheikh~Y. Panoptic Studio: A Massively Multiview System for Social
+            Motion Capture // Proceedings of the IEEE International Conference
+            on Computer Vision (ICCV). --- 2015. --- P.~3334--3342.
 
         \bibitem{voxel51hand} Voxel51/hand-keypoints [Электронный ресурс] // Hugging Face
             Datasets. --- Режим доступа:
