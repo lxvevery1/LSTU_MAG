@@ -323,11 +323,9 @@
 
     \begin{column}{0.56\textwidth}
       \small
-      По 120 тестовым кадрам:
-      \begin{itemize}
-        \item ошибка запястья от позы $\approx 0.17$ bbox (p90 $=0.50$)
-        \item bbox / ширина плеч $=0.454$; bbox / предплечье $=0.724$
-      \end{itemize}
+      {\small Предварительная калибровка позы: медианная ошибка запястья
+      $\approx 0.17$ bbox (p90 $=0.50$), bbox / ширина плеч $=0.454$,
+      bbox / предплечье $=0.724$.}
 
       \vspace{0.12cm}
       \centering
@@ -336,16 +334,17 @@
         \toprule
         \textbf{Коэф.} & $2.0\times$ & $2.5\times$ & $3.0\times$ & $4.5\times$ & $5.5\times$ \\
         \midrule
-        Доля $\le 0.2$ & 0.742 & 0.717 & \textcolor{accent}{\textbf{0.775}} & 0.758 & 0.758 \\
-        Детекция & 92.5\% & 92.5\% & \textcolor{accent}{\textbf{93.3\%}} & 92.5\% & 92.5\% \\
+        Доля $\le 0.1$ & 0.713 & 0.697 & \textcolor{accent}{\textbf{0.719}} & 0.707 & 0.704 \\
+        Доля $\le 0.2$ & 0.781 & 0.772 & \textcolor{accent}{\textbf{0.786}} & 0.777 & 0.777 \\
+        Детекция & 94.3\% & 94.1\% & 94.2\% & 93.6\% & 93.7\% \\
         \bottomrule
       \end{tabular}\\[0.08cm]
-      {\scriptsize Перебор «поза $\to$ ROI» на 120 кадрах: доля кадров с медианной ошибкой $\le 0.2$ (не PCK; не GT-bbox)}
+      {\scriptsize Перебор «поза $\to$ ROI» на 846 тестовых изображениях: доля кадров с медианной ошибкой $\le$ порога (не PCK; не GT-bbox)}
 
       \vspace{0.04cm}
       \raggedright
       \begin{block}{Выбор}
-        \small $3.0\times$ --- лучший PCK.
+        \small $3.0\times$ --- лучший по доле $\le 0.2$ ($0.786$).
       \end{block}
     \end{column}
   \end{columns}

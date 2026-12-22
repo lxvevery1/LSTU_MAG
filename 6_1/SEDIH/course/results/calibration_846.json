@@ -1,0 +1,57 @@
+[
+  {
+    "ratio": 2.0,
+    "images": 846,
+    "le_0.1": 0.7127659574468085,
+    "le_0.2": 0.7813238770685579,
+    "detection_rate": 0.9432624113475178,
+    "detected": 798,
+    "missed": 48,
+    "fallback_used": 10,
+    "raw_path": "results/calib846/pose_ratio_2.jsonl"
+  },
+  {
+    "ratio": 2.5,
+    "images": 846,
+    "le_0.1": 0.6973995271867612,
+    "le_0.2": 0.7718676122931442,
+    "detection_rate": 0.9408983451536643,
+    "detected": 796,
+    "missed": 50,
+    "fallback_used": 14,
+    "raw_path": "results/calib846/pose_ratio_2.5.jsonl"
+  },
+  {
+    "ratio": 3.0,
+    "images": 846,
+    "le_0.1": 0.7186761229314421,
+    "le_0.2": 0.7860520094562647,
+    "detection_rate": 0.942080378250591,
+    "detected": 797,
+    "missed": 49,
+    "fallback_used": 15,
+    "raw_path": "results/calib846/pose_ratio_3.jsonl"
+  },
+  {
+    "ratio": 4.5,
+    "images": 846,
+    "le_0.1": 0.706855791962175,
+    "le_0.2": 0.776595744680851,
+    "detection_rate": 0.9361702127659575,
+    "detected": 792,
+    "missed": 54,
+    "fallback_used": 8,
+    "raw_path": "results/calib846/pose_ratio_4.5.jsonl"
+  },
+  {
+    "ratio": 5.5,
+    "images": 846,
+    "le_0.1": 0.7044917257683215,
+    "le_0.2": 0.776595744680851,
+    "detection_rate": 0.9373522458628841,
+    "detected": 793,
+    "missed": 53,
+    "fallback_used": 8,
+    "raw_path": "results/calib846/pose_ratio_5.5.jsonl"
+  }
+]
