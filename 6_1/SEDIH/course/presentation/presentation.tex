@@ -26,6 +26,7 @@
 \definecolor{alertred}{HTML}{C0392B}
 \definecolor{okgreen}{HTML}{2E7D32}
 \definecolor{softgray}{HTML}{F2F5F8}
+\definecolor{annot}{HTML}{FFB000}
 
 \setbeamertemplate{navigation symbols}{}
 \setbeamercolor{normal text}{fg=black!88}
@@ -48,10 +49,10 @@
 
 \setbeamertemplate{footline}{%
   \hbox{%
-    \begin{beamercolorbox}[wd=0.62\paperwidth,ht=2.2ex,dp=1.2ex,leftskip=0.55cm]{footline}
-      \scriptsize Станиславчук С.М.\quad\textbar\quad Нейронные сети и глубокое обучение
+    \begin{beamercolorbox}[wd=0.73\paperwidth,ht=2.2ex,dp=1.2ex,leftskip=0.55cm]{footline}
+      \scriptsize Станиславчук С.М.\quad\textbar\quad Нейронные сети для решения прикладных задач
     \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=0.38\paperwidth,ht=2.2ex,dp=1.2ex,rightskip=0.55cm]{footline}
+    \begin{beamercolorbox}[wd=0.27\paperwidth,ht=2.2ex,dp=1.2ex,rightskip=0.55cm]{footline}
       \hfill\scriptsize \insertframenumber\,/\,\inserttotalframenumber
     \end{beamercolorbox}%
   }%
@@ -78,7 +79,7 @@
 
   \vspace{1.0cm}
   \begin{center}
-    {\color{accent}\small Курсовая работа по дисциплине <<Нейронные сети и глубокое обучение>>}\\[0.35cm]
+    {\color{accent}\small Курсовая работа по дисциплине <<Нейронные сети для решения прикладных задач>>}\\[0.35cm]
     {\Large\bfseries Разработка двухступенчатого пайплайна детекции\\[0.15cm]
     21 ключевой точки кисти на изображениях и видео\\[0.15cm] в реальном времени}
   \end{center}
@@ -247,9 +248,9 @@
     \begin{column}{0.40\textwidth}
       \centering
       \begin{tikzpicture}[
-          node distance=0.16cm,
+          node distance=0.10cm,
           box/.style={draw=accent, fill=softgray, rounded corners=2pt,
-                      minimum width=4.4cm, minimum height=0.48cm,
+                      minimum width=4.4cm, minimum height=0.42cm,
                       font=\scriptsize\bfseries, align=center, text=black!88},
           arr/.style={-{Stealth[length=2mm]}, accent, thick}
         ]
@@ -264,7 +265,7 @@
         \draw[arr] (d) -- (e);
       \end{tikzpicture}
 
-      \vspace{0.15cm}
+      \vspace{0.08cm}
       \[
         s \approx 0.45\,w_{\text{ш}} \approx 0.72\,l_{\text{п}}
       \]
@@ -275,12 +276,39 @@
       \]
 
       {\scriptsize Если ROI пуст --- проход по всему кадру.\\
-      Для видео --- EMA ($\alpha=0.5$).}
+      Для видео --- EMA ($\alpha=0.5$).}\\[0.06cm]
+      {\scriptsize $w_{\text{ш}}$ --- плечи, $l_{\text{п}}$ --- предплечье, $\mathbf{e}$ --- локоть.}
     \end{column}
 
     \begin{column}{0.58\textwidth}
       \centering
-      \includegraphics[width=\linewidth]{../results/figs/roi_bbox.png}\\[0.05cm]
+      \begin{tikzpicture}
+        \node[anchor=south west,inner sep=0] (img) at (0,0)
+          {\includegraphics[width=\linewidth]{../results/figs/roi_bbox.png}};
+        \begin{scope}[x={(img.south east)},y={(img.north west)}]
+          % ширина плеч: размерная линия чуть ниже плеч, чтобы не закрывать лицо
+          \draw[annot, line width=0.5pt, opacity=0.75]
+            (0.5773,0.7926) -- (0.5739,0.7631);
+          \draw[annot, line width=0.5pt, opacity=0.75]
+            (0.6934,0.7503) -- (0.6903,0.7200);
+          \draw[<->, line width=1.1pt, annot]
+            (0.5739,0.7631) -- (0.6903,0.7200)
+            node[midway, below=4pt, fill=white, fill opacity=0.88, text opacity=1,
+                 inner sep=1.5pt, font=\scriptsize] {$w_{\text{ш}}$};
+          % длина предплечья
+          \draw[<->, line width=1.1pt, annot]
+            (0.7207,0.5930) -- (0.6486,0.4988)
+            node[midway, right=2pt, fill=white, fill opacity=0.88, text opacity=1,
+                 inner sep=1.5pt, font=\scriptsize] {$l_{\text{п}}$};
+          % локоть и запястье
+          \fill[annot] (0.7207,0.5930) circle (2.4pt);
+          \node[annot, font=\scriptsize\bfseries, anchor=west]
+            at (0.729,0.600) {$\mathbf{e}$};
+          \fill[annot] (0.6486,0.4988) circle (2.0pt);
+          \node[annot, font=\scriptsize\bfseries, anchor=east]
+            at (0.640,0.506) {$\mathbf{w}$};
+        \end{scope}
+      \end{tikzpicture}\\[0.05cm]
       {\scriptsize Голубой --- ROI по позе, зелёный --- GT-bbox,\\ розовый --- внутренний ROI MediaPipe Hands}
     \end{column}
   \end{columns}
