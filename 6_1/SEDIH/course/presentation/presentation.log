@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.11.17)  22 DEC 2026 13:51
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.5.25)  22 DEC 2026 14:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1320,7 +1320,7 @@ Package rerunfilecheck Info: File `presentation.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  28733 strings out of 469438
- 609399 string characters out of 5471045
+ 609399 string characters out of 5471046
  1040156 words of memory out of 5000000
  56693 multiletter control sequences out of 15000+600000
  638222 words of font info for 167 fonts, out of 8000000 for 9000
